@@ -192,4 +192,7 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://richtext.online/id/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://richtext.online/"/>
   </url>
+  <url>
+    <loc>https://richtext.online/privacy/</loc>
+  </url>
 </urlset>

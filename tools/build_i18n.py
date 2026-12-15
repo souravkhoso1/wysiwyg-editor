@@ -267,12 +267,18 @@ def build_page(src, segs, code, tr):
     return out
 
 
+# Hand-written pages that belong in the sitemap.
+STATIC_PAGES = ['/privacy/']
+
+
 def sitemap():
     def alts():
         lines = ['    <xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (html_lang(c), SITE, m['path']) for c, m in LANGS.items()]
         lines.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s/"/>' % SITE)
         return '\n'.join(lines)
     urls = ''.join('  <url>\n    <loc>%s%s</loc>\n%s\n  </url>\n' % (SITE, m['path'], alts()) for m in LANGS.values())
+    # English-only static pages (not generated, no language alternates)
+    urls += ''.join('  <url>\n    <loc>%s%s</loc>\n  </url>\n' % (SITE, p) for p in STATIC_PAGES)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + urls + '</urlset>\n')
