@@ -1,0 +1,37 @@
+rules_version = '2';
+
+// Published from the Firebase console (Firestore -> Rules) on 2026-12-15. Keep this file in sync with it.
+// Each saved document belongs to one signed-in Google account; nobody else can read or change it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /documents/{docId} {
+
+      function isOwner() {
+        return request.auth != null && resource.data.ownerId == request.auth.uid;
+      }
+
+      // The shape the editor writes: only these fields, owner is the caller, email (if sent) is the
+      // caller's Google email, bounded sizes, and updatedAt is the server time.
+      function validShape() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['ownerId', 'ownerEmail', 'title', 'content', 'createdAt', 'updatedAt'])
+          && d.keys().hasAll(['ownerId', 'title', 'content', 'updatedAt'])
+          && d.ownerId == request.auth.uid
+          && (d.get('ownerEmail', null) == null || d.ownerEmail == request.auth.token.email)
+          && d.title is string && d.title.size() <= 200
+          && d.content is string && d.content.size() <= 950000
+          && d.updatedAt == request.time;
+      }
+
+      allow read, delete: if isOwner();
+
+      allow create: if request.auth != null && validShape()
+        && request.resource.data.createdAt == request.time;
+
+      // ownerId and createdAt can never change.
+      allow update: if isOwner() && validShape()
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null);
+    }
+  }
+}
