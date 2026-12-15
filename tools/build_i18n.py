@@ -268,7 +268,7 @@ def build_page(src, segs, code, tr):
 
 
 # Hand-written pages that belong in the sitemap.
-STATIC_PAGES = ['/privacy/']
+STATIC_PAGES = ['/about/', '/contact/', '/privacy/']
 
 
 def sitemap():
