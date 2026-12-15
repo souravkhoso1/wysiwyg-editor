@@ -204,7 +204,11 @@
   "no-saved-documents-yet-8ab9": "Aún no hay documentos guardados: usa el icono de la nube de la barra de herramientas para guardar uno aquí.",
   "left-to-right-text-a060": "Texto de izquierda a derecha",
   "right-to-left-text-549f": "Texto de derecha a izquierda",
-  "privacy-settings-ea5b": "Ajustes de privacidad"
+  "privacy-settings-ea5b": "Ajustes de privacidad",
+  "delete-my-account-and-517d": "Eliminar mi cuenta y mis documentos",
+  "this-permanently-deletes-every-a449": "Esto elimina de forma permanente todos los documentos guardados en tu cuenta y tu registro de inicio de sesión en RichText.online. No se puede deshacer.",
+  "drafts-stored-in-this-a483": "Los borradores guardados en este navegador no se ven afectados. Primero se te pedirá confirmar con Google. Usa «Exportar todos mis documentos» antes si quieres una copia.",
+  "delete-everything-5543": "Eliminar todo"
  },
  "js": {
   "account": "Cuenta",
@@ -256,7 +260,15 @@
   "consentText": "Usamos Google Analytics para ver cómo se utiliza el editor. Si aceptas, puede guardar cookies en tu dispositivo. Si rechazas, solo se envían señales anónimas sin cookies. Tus documentos nunca se envían.",
   "consentAccept": "Aceptar",
   "consentDecline": "Rechazar",
-  "consentPolicy": "Política de privacidad"
+  "consentPolicy": "Política de privacidad",
+  "exportAllDocs": "Exportar todos mis documentos",
+  "deleteAccountItem": "Eliminar mi cuenta y mis documentos",
+  "noDocsToExport": "No tienes documentos guardados para exportar.",
+  "exportDocsFailed": "No se pudieron exportar tus documentos: {msg}",
+  "accountDeleted": "Tu cuenta y tus documentos guardados se eliminaron.",
+  "deleteAccountFailed": "No se pudo eliminar tu cuenta: {msg}",
+  "deleteCancelled": "Eliminación cancelada: no se completó la confirmación de inicio de sesión. No se eliminó nada.",
+  "deletePartial": "Tus documentos se eliminaron, pero falló la eliminación de tu registro de inicio de sesión: {msg}. Escribe a support@richtext.online."
  },
  "note": "Esta página se ha traducido automáticamente (traducción automática) y puede contener errores. Si consideras que la traducción no es lo bastante buena en tu lengua materna, contribuye al repositorio de Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

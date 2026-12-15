@@ -204,7 +204,11 @@
   "no-saved-documents-yet-8ab9": "保存されたドキュメントはまだありません。ツールバーのクラウドアイコンから保存できます。",
   "left-to-right-text-a060": "左から右のテキスト",
   "right-to-left-text-549f": "右から左のテキスト",
-  "privacy-settings-ea5b": "プライバシー設定"
+  "privacy-settings-ea5b": "プライバシー設定",
+  "delete-my-account-and-517d": "アカウントとドキュメントを削除",
+  "this-permanently-deletes-every-a449": "アカウントに保存したすべてのドキュメントと、RichText.online のサインイン情報を完全に削除します。この操作は元に戻せません。",
+  "drafts-stored-in-this-a483": "このブラウザに保存された下書きは影響を受けません。最初にGoogleで確認が求められます。コピーが必要な場合は、事前に「すべてのドキュメントをエクスポート」を使ってください。",
+  "delete-everything-5543": "すべて削除"
  },
  "js": {
   "account": "アカウント",
@@ -256,7 +260,15 @@
   "consentText": "Google アナリティクスを使って、エディタの利用状況を把握しています。同意するとCookieが端末に保存される場合があります。同意しない場合は、Cookieを使わない匿名の信号のみが送信されます。ドキュメントの内容が送信されることはありません。",
   "consentAccept": "同意する",
   "consentDecline": "同意しない",
-  "consentPolicy": "プライバシーポリシー"
+  "consentPolicy": "プライバシーポリシー",
+  "exportAllDocs": "すべてのドキュメントをエクスポート",
+  "deleteAccountItem": "アカウントとドキュメントを削除",
+  "noDocsToExport": "エクスポートできる保存済みドキュメントがありません。",
+  "exportDocsFailed": "ドキュメントをエクスポートできませんでした: {msg}",
+  "accountDeleted": "アカウントと保存済みドキュメントを削除しました。",
+  "deleteAccountFailed": "アカウントを削除できませんでした: {msg}",
+  "deleteCancelled": "削除を中止しました。サインインの確認が完了しなかったため、何も削除されていません。",
+  "deletePartial": "ドキュメントは削除されましたが、サインイン情報の削除に失敗しました: {msg}。support@richtext.online までご連絡ください。"
  },
  "note": "このページは機械翻訳によって翻訳されており、誤りを含む場合があります。お使いの言語で翻訳の品質が十分でないと感じた場合は、Gitリポジトリへのご協力をお願いします: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

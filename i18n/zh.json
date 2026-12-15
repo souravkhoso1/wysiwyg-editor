@@ -204,7 +204,11 @@
   "no-saved-documents-yet-8ab9": "还没有已保存的文档——使用工具栏中的云图标即可在此保存一份。",
   "left-to-right-text-a060": "从左到右的文本",
   "right-to-left-text-549f": "从右到左的文本",
-  "privacy-settings-ea5b": "隐私设置"
+  "privacy-settings-ea5b": "隐私设置",
+  "delete-my-account-and-517d": "删除我的账户和文档",
+  "this-permanently-deletes-every-a449": "这将永久删除您保存到账户中的所有文档以及您在 RichText.online 的登录记录,且无法撤销。",
+  "drafts-stored-in-this-a483": "保存在此浏览器中的草稿不受影响。系统会先要求您通过 Google 进行确认。如需副本,请先使用“导出我的所有文档”。",
+  "delete-everything-5543": "全部删除"
  },
  "js": {
   "account": "账号",
@@ -256,7 +260,15 @@
   "consentText": "我们使用 Google Analytics 了解编辑器的使用情况。如果您接受,可能会在您的设备上存储 Cookie。如果您拒绝,则只会发送不含 Cookie 的匿名信号。您的文档绝不会被发送。",
   "consentAccept": "接受",
   "consentDecline": "拒绝",
-  "consentPolicy": "隐私政策"
+  "consentPolicy": "隐私政策",
+  "exportAllDocs": "导出我的所有文档",
+  "deleteAccountItem": "删除我的账户和文档",
+  "noDocsToExport": "您没有可导出的已保存文档。",
+  "exportDocsFailed": "无法导出您的文档:{msg}",
+  "accountDeleted": "您的账户和已保存的文档已被删除。",
+  "deleteAccountFailed": "无法删除您的账户:{msg}",
+  "deleteCancelled": "删除已取消:未完成登录确认。没有任何内容被删除。",
+  "deletePartial": "您的文档已删除,但删除登录记录失败:{msg}。请发送邮件至 support@richtext.online。"
  },
  "note": "本页面为机器翻译（自动翻译），可能存在错误。如果您觉得母语翻译质量不够好，欢迎为 Git 仓库做出贡献：<a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

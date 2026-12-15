@@ -204,7 +204,11 @@
   "no-saved-documents-yet-8ab9": "لا توجد مستندات محفوظة بعد — استخدم أيقونة السحابة في شريط الأدوات لحفظ مستند هنا.",
   "left-to-right-text-a060": "نص من اليسار إلى اليمين",
   "right-to-left-text-549f": "نص من اليمين إلى اليسار",
-  "privacy-settings-ea5b": "إعدادات الخصوصية"
+  "privacy-settings-ea5b": "إعدادات الخصوصية",
+  "delete-my-account-and-517d": "حذف حسابي ومستنداتي",
+  "this-permanently-deletes-every-a449": "سيؤدي هذا إلى حذف جميع المستندات التي حفظتها في حسابك وسجل تسجيل الدخول الخاص بك في RichText.online نهائيًا. لا يمكن التراجع عن ذلك.",
+  "drafts-stored-in-this-a483": "لا تتأثر المسودات المخزّنة في هذا المتصفح. سيُطلب منك التأكيد عبر Google أولًا. استخدم «تصدير كل مستنداتي» قبل ذلك إذا أردت نسخة.",
+  "delete-everything-5543": "حذف كل شيء"
  },
  "js": {
   "account": "الحساب",
@@ -256,7 +260,15 @@
   "consentText": "نستخدم Google Analytics لمعرفة كيفية استخدام المحرر. إذا وافقت فقد يخزّن ملفات تعريف الارتباط على جهازك. وإذا رفضت فلن تُرسل سوى إشارات مجهولة بدون ملفات تعريف الارتباط. لا تُرسل مستنداتك أبدًا.",
   "consentAccept": "قبول",
   "consentDecline": "رفض",
-  "consentPolicy": "سياسة الخصوصية"
+  "consentPolicy": "سياسة الخصوصية",
+  "exportAllDocs": "تصدير كل مستنداتي",
+  "deleteAccountItem": "حذف حسابي ومستنداتي",
+  "noDocsToExport": "ليس لديك مستندات محفوظة للتصدير.",
+  "exportDocsFailed": "تعذّر تصدير مستنداتك: {msg}",
+  "accountDeleted": "تم حذف حسابك ومستنداتك المحفوظة.",
+  "deleteAccountFailed": "تعذّر حذف حسابك: {msg}",
+  "deleteCancelled": "أُلغي الحذف: لم يكتمل تأكيد تسجيل الدخول. لم يُحذف أي شيء.",
+  "deletePartial": "تم حذف مستنداتك، لكن فشل حذف سجل تسجيل الدخول: {msg}. يرجى مراسلة support@richtext.online."
  },
  "note": "تمت ترجمة هذه الصفحة آليًا (ترجمة آلية) وقد تحتوي على أخطاء. إذا رأيت أن الترجمة ليست جيدة بما يكفي بلغتك الأم، فيرجى المساهمة في مستودع Git عبر الرابط التالي: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

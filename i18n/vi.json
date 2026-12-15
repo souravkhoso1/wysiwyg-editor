@@ -204,7 +204,11 @@
   "no-saved-documents-yet-8ab9": "Chưa có tài liệu nào được lưu — hãy dùng biểu tượng đám mây trên thanh công cụ để lưu một tài liệu vào đây.",
   "left-to-right-text-a060": "Văn bản từ trái sang phải",
   "right-to-left-text-549f": "Văn bản từ phải sang trái",
-  "privacy-settings-ea5b": "Cài đặt quyền riêng tư"
+  "privacy-settings-ea5b": "Cài đặt quyền riêng tư",
+  "delete-my-account-and-517d": "Xóa tài khoản và tài liệu của tôi",
+  "this-permanently-deletes-every-a449": "Thao tác này xóa vĩnh viễn mọi tài liệu bạn đã lưu vào tài khoản và hồ sơ đăng nhập của bạn trên RichText.online. Không thể hoàn tác.",
+  "drafts-stored-in-this-a483": "Bản nháp lưu trong trình duyệt này không bị ảnh hưởng. Trước tiên bạn sẽ được yêu cầu xác nhận với Google. Hãy dùng \"Xuất tất cả tài liệu của tôi\" trước nếu bạn muốn có bản sao.",
+  "delete-everything-5543": "Xóa tất cả"
  },
  "js": {
   "account": "Tài khoản",
@@ -256,7 +260,15 @@
   "consentText": "Chúng tôi dùng Google Analytics để xem trình soạn thảo được sử dụng như thế nào. Nếu bạn chấp nhận, nó có thể lưu cookie trên thiết bị của bạn. Nếu bạn từ chối, chỉ có các tín hiệu ẩn danh không dùng cookie được gửi đi. Tài liệu của bạn không bao giờ được gửi đi.",
   "consentAccept": "Chấp nhận",
   "consentDecline": "Từ chối",
-  "consentPolicy": "Chính sách quyền riêng tư"
+  "consentPolicy": "Chính sách quyền riêng tư",
+  "exportAllDocs": "Xuất tất cả tài liệu của tôi",
+  "deleteAccountItem": "Xóa tài khoản và tài liệu của tôi",
+  "noDocsToExport": "Bạn không có tài liệu đã lưu nào để xuất.",
+  "exportDocsFailed": "Không thể xuất tài liệu của bạn: {msg}",
+  "accountDeleted": "Tài khoản và các tài liệu đã lưu của bạn đã bị xóa.",
+  "deleteAccountFailed": "Không thể xóa tài khoản của bạn: {msg}",
+  "deleteCancelled": "Đã hủy xóa: chưa hoàn tất xác nhận đăng nhập. Không có gì bị xóa.",
+  "deletePartial": "Tài liệu của bạn đã bị xóa, nhưng việc xóa hồ sơ đăng nhập thất bại: {msg}. Vui lòng gửi email tới support@richtext.online."
  },
  "note": "Trang này được dịch tự động (dịch máy) và có thể có lỗi. Nếu bạn thấy bản dịch tiếng mẹ đẻ của mình chưa đủ tốt, vui lòng đóng góp cho kho Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

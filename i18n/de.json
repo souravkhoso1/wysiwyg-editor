@@ -204,7 +204,11 @@
   "no-saved-documents-yet-8ab9": "Noch keine gespeicherten Dokumente – nutzen Sie das Wolkensymbol in der Symbolleiste, um hier eines zu speichern.",
   "left-to-right-text-a060": "Text von links nach rechts",
   "right-to-left-text-549f": "Text von rechts nach links",
-  "privacy-settings-ea5b": "Datenschutzeinstellungen"
+  "privacy-settings-ea5b": "Datenschutzeinstellungen",
+  "delete-my-account-and-517d": "Mein Konto und meine Dokumente löschen",
+  "this-permanently-deletes-every-a449": "Dadurch werden alle in deinem Konto gespeicherten Dokumente und dein Anmeldedatensatz bei RichText.online dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.",
+  "drafts-stored-in-this-a483": "Entwürfe, die in diesem Browser gespeichert sind, bleiben unberührt. Zuerst musst du dich bei Google bestätigen. Nutze vorher „Alle meine Dokumente exportieren“, wenn du eine Kopie möchtest.",
+  "delete-everything-5543": "Alles löschen"
  },
  "js": {
   "account": "Konto",
@@ -256,7 +260,15 @@
   "consentText": "Wir verwenden Google Analytics, um zu sehen, wie der Editor genutzt wird. Wenn du zustimmst, können Cookies auf deinem Gerät gespeichert werden. Wenn du ablehnst, werden nur anonyme Signale ohne Cookies gesendet. Deine Dokumente werden nie gesendet.",
   "consentAccept": "Akzeptieren",
   "consentDecline": "Ablehnen",
-  "consentPolicy": "Datenschutzerklärung"
+  "consentPolicy": "Datenschutzerklärung",
+  "exportAllDocs": "Alle meine Dokumente exportieren",
+  "deleteAccountItem": "Mein Konto und meine Dokumente löschen",
+  "noDocsToExport": "Du hast keine gespeicherten Dokumente zum Exportieren.",
+  "exportDocsFailed": "Deine Dokumente konnten nicht exportiert werden: {msg}",
+  "accountDeleted": "Dein Konto und deine gespeicherten Dokumente wurden gelöscht.",
+  "deleteAccountFailed": "Dein Konto konnte nicht gelöscht werden: {msg}",
+  "deleteCancelled": "Löschen abgebrochen: Die Anmeldebestätigung wurde nicht abgeschlossen. Es wurde nichts gelöscht.",
+  "deletePartial": "Deine Dokumente wurden gelöscht, aber das Entfernen deines Anmeldedatensatzes ist fehlgeschlagen: {msg}. Bitte schreibe an support@richtext.online."
  },
  "note": "Diese Seite wurde maschinell übersetzt (automatische Übersetzung) und kann Fehler enthalten. Wenn die Übersetzung in Ihrer Muttersprache nicht gut genug ist, tragen Sie bitte zum Git-Repository bei: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

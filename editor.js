@@ -66,7 +66,15 @@ var RT_DEFAULTS = {
 	"consentText": "We use Google Analytics to see how the editor is used. If you accept, it may store cookies on your device. If you decline, only anonymous pings without cookies are sent. Your documents are never sent.",
 	"consentAccept": "Accept",
 	"consentDecline": "Decline",
-	"consentPolicy": "Privacy policy"
+	"consentPolicy": "Privacy policy",
+	"exportAllDocs": "Export all my documents",
+	"deleteAccountItem": "Delete my account and documents",
+	"noDocsToExport": "You have no saved documents to export.",
+	"exportDocsFailed": "Could not export your documents: {msg}",
+	"accountDeleted": "Your account and saved documents were deleted.",
+	"deleteAccountFailed": "Could not delete your account: {msg}",
+	"deleteCancelled": "Deletion cancelled: sign-in confirmation was not completed. Nothing was deleted.",
+	"deletePartial": "Your documents were deleted, but removing your sign-in record failed: {msg}. Please email support@richtext.online."
 };
 /* i18n:defaults:end */
 
@@ -279,6 +287,85 @@ function signOutUser() {
 	firebase.auth().signOut().then(function() { trackEvent('logout'); });
 }
 
+// ── Account data controls: export everything, delete everything ──────────────
+
+function exportAllDocuments() {
+	if (!currentUser) return;
+	trackEvent('account_export');
+	getDb().collection('documents').where('ownerId', '==', currentUser.uid).get()
+		.then(function(snap) {
+			if (snap.empty) { showToast(rtT('noDocsToExport')); return; }
+			function iso(ts) { return ts && ts.toDate ? ts.toDate().toISOString() : null; }
+			var data = {
+				exportedAt: new Date().toISOString(),
+				account: { email: currentUser.email || null },
+				documents: snap.docs.map(function(d) {
+					var v = d.data();
+					return { id: d.id, title: v.title || '', content: v.content || '', createdAt: iso(v.createdAt), updatedAt: iso(v.updatedAt) };
+				})
+			};
+			var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+			var a = document.createElement('a');
+			a.href = URL.createObjectURL(blob);
+			a.download = 'richtext-online-documents.json';
+			document.body.appendChild(a);
+			a.click();
+			a.remove();
+			setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+		})
+		.catch(function(e) { showToast(rtT('exportDocsFailed', { msg: (e && e.message) || '' })); });
+}
+
+function openDeleteAccountModal() {
+	if (!currentUser) return;
+	document.getElementById('delete-account-error').style.display = 'none';
+	document.getElementById('btn-confirm-delete-account').disabled = false;
+	new bootstrap.Modal(document.getElementById('deleteAccountModal')).show();
+}
+
+// Order matters: confirm identity first (needs this click), then documents, then the sign-in record.
+async function deleteAccountAndDocuments() {
+	var user = currentUser;
+	if (!user) return;
+	var btn = document.getElementById('btn-confirm-delete-account');
+	var errorEl = document.getElementById('delete-account-error');
+	errorEl.style.display = 'none';
+	btn.disabled = true;
+	function fail(text) { errorEl.textContent = text; errorEl.style.display = ''; btn.disabled = false; }
+	try {
+		await user.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+	} catch (e) {
+		fail(rtT('deleteCancelled'));
+		return;
+	}
+	var docsGone = false;
+	try {
+		var db = getDb();
+		var snap = await db.collection('documents').where('ownerId', '==', user.uid).get();
+		for (var i = 0; i < snap.docs.length; i += 400) {
+			var batch = db.batch();
+			snap.docs.slice(i, i + 400).forEach(function(d) { batch.delete(d.ref); });
+			await batch.commit();
+		}
+		docsGone = true;
+		await user.delete();
+	} catch (e) {
+		fail(rtT(docsGone ? 'deletePartial' : 'deleteAccountFailed', { msg: (e && e.message) || '' }));
+		return;
+	}
+	trackEvent('account_delete');
+	currentCloudDocId = null;
+	currentCloudTitle = null;
+	try {
+		localStorage.removeItem(AUTH_HINT_KEY);
+		localStorage.removeItem('richtext-online-first-cloud-save');
+	} catch (e) {}
+	setSaveStatus(editor.textContent.trim() ? 'local' : '');
+	var modal = bootstrap.Modal.getInstance(document.getElementById('deleteAccountModal'));
+	if (modal) modal.hide();
+	showToast(rtT('accountDeleted'));
+}
+
 (function warmUpSignIn() {
 	if (EMBED.embedded) return;
 	var btn = document.getElementById('btn-signin');
@@ -329,8 +416,22 @@ function updateAccountUI(user) {
 		docsBtn.onclick = openDocumentsModal;
 		docsItem.appendChild(docsBtn);
 
+		var exportItem = document.createElement('li');
+		var exportBtn = document.createElement('button');
+		exportBtn.className = 'dropdown-item';
+		exportBtn.textContent = rtT('exportAllDocs');
+		exportBtn.onclick = exportAllDocuments;
+		exportItem.appendChild(exportBtn);
+
 		var dividerItem = document.createElement('li');
 		dividerItem.innerHTML = '<hr class="dropdown-divider">';
+
+		var deleteItem = document.createElement('li');
+		var deleteBtn = document.createElement('button');
+		deleteBtn.className = 'dropdown-item text-danger';
+		deleteBtn.textContent = rtT('deleteAccountItem');
+		deleteBtn.onclick = openDeleteAccountModal;
+		deleteItem.appendChild(deleteBtn);
 
 		var signOutItem = document.createElement('li');
 		var signOutBtn = document.createElement('button');
@@ -341,8 +442,10 @@ function updateAccountUI(user) {
 
 		menu.appendChild(emailItem);
 		menu.appendChild(docsItem);
+		menu.appendChild(exportItem);
 		menu.appendChild(dividerItem);
 		menu.appendChild(signOutItem);
+		menu.appendChild(deleteItem);
 	} else {
 		signInBtn.classList.remove('d-none');
 		widget.classList.add('d-none');

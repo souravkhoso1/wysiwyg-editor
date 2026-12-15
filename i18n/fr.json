@@ -204,7 +204,11 @@
   "no-saved-documents-yet-8ab9": "Aucun document enregistré pour l'instant — utilisez l'icône de nuage de la barre d'outils pour en enregistrer un ici.",
   "left-to-right-text-a060": "Texte de gauche à droite",
   "right-to-left-text-549f": "Texte de droite à gauche",
-  "privacy-settings-ea5b": "Paramètres de confidentialité"
+  "privacy-settings-ea5b": "Paramètres de confidentialité",
+  "delete-my-account-and-517d": "Supprimer mon compte et mes documents",
+  "this-permanently-deletes-every-a449": "Cette action supprime définitivement tous les documents enregistrés dans votre compte et votre enregistrement de connexion sur RichText.online. Elle est irréversible.",
+  "drafts-stored-in-this-a483": "Les brouillons stockés dans ce navigateur ne sont pas affectés. Vous devrez d'abord confirmer avec Google. Utilisez « Exporter tous mes documents » avant si vous voulez une copie.",
+  "delete-everything-5543": "Tout supprimer"
  },
  "js": {
   "account": "Compte",
@@ -256,7 +260,15 @@
   "consentText": "Nous utilisons Google Analytics pour voir comment l'éditeur est utilisé. Si vous acceptez, des cookies peuvent être enregistrés sur votre appareil. Si vous refusez, seuls des signaux anonymes sans cookies sont envoyés. Vos documents ne sont jamais envoyés.",
   "consentAccept": "Accepter",
   "consentDecline": "Refuser",
-  "consentPolicy": "Politique de confidentialité"
+  "consentPolicy": "Politique de confidentialité",
+  "exportAllDocs": "Exporter tous mes documents",
+  "deleteAccountItem": "Supprimer mon compte et mes documents",
+  "noDocsToExport": "Vous n'avez aucun document enregistré à exporter.",
+  "exportDocsFailed": "Impossible d'exporter vos documents : {msg}",
+  "accountDeleted": "Votre compte et vos documents enregistrés ont été supprimés.",
+  "deleteAccountFailed": "Impossible de supprimer votre compte : {msg}",
+  "deleteCancelled": "Suppression annulée : la confirmation de connexion n'a pas été effectuée. Rien n'a été supprimé.",
+  "deletePartial": "Vos documents ont été supprimés, mais la suppression de votre enregistrement de connexion a échoué : {msg}. Écrivez à support@richtext.online."
  },
  "note": "Cette page a été traduite automatiquement (traduction automatique) et peut contenir des erreurs. Si la traduction ne vous semble pas assez bonne dans votre langue maternelle, merci de contribuer au dépôt Git : <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

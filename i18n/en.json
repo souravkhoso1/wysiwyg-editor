@@ -204,7 +204,11 @@
   "save-as-new-copy-79e4": "Save as New Copy",
   "my-documents-ec6b": "My Documents",
   "loading-33ce": "Loading…",
-  "no-saved-documents-yet-8ab9": "No saved documents yet — use the cloud icon in the toolbar to save one here."
+  "no-saved-documents-yet-8ab9": "No saved documents yet — use the cloud icon in the toolbar to save one here.",
+  "delete-my-account-and-517d": "Delete my account and documents",
+  "this-permanently-deletes-every-a449": "This permanently deletes every document you saved to your account and your sign-in record on RichText.online. It cannot be undone.",
+  "drafts-stored-in-this-a483": "Drafts stored in this browser are not affected. You will be asked to confirm with Google first. Use \"Export all my documents\" beforehand if you want a copy.",
+  "delete-everything-5543": "Delete everything"
  },
  "js": {
   "account": "Account",
@@ -256,6 +260,14 @@
   "consentText": "We use Google Analytics to see how the editor is used. If you accept, it may store cookies on your device. If you decline, only anonymous pings without cookies are sent. Your documents are never sent.",
   "consentAccept": "Accept",
   "consentDecline": "Decline",
-  "consentPolicy": "Privacy policy"
+  "consentPolicy": "Privacy policy",
+  "exportAllDocs": "Export all my documents",
+  "deleteAccountItem": "Delete my account and documents",
+  "noDocsToExport": "You have no saved documents to export.",
+  "exportDocsFailed": "Could not export your documents: {msg}",
+  "accountDeleted": "Your account and saved documents were deleted.",
+  "deleteAccountFailed": "Could not delete your account: {msg}",
+  "deleteCancelled": "Deletion cancelled: sign-in confirmation was not completed. Nothing was deleted.",
+  "deletePartial": "Your documents were deleted, but removing your sign-in record failed: {msg}. Please email support@richtext.online."
  }
 }
