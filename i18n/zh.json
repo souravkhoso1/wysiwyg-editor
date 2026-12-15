@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "改用 GitHub Gist &rsaquo;",
   "this-url-is-over-3230": "此网址超过 2&thinsp;000 个字符，部分应用或邮件客户端可能会将其截断。请使用下方的 GitHub Gist 获取更短的链接。",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">（更短的网址）</span>",
-  "create-a-github-token-ce9d": "创建一个具有 <code>gist</code> 权限范围的 <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub 令牌</a>，并粘贴到下方。您的令牌不会被保存。",
   "create-gist-3f3b": "创建 Gist",
   "snapshots-are-saved-automatically-ea4f": "快照会在您工作时自动保存，并且只保留在此设备上。恢复某个版本之前，会先把您当前的文本保存为快照，因此不会丢失任何内容。",
   "no-earlier-versions-yet-062c": "还没有更早的版本——继续编辑，快照就会出现在这里。",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "删除我的账户和文档",
   "this-permanently-deletes-every-a449": "这将永久删除您保存到账户中的所有文档以及您在 RichText.online 的登录记录,且无法撤销。",
   "drafts-stored-in-this-a483": "保存在此浏览器中的草稿不受影响。系统会先要求您通过 Google 进行确认。如需副本,请先使用“导出我的所有文档”。",
-  "delete-everything-5543": "全部删除"
+  "delete-everything-5543": "全部删除",
+  "create-a-fine-grained-d1ce": "创建一个仅具有 <strong>Gists:读取和写入</strong>权限且有效期较短的<a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">细粒度 GitHub 令牌</a>,然后粘贴到下方。它只会发送给 GitHub,绝不会被保存。该 Gist 是私密的:任何拥有链接的人都可以打开,但不会显示在您的个人资料中。"
  },
  "js": {
   "account": "账号",

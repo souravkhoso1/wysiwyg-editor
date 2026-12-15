@@ -192,7 +192,7 @@
   "use-github-gist-instead-5421": "Use GitHub Gist instead &rsaquo;",
   "this-url-is-over-3230": "This URL is over 2&thinsp;000 characters and may be truncated by some apps or email clients. Use GitHub Gist below for a shorter link.",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(shorter URL)</span>",
-  "create-a-github-token-ce9d": "Create a <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub token</a> with the <code>gist</code> scope and paste it below. Your token is never stored.",
+  "create-a-fine-grained-d1ce": "Create a <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">fine-grained GitHub token</a> with only the <strong>Gists: read and write</strong> permission and a short expiry, then paste it below. It is sent only to GitHub and never stored. The Gist is secret: anyone with the link can open it, but it is not listed on your profile.",
   "create-gist-3f3b": "Create Gist",
   "snapshots-are-saved-automatically-ea4f": "Snapshots are saved automatically as you work and kept on this device only. Restoring a version saves your current text as a snapshot first, so nothing is lost.",
   "no-earlier-versions-yet-062c": "No earlier versions yet — keep editing and snapshots will appear here.",

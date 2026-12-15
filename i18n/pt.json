@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "Usar o GitHub Gist no lugar &rsaquo;",
   "this-url-is-over-3230": "Esta URL tem mais de 2&thinsp;000 caracteres e pode ser cortada por alguns aplicativos ou clientes de e-mail. Use o GitHub Gist abaixo para um link mais curto.",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(URL mais curta)</span>",
-  "create-a-github-token-ce9d": "Crie um <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">token do GitHub</a> com o escopo <code>gist</code> e cole abaixo. Seu token nunca é armazenado.",
   "create-gist-3f3b": "Criar Gist",
   "snapshots-are-saved-automatically-ea4f": "Os instantâneos são salvos automaticamente enquanto você trabalha e ficam apenas neste dispositivo. Ao restaurar uma versão, o texto atual é salvo antes como instantâneo, então nada se perde.",
   "no-earlier-versions-yet-062c": "Ainda não há versões anteriores — continue editando e os instantâneos aparecerão aqui.",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "Excluir minha conta e meus documentos",
   "this-permanently-deletes-every-a449": "Isso exclui permanentemente todos os documentos salvos na sua conta e o seu registro de login no RichText.online. Não é possível desfazer.",
   "drafts-stored-in-this-a483": "Os rascunhos armazenados neste navegador não são afetados. Primeiro você será solicitado a confirmar com o Google. Use «Exportar todos os meus documentos» antes se quiser uma cópia.",
-  "delete-everything-5543": "Excluir tudo"
+  "delete-everything-5543": "Excluir tudo",
+  "create-a-fine-grained-d1ce": "Crie um <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token do GitHub de acesso refinado</a> apenas com a permissão <strong>Gists: leitura e escrita</strong> e uma validade curta, e cole-o abaixo. Ele é enviado somente ao GitHub e nunca é armazenado. O Gist é secreto: qualquer pessoa com o link pode abri-lo, mas ele não aparece no seu perfil."
  },
  "js": {
   "account": "Conta",

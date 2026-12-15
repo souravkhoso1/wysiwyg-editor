@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "Использовать GitHub Gist &rsaquo;",
   "this-url-is-over-3230": "Этот URL длиннее 2&thinsp;000 символов, и некоторые приложения или почтовые клиенты могут его обрезать. Для более короткой ссылки воспользуйтесь GitHub Gist ниже.",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(более короткий URL)</span>",
-  "create-a-github-token-ce9d": "Создайте <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">токен GitHub</a> с правом <code>gist</code> и вставьте его ниже. Токен нигде не сохраняется.",
   "create-gist-3f3b": "Создать Gist",
   "snapshots-are-saved-automatically-ea4f": "Снимки сохраняются автоматически по ходу работы и хранятся только на этом устройстве. Перед восстановлением версии текущий текст сохраняется как снимок, поэтому ничего не потеряется.",
   "no-earlier-versions-yet-062c": "Прежних версий пока нет — продолжайте редактировать, и снимки появятся здесь.",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "Удалить мой аккаунт и документы",
   "this-permanently-deletes-every-a449": "Будут безвозвратно удалены все документы, сохранённые в вашем аккаунте, и ваша запись для входа в RichText.online. Это нельзя отменить.",
   "drafts-stored-in-this-a483": "Черновики, хранящиеся в этом браузере, не затрагиваются. Сначала потребуется подтверждение через Google. Если нужна копия, сначала воспользуйтесь «Экспортировать все мои документы».",
-  "delete-everything-5543": "Удалить всё"
+  "delete-everything-5543": "Удалить всё",
+  "create-a-fine-grained-d1ce": "Создайте <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">детализированный токен GitHub</a> только с разрешением <strong>Gists: чтение и запись</strong> и коротким сроком действия, затем вставьте его ниже. Он отправляется только в GitHub и нигде не сохраняется. Gist секретный: открыть его может любой, у кого есть ссылка, но в вашем профиле он не отображается."
  },
  "js": {
   "account": "Аккаунт",

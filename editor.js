@@ -914,13 +914,13 @@ async function shareViaGist() {
 		var resp = await fetch('https://api.github.com/gists', {
 			method: 'POST',
 			headers: {
-				'Authorization': 'token ' + token,
+				'Authorization': 'Bearer ' + token,
 				'Content-Type': 'application/json',
 				'Accept': 'application/vnd.github+json'
 			},
 			body: JSON.stringify({
 				description: 'RichText.online shared document',
-				public: true,
+				public: false,
 				files: { 'document.html': { content: editor.innerHTML } }
 			})
 		});

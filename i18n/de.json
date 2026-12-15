@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "Stattdessen GitHub Gist verwenden &rsaquo;",
   "this-url-is-over-3230": "Diese URL ist länger als 2&thinsp;000 Zeichen und kann von manchen Apps oder E-Mail-Programmen gekürzt werden. Verwenden Sie unten GitHub Gist für einen kürzeren Link.",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(kürzere URL)</span>",
-  "create-a-github-token-ce9d": "Erstellen Sie ein <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">GitHub-Token</a> mit dem Geltungsbereich <code>gist</code> und fügen Sie es unten ein. Ihr Token wird nie gespeichert.",
   "create-gist-3f3b": "Gist erstellen",
   "snapshots-are-saved-automatically-ea4f": "Schnappschüsse werden während der Arbeit automatisch gespeichert und bleiben nur auf diesem Gerät. Beim Wiederherstellen einer Version wird Ihr aktueller Text zuvor als Schnappschuss gesichert, sodass nichts verloren geht.",
   "no-earlier-versions-yet-062c": "Noch keine früheren Versionen – arbeiten Sie weiter, dann erscheinen hier Schnappschüsse.",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "Mein Konto und meine Dokumente löschen",
   "this-permanently-deletes-every-a449": "Dadurch werden alle in deinem Konto gespeicherten Dokumente und dein Anmeldedatensatz bei RichText.online dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.",
   "drafts-stored-in-this-a483": "Entwürfe, die in diesem Browser gespeichert sind, bleiben unberührt. Zuerst musst du dich bei Google bestätigen. Nutze vorher „Alle meine Dokumente exportieren“, wenn du eine Kopie möchtest.",
-  "delete-everything-5543": "Alles löschen"
+  "delete-everything-5543": "Alles löschen",
+  "create-a-fine-grained-d1ce": "Erstelle ein <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">feingranulares GitHub-Token</a> nur mit der Berechtigung <strong>Gists: Lesen und Schreiben</strong> und kurzer Gültigkeit und füge es unten ein. Es wird nur an GitHub gesendet und nie gespeichert. Das Gist ist geheim: Jeder mit dem Link kann es öffnen, es wird aber nicht in deinem Profil aufgelistet."
  },
  "js": {
   "account": "Konto",

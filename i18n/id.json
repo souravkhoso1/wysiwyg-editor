@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "Gunakan GitHub Gist sebagai gantinya &rsaquo;",
   "this-url-is-over-3230": "URL ini lebih dari 2&thinsp;000 karakter dan dapat terpotong di beberapa aplikasi atau klien email. Gunakan GitHub Gist di bawah untuk tautan yang lebih pendek.",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(URL lebih pendek)</span>",
-  "create-a-github-token-ce9d": "Buat <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">token GitHub</a> dengan cakupan <code>gist</code> lalu tempel di bawah. Token Anda tidak pernah disimpan.",
   "create-gist-3f3b": "Buat Gist",
   "snapshots-are-saved-automatically-ea4f": "Cuplikan disimpan otomatis saat Anda bekerja dan hanya disimpan di perangkat ini. Memulihkan suatu versi akan lebih dulu menyimpan teks Anda saat ini sebagai cuplikan, sehingga tidak ada yang hilang.",
   "no-earlier-versions-yet-062c": "Belum ada versi sebelumnya — teruslah mengedit dan cuplikan akan muncul di sini.",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "Hapus akun dan dokumen saya",
   "this-permanently-deletes-every-a449": "Ini menghapus secara permanen semua dokumen yang Anda simpan di akun dan catatan masuk Anda di RichText.online. Tindakan ini tidak dapat dibatalkan.",
   "drafts-stored-in-this-a483": "Draf yang tersimpan di browser ini tidak terpengaruh. Anda akan diminta mengonfirmasi dengan Google terlebih dahulu. Gunakan \"Ekspor semua dokumen saya\" sebelumnya jika Anda ingin salinan.",
-  "delete-everything-5543": "Hapus semuanya"
+  "delete-everything-5543": "Hapus semuanya",
+  "create-a-fine-grained-d1ce": "Buat <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token GitHub berbutir halus</a> hanya dengan izin <strong>Gists: baca dan tulis</strong> dan masa berlaku singkat, lalu tempelkan di bawah. Token hanya dikirim ke GitHub dan tidak pernah disimpan. Gist bersifat rahasia: siapa pun yang memiliki tautan dapat membukanya, tetapi tidak tercantum di profil Anda."
  },
  "js": {
   "account": "Akun",

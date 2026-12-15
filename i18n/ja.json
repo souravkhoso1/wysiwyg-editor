@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "代わりにGitHub Gistを使う &rsaquo;",
   "this-url-is-over-3230": "このURLは2&thinsp;000文字を超えており、一部のアプリやメールクライアントで途中で切れる可能性があります。より短いリンクには、下のGitHub Gistをご利用ください。",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(より短いURL)</span>",
-  "create-a-github-token-ce9d": "<code>gist</code>スコープ付きの<a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">GitHubトークン</a>を作成し、下に貼り付けてください。トークンは保存されません。",
   "create-gist-3f3b": "Gistを作成",
   "snapshots-are-saved-automatically-ea4f": "スナップショットは作業中に自動で保存され、この端末にのみ保持されます。バージョンを復元する際は、現在のテキストが先にスナップショットとして保存されるので、内容が失われることはありません。",
   "no-earlier-versions-yet-062c": "以前のバージョンはまだありません。編集を続けると、ここにスナップショットが表示されます。",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "アカウントとドキュメントを削除",
   "this-permanently-deletes-every-a449": "アカウントに保存したすべてのドキュメントと、RichText.online のサインイン情報を完全に削除します。この操作は元に戻せません。",
   "drafts-stored-in-this-a483": "このブラウザに保存された下書きは影響を受けません。最初にGoogleで確認が求められます。コピーが必要な場合は、事前に「すべてのドキュメントをエクスポート」を使ってください。",
-  "delete-everything-5543": "すべて削除"
+  "delete-everything-5543": "すべて削除",
+  "create-a-fine-grained-d1ce": "<a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">細かい粒度の GitHub トークン</a>を、<strong>Gists の読み取りと書き込み</strong>の権限のみ・短い有効期限で作成し、下に貼り付けてください。トークンは GitHub にのみ送信され、保存されることはありません。Gist はシークレットです。リンクを知っている人は開けますが、プロフィールには表示されません。"
  },
  "js": {
   "account": "アカウント",

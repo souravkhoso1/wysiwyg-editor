@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "Dùng GitHub Gist thay thế &rsaquo;",
   "this-url-is-over-3230": "URL này dài hơn 2&thinsp;000 ký tự và có thể bị một số ứng dụng hoặc ứng dụng email cắt bớt. Hãy dùng GitHub Gist bên dưới để có liên kết ngắn hơn.",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(URL ngắn hơn)</span>",
-  "create-a-github-token-ce9d": "Tạo một <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">mã thông báo GitHub</a> với phạm vi <code>gist</code> rồi dán vào bên dưới. Mã thông báo của bạn không bao giờ được lưu.",
   "create-gist-3f3b": "Tạo Gist",
   "snapshots-are-saved-automatically-ea4f": "Ảnh chụp nhanh được tự động lưu khi bạn làm việc và chỉ được giữ trên thiết bị này. Khi khôi phục một phiên bản, văn bản hiện tại của bạn được lưu thành ảnh chụp nhanh trước, nên sẽ không mất gì.",
   "no-earlier-versions-yet-062c": "Chưa có phiên bản trước nào — hãy tiếp tục chỉnh sửa và các ảnh chụp nhanh sẽ xuất hiện ở đây.",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "Xóa tài khoản và tài liệu của tôi",
   "this-permanently-deletes-every-a449": "Thao tác này xóa vĩnh viễn mọi tài liệu bạn đã lưu vào tài khoản và hồ sơ đăng nhập của bạn trên RichText.online. Không thể hoàn tác.",
   "drafts-stored-in-this-a483": "Bản nháp lưu trong trình duyệt này không bị ảnh hưởng. Trước tiên bạn sẽ được yêu cầu xác nhận với Google. Hãy dùng \"Xuất tất cả tài liệu của tôi\" trước nếu bạn muốn có bản sao.",
-  "delete-everything-5543": "Xóa tất cả"
+  "delete-everything-5543": "Xóa tất cả",
+  "create-a-fine-grained-d1ce": "Hãy tạo một <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token GitHub chi tiết</a> chỉ với quyền <strong>Gists: đọc và ghi</strong> và thời hạn ngắn, rồi dán vào bên dưới. Token chỉ được gửi tới GitHub và không bao giờ được lưu. Gist là bí mật: ai có liên kết đều mở được, nhưng nó không hiển thị trên hồ sơ của bạn."
  },
  "js": {
   "account": "Tài khoản",

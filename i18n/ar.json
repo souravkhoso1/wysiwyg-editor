@@ -189,7 +189,6 @@
   "use-github-gist-instead-5421": "استخدم GitHub Gist بدلًا من ذلك &rsaquo;",
   "this-url-is-over-3230": "يتجاوز هذا الرابط 2&thinsp;000 حرف وقد تقتطعه بعض التطبيقات أو برامج البريد. استخدم GitHub Gist أدناه للحصول على رابط أقصر.",
   "github-gist-shorter-url-222e": "GitHub Gist <span class=\"fw-normal text-muted\">(رابط أقصر)</span>",
-  "create-a-github-token-ce9d": "أنشئ <a href=\"https://github.com/settings/tokens/new?scopes=gist&description=RichText.online\" target=\"_blank\" rel=\"noopener noreferrer\">رمز GitHub</a> بصلاحية <code>gist</code> والصقه أدناه. لا يُخزَّن رمزك أبدًا.",
   "create-gist-3f3b": "إنشاء Gist",
   "snapshots-are-saved-automatically-ea4f": "تُحفظ اللقطات تلقائيًا أثناء عملك وتبقى على هذا الجهاز فقط. عند استعادة إصدار يُحفظ نصك الحالي أولًا كلقطة، فلا يضيع شيء.",
   "no-earlier-versions-yet-062c": "لا توجد إصدارات سابقة بعد — تابع التحرير وستظهر اللقطات هنا.",
@@ -208,7 +207,8 @@
   "delete-my-account-and-517d": "حذف حسابي ومستنداتي",
   "this-permanently-deletes-every-a449": "سيؤدي هذا إلى حذف جميع المستندات التي حفظتها في حسابك وسجل تسجيل الدخول الخاص بك في RichText.online نهائيًا. لا يمكن التراجع عن ذلك.",
   "drafts-stored-in-this-a483": "لا تتأثر المسودات المخزّنة في هذا المتصفح. سيُطلب منك التأكيد عبر Google أولًا. استخدم «تصدير كل مستنداتي» قبل ذلك إذا أردت نسخة.",
-  "delete-everything-5543": "حذف كل شيء"
+  "delete-everything-5543": "حذف كل شيء",
+  "create-a-fine-grained-d1ce": "أنشئ <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">رمز GitHub دقيق الصلاحيات</a> بصلاحية <strong>Gists: قراءة وكتابة</strong> فقط ومدة صلاحية قصيرة، ثم الصقه أدناه. يُرسل إلى GitHub فقط ولا يُخزَّن أبدًا. الـ Gist سري: يمكن لأي شخص لديه الرابط فتحه، لكنه لا يظهر في ملفك الشخصي."
  },
  "js": {
   "account": "الحساب",
