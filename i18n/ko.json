@@ -203,7 +203,8 @@
   "loading-33ce": "불러오는 중…",
   "no-saved-documents-yet-8ab9": "저장된 문서가 아직 없습니다. 도구 모음의 클라우드 아이콘을 눌러 여기에 저장하세요.",
   "left-to-right-text-a060": "왼쪽에서 오른쪽 텍스트",
-  "right-to-left-text-549f": "오른쪽에서 왼쪽 텍스트"
+  "right-to-left-text-549f": "오른쪽에서 왼쪽 텍스트",
+  "privacy-settings-ea5b": "개인정보 설정"
  },
  "js": {
   "account": "계정",
@@ -251,7 +252,11 @@
   "otherTabChanged": "이 문서가 다른 탭에서 변경되었습니다. 이 탭의 버전은 버전 기록에 보관되어 있습니다.",
   "loadOtherTab": "다른 버전 불러오기",
   "keepMine": "이 버전 유지",
-  "cloudTooLarge": "문서가 너무 커서 계정에 저장할 수 없습니다(한도 약 1MB). 큰 이미지를 삭제하거나 줄인 후 다시 시도하세요."
+  "cloudTooLarge": "문서가 너무 커서 계정에 저장할 수 없습니다(한도 약 1MB). 큰 이미지를 삭제하거나 줄인 후 다시 시도하세요.",
+  "consentText": "편집기 사용 현황을 파악하기 위해 Google 애널리틱스를 사용합니다. 동의하시면 기기에 쿠키가 저장될 수 있습니다. 거부하시면 쿠키 없는 익명 신호만 전송됩니다. 문서는 절대 전송되지 않습니다.",
+  "consentAccept": "동의",
+  "consentDecline": "거부",
+  "consentPolicy": "개인정보처리방침"
  },
  "note": "이 페이지는 기계 번역(자동 번역)되었으며 오류가 있을 수 있습니다. 모국어 번역 품질이 충분하지 않다고 느끼시면 Git 저장소에 기여해 주세요: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

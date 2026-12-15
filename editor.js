@@ -62,7 +62,11 @@ var RT_DEFAULTS = {
 	"otherTabChanged": "This document was changed in another tab. Your version here is kept in Version history.",
 	"loadOtherTab": "Load the other version",
 	"keepMine": "Keep this version",
-	"cloudTooLarge": "This document is too large to save to your account (limit about 1 MB). Remove or shrink large images and try again."
+	"cloudTooLarge": "This document is too large to save to your account (limit about 1 MB). Remove or shrink large images and try again.",
+	"consentText": "We use Google Analytics to see how the editor is used. If you accept, it may store cookies on your device. If you decline, only anonymous pings without cookies are sent. Your documents are never sent.",
+	"consentAccept": "Accept",
+	"consentDecline": "Decline",
+	"consentPolicy": "Privacy policy"
 };
 /* i18n:defaults:end */
 
@@ -105,6 +109,50 @@ document.addEventListener('click', function(e) {
 	var source = a.closest('#lang-switcher') ? 'menu' : a.closest('#lang-suggestion') ? 'suggestion' : 'footer';
 	trackEvent('language_switch', { from_language: from, to_language: to, source: source, transport_type: 'beacon' });
 });
+
+// ── Analytics consent (Consent Mode v2; defaults are set in the page head) ───
+
+function setConsent(granted) {
+	try { localStorage.setItem(window.rtConsentKey, granted ? 'granted' : 'denied'); } catch (e) {}
+	window.rtConsent = granted ? 'granted' : 'denied';
+	if (typeof gtag === 'function') gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });
+	var bar = document.getElementById('consent-banner');
+	if (bar) bar.remove();
+}
+
+function showConsentBanner() {
+	if (EMBED.embedded || document.getElementById('consent-banner')) return;
+	var bar = document.createElement('div');
+	bar.id = 'consent-banner';
+	bar.setAttribute('role', 'region');
+	bar.setAttribute('aria-label', rtT('consentPolicy'));
+	var text = document.createElement('p');
+	text.className = 'mb-2 small';
+	text.textContent = rtT('consentText') + ' ';
+	var link = document.createElement('a');
+	link.href = '/privacy/';
+	link.hreflang = 'en';
+	link.lang = 'en';
+	link.textContent = rtT('consentPolicy');
+	text.appendChild(link);
+	var row = document.createElement('div');
+	row.className = 'd-flex gap-2 flex-wrap';
+	// Same look for both choices so neither is nudged.
+	[['consentAccept', true], ['consentDecline', false]].forEach(function(c) {
+		var b = document.createElement('button');
+		b.type = 'button';
+		b.className = 'btn btn-sm btn-primary px-3';
+		b.textContent = rtT(c[0]);
+		b.addEventListener('click', function() { setConsent(c[1]); });
+		row.appendChild(b);
+	});
+	bar.appendChild(text);
+	bar.appendChild(row);
+	document.body.appendChild(bar);
+}
+
+// Ask once, unless the visitor opted out of tracking entirely or already chose.
+if (!EMBED.embedded && !window.rtNoTrack && !window.rtConsent) showConsentBanner();
 
 // Sign-in funnel: the first cloud save a browser ever makes (compare with `login`).
 function trackFirstCloudSave() {

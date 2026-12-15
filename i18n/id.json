@@ -203,7 +203,8 @@
   "loading-33ce": "Memuat…",
   "no-saved-documents-yet-8ab9": "Belum ada dokumen tersimpan — gunakan ikon awan di bilah alat untuk menyimpan satu di sini.",
   "left-to-right-text-a060": "Teks kiri ke kanan",
-  "right-to-left-text-549f": "Teks kanan ke kiri"
+  "right-to-left-text-549f": "Teks kanan ke kiri",
+  "privacy-settings-ea5b": "Pengaturan privasi"
  },
  "js": {
   "account": "Akun",
@@ -251,7 +252,11 @@
   "otherTabChanged": "Dokumen ini diubah di tab lain. Versi Anda di sini tetap tersimpan di Riwayat versi.",
   "loadOtherTab": "Muat versi lainnya",
   "keepMine": "Pertahankan versi ini",
-  "cloudTooLarge": "Dokumen ini terlalu besar untuk disimpan ke akun Anda (batas sekitar 1 MB). Hapus atau perkecil gambar besar lalu coba lagi."
+  "cloudTooLarge": "Dokumen ini terlalu besar untuk disimpan ke akun Anda (batas sekitar 1 MB). Hapus atau perkecil gambar besar lalu coba lagi.",
+  "consentText": "Kami memakai Google Analytics untuk melihat bagaimana editor digunakan. Jika Anda menerima, cookie dapat disimpan di perangkat Anda. Jika menolak, hanya sinyal anonim tanpa cookie yang dikirim. Dokumen Anda tidak pernah dikirim.",
+  "consentAccept": "Terima",
+  "consentDecline": "Tolak",
+  "consentPolicy": "Kebijakan privasi"
  },
  "note": "Halaman ini diterjemahkan secara otomatis (terjemahan mesin) dan mungkin mengandung kesalahan. Jika menurut Anda terjemahan dalam bahasa ibu Anda kurang baik, silakan berkontribusi pada repositori Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

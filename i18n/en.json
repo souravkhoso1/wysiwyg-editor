@@ -179,6 +179,7 @@
   "markdown-mode-replaces-the-7e0d": "Markdown mode replaces the editor with a split view: a plain-text area on the left where you write in Markdown syntax, and a live HTML preview on the right that updates as you type. It is useful if you prefer writing in Markdown but want to see the rendered output immediately. Toggle the MD button to switch between Markdown and rich-text modes.",
   "available-languages-0221": "Available languages",
   "richtext-online-is-available-d402": "RichText.online is available in the languages below. English is the default.",
+  "privacy-settings-ea5b": "Privacy settings",
   "shortcut-e201": "Shortcut",
   "action-97c8": "Action",
   "enter-in-url-bar-7f89": "<kbd>Enter</kbd> in URL bar",
@@ -251,6 +252,10 @@
   "otherTabChanged": "This document was changed in another tab. Your version here is kept in Version history.",
   "loadOtherTab": "Load the other version",
   "keepMine": "Keep this version",
-  "cloudTooLarge": "This document is too large to save to your account (limit about 1 MB). Remove or shrink large images and try again."
+  "cloudTooLarge": "This document is too large to save to your account (limit about 1 MB). Remove or shrink large images and try again.",
+  "consentText": "We use Google Analytics to see how the editor is used. If you accept, it may store cookies on your device. If you decline, only anonymous pings without cookies are sent. Your documents are never sent.",
+  "consentAccept": "Accept",
+  "consentDecline": "Decline",
+  "consentPolicy": "Privacy policy"
  }
 }

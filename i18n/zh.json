@@ -203,7 +203,8 @@
   "loading-33ce": "加载中…",
   "no-saved-documents-yet-8ab9": "还没有已保存的文档——使用工具栏中的云图标即可在此保存一份。",
   "left-to-right-text-a060": "从左到右的文本",
-  "right-to-left-text-549f": "从右到左的文本"
+  "right-to-left-text-549f": "从右到左的文本",
+  "privacy-settings-ea5b": "隐私设置"
  },
  "js": {
   "account": "账号",
@@ -251,7 +252,11 @@
   "otherTabChanged": "此文档已在另一个标签页中被修改。您当前的版本已保存在版本历史中。",
   "loadOtherTab": "加载另一个版本",
   "keepMine": "保留此版本",
-  "cloudTooLarge": "此文档过大,无法保存到您的账户(上限约 1 MB)。请删除或缩小大图片后重试。"
+  "cloudTooLarge": "此文档过大,无法保存到您的账户(上限约 1 MB)。请删除或缩小大图片后重试。",
+  "consentText": "我们使用 Google Analytics 了解编辑器的使用情况。如果您接受,可能会在您的设备上存储 Cookie。如果您拒绝,则只会发送不含 Cookie 的匿名信号。您的文档绝不会被发送。",
+  "consentAccept": "接受",
+  "consentDecline": "拒绝",
+  "consentPolicy": "隐私政策"
  },
  "note": "本页面为机器翻译（自动翻译），可能存在错误。如果您觉得母语翻译质量不够好，欢迎为 Git 仓库做出贡献：<a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }
