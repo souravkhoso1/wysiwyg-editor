@@ -83,9 +83,11 @@
 	}
 	</script>
 
+	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=7">
+	<link rel="stylesheet" href="/styles.css?v=8">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -142,7 +144,7 @@
 	<div class="container-lg">
 		<header class="mb-3 d-flex justify-content-between align-items-start flex-wrap gap-2">
 			<div style="flex:1 1 320px">
-				<h1 class="h4 fw-bold mb-1" translate="no">RichText.online</h1>
+				<h1 id="site-title" class="h4 fw-bold mb-1" translate="no">RichText.online</h1>
 				<p class="text-muted small mb-0">Kostenloser Online-Editor für formatierten Text – formatieren, exportieren und drucken ohne Anmeldung oder Installation. &middot; <a href="/embed-example.html" class="text-decoration-none">In Ihre Website einbetten&nbsp;&rarr;</a></p>
 			</div>
 			<div class="d-flex align-items-center flex-wrap gap-2">
@@ -163,11 +165,11 @@
 						<li><a class="dropdown-item" href="/id/" hreflang="id" lang="id" translate="no">Bahasa Indonesia</a></li>
 					</ul>
 				</div>
-				<button id="btn-signin" title="Melden Sie sich an, um Dokumente in Ihrem Konto zu speichern und auf jedem Gerät zu öffnen" class="btn btn-sm btn-primary fw-semibold text-nowrap" onmousedown="event.preventDefault()" onclick="signInWithGoogle();">
+				<button id="btn-signin" title="Melden Sie sich an, um Dokumente in Ihrem Konto zu speichern und auf jedem Gerät zu öffnen" class="btn btn-sm btn-primary fw-semibold text-nowrap" onmousedown="event.preventDefault()" onclick="signInWithGoogle();" aria-label="Melden Sie sich an, um Dokumente in Ihrem Konto zu speichern und auf jedem Gerät zu öffnen">
 					<i class="fa-brands fa-google me-1"></i>Mit Google anmelden
 				</button>
 				<div class="dropdown d-inline-block d-none" id="account-widget">
-					<button id="btn-account" title="Konto" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown"></button>
+					<button id="btn-account" title="Konto" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="Konto"></button>
 					<ul class="dropdown-menu dropdown-menu-end" id="account-menu"></ul>
 				</div>
 				<a href="https://buymeacoffee.com/souravkhoso1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-warning fw-semibold text-nowrap">
@@ -176,9 +178,9 @@
 			</div>
 		</header>
 		<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">Diese Seite wurde maschinell übersetzt (automatische Übersetzung) und kann Fehler enthalten. Wenn die Übersetzung in Ihrer Muttersprache nicht gut genug ist, tragen Sie bitte zum Git-Repository bei: <a href="https://github.com/souravkhoso1/wysiwyg-editor" target="_blank" rel="noopener noreferrer">github.com/souravkhoso1/wysiwyg-editor</a></div>
-		<div id="toolbar" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
+		<div id="toolbar" role="toolbar" aria-labelledby="site-title" aria-controls="editor" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
 			<div class="dropdown d-inline-block">
-				<button id="btn-export-menu" title="Dieses Dokument exportieren oder kopieren" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled><i class="fas fa-download me-1"></i>Exportieren</button>
+				<button id="btn-export-menu" title="Dieses Dokument exportieren oder kopieren" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="Dieses Dokument exportieren oder kopieren"><i class="fas fa-download me-1"></i>Exportieren</button>
 				<ul class="dropdown-menu">
 					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><i class="fas fa-copy fa-fw me-2"></i>Formatierten Text kopieren</button></li>
 					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><i class="fas fa-code fa-fw me-2"></i>Als HTML kopieren</button></li>
@@ -192,30 +194,30 @@
 				</ul>
 			</div>
 			<div class="vr mx-1"></div>
-			<button id="btn-bold" title="Fett" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');"><i class="fas fa-bold"></i></button>
-			<button id="btn-italic" title="Kursiv" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');"><i class="fas fa-italic"></i></button>
-			<button id="btn-underline" title="Unterstrichen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');"><i class="fas fa-underline"></i></button>
-			<button id="btn-strikeThrough" title="Durchgestrichen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');"><i class="fas fa-strikethrough"></i></button>
+			<button id="btn-bold" title="Fett" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="Fett"><i class="fas fa-bold"></i></button>
+			<button id="btn-italic" title="Kursiv" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="Kursiv"><i class="fas fa-italic"></i></button>
+			<button id="btn-underline" title="Unterstrichen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="Unterstrichen"><i class="fas fa-underline"></i></button>
+			<button id="btn-strikeThrough" title="Durchgestrichen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="Durchgestrichen"><i class="fas fa-strikethrough"></i></button>
 			<div class="vr mx-1"></div>
-			<button title="Linksbündig" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');"><i class="fas fa-align-left"></i></button>
-			<button title="Zentriert" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');"><i class="fas fa-align-center"></i></button>
-			<button title="Rechtsbündig" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');"><i class="fas fa-align-right"></i></button>
-			<button title="Blocksatz" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');"><i class="fas fa-align-justify"></i></button>
+			<button title="Linksbündig" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="Linksbündig"><i class="fas fa-align-left"></i></button>
+			<button title="Zentriert" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="Zentriert"><i class="fas fa-align-center"></i></button>
+			<button title="Rechtsbündig" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="Rechtsbündig"><i class="fas fa-align-right"></i></button>
+			<button title="Blocksatz" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="Blocksatz"><i class="fas fa-align-justify"></i></button>
 			<div class="vr mx-1"></div>
-			<button title="Ausschneiden" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();"><i class="fas fa-scissors"></i></button>
-			<button title="Kopieren" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();"><i class="fas fa-copy"></i></button>
-			<button title="Einfügen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();"><i class="fas fa-paste"></i></button>
+			<button title="Ausschneiden" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="Ausschneiden"><i class="fas fa-scissors"></i></button>
+			<button title="Kopieren" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="Kopieren"><i class="fas fa-copy"></i></button>
+			<button title="Einfügen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="Einfügen"><i class="fas fa-paste"></i></button>
 			<div class="vr mx-1"></div>
-			<button title="Einzug vergrößern" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');"><i class="fas fa-indent"></i></button>
-			<button title="Einzug verkleinern" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');"><i class="fas fa-outdent"></i></button>
-			<button title="Tiefgestellt" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');"><i class="fas fa-subscript"></i></button>
-			<button title="Hochgestellt" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');"><i class="fas fa-superscript"></i></button>
+			<button title="Einzug vergrößern" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="Einzug vergrößern"><i class="fas fa-indent"></i></button>
+			<button title="Einzug verkleinern" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="Einzug verkleinern"><i class="fas fa-outdent"></i></button>
+			<button title="Tiefgestellt" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="Tiefgestellt"><i class="fas fa-subscript"></i></button>
+			<button title="Hochgestellt" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="Hochgestellt"><i class="fas fa-superscript"></i></button>
 			<div class="vr mx-1"></div>
-			<button title="Rückgängig" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');"><i class="fas fa-rotate-left"></i></button>
-			<button title="Wiederholen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');"><i class="fas fa-rotate-right"></i></button>
+			<button title="Rückgängig" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="Rückgängig"><i class="fas fa-rotate-left"></i></button>
+			<button title="Wiederholen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="Wiederholen"><i class="fas fa-rotate-right"></i></button>
 			<div class="vr mx-1"></div>
-			<button title="Aufzählungsliste" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');"><i class="fas fa-list-ul"></i></button>
-			<button title="Nummerierte Liste" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');"><i class="fas fa-list-ol"></i></button>
+			<button title="Aufzählungsliste" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="Aufzählungsliste"><i class="fas fa-list-ul"></i></button>
+			<button title="Nummerierte Liste" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="Nummerierte Liste"><i class="fas fa-list-ol"></i></button>
 			<select title="Überschrift" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('formatBlock', this.value); this.selectedIndex = 0;">
 				<option value="">Überschrift</option>
 				<option value="H1">H1</option>
@@ -225,9 +227,9 @@
 				<option value="H5">H5</option>
 				<option value="H6">H6</option>
 			</select>
-			<button title="Horizontale Linie" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');">HR</button>
+			<button title="Horizontale Linie" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="Horizontale Linie">HR</button>
 			<div class="dropdown d-inline-block">
-				<button title="Tabelle einfügen" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown"><i class="fas fa-table"></i></button>
+				<button title="Tabelle einfügen" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="Tabelle einfügen"><i class="fas fa-table"></i></button>
 				<ul class="dropdown-menu">
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,2);return false;">2 × 2</a></li>
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,3);return false;">2 × 3</a></li>
@@ -241,18 +243,18 @@
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="tableDeleteCol();return false;">Spalte löschen</a></li>
 				</ul>
 			</div>
-			<button title="Zitat" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');"><i class="fas fa-quote-right"></i></button>
-			<button title="Codeblock" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');"><i class="fas fa-terminal"></i></button>
+			<button title="Zitat" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="Zitat"><i class="fas fa-quote-right"></i></button>
+			<button title="Codeblock" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="Codeblock"><i class="fas fa-terminal"></i></button>
 			<div class="vr mx-1"></div>
-			<button title="Link einfügen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');"><i class="fas fa-link"></i></button>
-			<button title="Link entfernen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');"><i class="fas fa-link-slash"></i></button>
-			<button title="Bild von URL einfügen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');"><i class="fas fa-image"></i></button>
-			<label title="Bild aus Datei hochladen" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()"><i class="fas fa-file-image"></i><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
-			<button title="YouTube-/Vimeo-Video einbetten" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');"><i class="fas fa-video"></i></button>
+			<button title="Link einfügen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="Link einfügen"><i class="fas fa-link"></i></button>
+			<button title="Link entfernen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="Link entfernen"><i class="fas fa-link-slash"></i></button>
+			<button title="Bild von URL einfügen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="Bild von URL einfügen"><i class="fas fa-image"></i></button>
+			<label title="Bild aus Datei hochladen" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="Bild aus Datei hochladen"><i class="fas fa-file-image"></i><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
+			<button title="YouTube-/Vimeo-Video einbetten" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="YouTube-/Vimeo-Video einbetten"><i class="fas fa-video"></i></button>
 			<div class="vr mx-1"></div>
-			<button title="Formatierung löschen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');"><i class="fas fa-eraser"></i></button>
-			<button id="btn-source" title="HTML-Quelltext ein-/ausblenden" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();"><i class="fas fa-code"></i></button>
-			<button id="btn-markdown" title="Markdown-Modus" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();">MD</button>
+			<button title="Formatierung löschen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="Formatierung löschen"><i class="fas fa-eraser"></i></button>
+			<button id="btn-source" title="HTML-Quelltext ein-/ausblenden" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="HTML-Quelltext ein-/ausblenden"><i class="fas fa-code"></i></button>
+			<button id="btn-markdown" title="Markdown-Modus" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="Markdown-Modus">MD</button>
 			<div class="w-100"></div>
 			<select title="Schriftart" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('fontName', this.value); this.selectedIndex = 0;">
 				<option value="">Schrift</option>
@@ -284,18 +286,18 @@
 				<input type="color" class="form-control form-control-color form-control-sm p-0 border" oninput="execCommandWithArg('hiliteColor', this.value);" title="Hintergrundfarbe" />
 			</label>
 			<div class="vr mx-1"></div>
-			<button title="Alles auswählen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('selectAll');">Alles auswählen</button>
-			<button title="Alles löschen" class="btn btn-sm btn-outline-danger" onmousedown="event.preventDefault()" onclick="clearAll();">Alles löschen</button>
+			<button title="Alles auswählen" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('selectAll');" aria-label="Alles auswählen">Alles auswählen</button>
+			<button title="Alles löschen" class="btn btn-sm btn-outline-danger" onmousedown="event.preventDefault()" onclick="clearAll();" aria-label="Alles löschen">Alles löschen</button>
 			<div class="vr mx-1"></div>
-			<button id="btn-toggle-edit" title="Zwischen Bearbeiten und Nur-Lesen wechseln" class="btn btn-sm btn-success" onmousedown="event.preventDefault()" onclick="toggleEdit();">Bearbeiten</button>
-			<button id="btn-share" title="Dokument teilen" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled><i class="fas fa-share-nodes"></i></button>
-			<button id="btn-history" title="Versionsverlauf" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();"><i class="fas fa-clock-rotate-left"></i></button>
-			<button id="btn-cloud-save" title="In der Cloud speichern (Anmeldung erforderlich)" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled><i class="fas fa-cloud-arrow-up"></i></button>
-			<button id="btn-char-picker" title="Sonderzeichen und Emoji" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();"><i class="fas fa-smile"></i></button>
-			<button id="btn-find" title="Suchen und Ersetzen (Strg+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();"><i class="fas fa-search"></i></button>
-			<button title="Tastenkürzel" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal"><i class="fas fa-keyboard"></i></button>
-			<button id="btn-dark-mode" title="Dunkelmodus" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();"><i class="fas fa-moon"></i></button>
-			<button id="btn-fullscreen" title="Vollbild" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();"><i class="fas fa-expand"></i></button>
+			<button id="btn-toggle-edit" title="Zwischen Bearbeiten und Nur-Lesen wechseln" class="btn btn-sm btn-success" onmousedown="event.preventDefault()" onclick="toggleEdit();" aria-label="Zwischen Bearbeiten und Nur-Lesen wechseln">Bearbeiten</button>
+			<button id="btn-share" title="Dokument teilen" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="Dokument teilen"><i class="fas fa-share-nodes"></i></button>
+			<button id="btn-history" title="Versionsverlauf" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="Versionsverlauf"><i class="fas fa-clock-rotate-left"></i></button>
+			<button id="btn-cloud-save" title="In der Cloud speichern (Anmeldung erforderlich)" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="In der Cloud speichern (Anmeldung erforderlich)"><i class="fas fa-cloud-arrow-up"></i></button>
+			<button id="btn-char-picker" title="Sonderzeichen und Emoji" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="Sonderzeichen und Emoji"><i class="fas fa-smile"></i></button>
+			<button id="btn-find" title="Suchen und Ersetzen (Strg+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="Suchen und Ersetzen (Strg+H)"><i class="fas fa-search"></i></button>
+			<button title="Tastenkürzel" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="Tastenkürzel"><i class="fas fa-keyboard"></i></button>
+			<button id="btn-dark-mode" title="Dunkelmodus" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="Dunkelmodus"><i class="fas fa-moon"></i></button>
+			<button id="btn-fullscreen" title="Vollbild" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="Vollbild"><i class="fas fa-expand"></i></button>
 		</div>
 		<div id="url-bar" style="display:none;">
 			<div class="input-group input-group-sm p-2 bg-light border border-top-0 border-bottom-0">
@@ -308,14 +310,14 @@
 		<div id="find-replace-bar" style="display:none;">
 			<div class="d-flex flex-wrap align-items-center gap-2 p-2 bg-light border border-top-0 border-bottom-0">
 				<input type="text" id="find-input" class="form-control form-control-sm" style="max-width:180px" placeholder="Suchen..." />
-				<button class="btn btn-sm btn-outline-secondary" onclick="findPrev();" title="Vorheriger Treffer">&#8593;</button>
-				<button class="btn btn-sm btn-outline-secondary" onclick="findNext();" title="Nächster Treffer">&#8595;</button>
+				<button class="btn btn-sm btn-outline-secondary" onclick="findPrev();" title="Vorheriger Treffer" aria-label="Vorheriger Treffer">&#8593;</button>
+				<button class="btn btn-sm btn-outline-secondary" onclick="findNext();" title="Nächster Treffer" aria-label="Nächster Treffer">&#8595;</button>
 				<div class="vr"></div>
 				<input type="text" id="replace-input" class="form-control form-control-sm" style="max-width:180px" placeholder="Ersetzen durch..." />
 				<button class="btn btn-sm btn-primary" onclick="replaceOne();">Ersetzen</button>
 				<button class="btn btn-sm btn-outline-secondary" onclick="replaceAll();">Alle ersetzen</button>
 				<span id="find-status" class="small text-muted"></span>
-				<button class="btn btn-sm btn-outline-secondary ms-auto" onclick="closeFindReplace();" title="Schließen">&times;</button>
+				<button class="btn btn-sm btn-outline-secondary ms-auto" onclick="closeFindReplace();" title="Schließen" aria-label="Schließen">&times;</button>
 			</div>
 		</div>
 		<div id="char-picker" style="display:none;">
@@ -371,7 +373,7 @@
 			<button class="btn btn-sm btn-outline-info ms-2" onmousedown="event.preventDefault()" onclick="newDocument();">Neues Dokument</button>
 			<button type="button" class="btn-close ms-auto" onclick="dismissSharedBanner();"></button>
 		</div>
-		<div id="editor" class="bg-white border border-bottom-0 p-3 is-empty" contenteditable="true" data-placeholder="Beginnen Sie zu tippen oder fügen Sie Ihren Text hier ein. Ihre Arbeit wird automatisch in diesem Browser gespeichert."></div>
+		<div id="editor" role="textbox" aria-multiline="true" aria-labelledby="site-title" class="bg-white border border-bottom-0 p-3 is-empty" contenteditable="true" data-placeholder="Beginnen Sie zu tippen oder fügen Sie Ihren Text hier ein. Ihre Arbeit wird automatisch in diesem Browser gespeichert."></div>
 		<div id="markdown-pane" class="d-none">
 			<div class="d-flex bg-white border border-top-0 rounded-bottom overflow-hidden" style="min-height: 400px;">
 				<textarea id="markdown-input" class="border-0 p-3 font-monospace" style="flex:1; resize:none; outline:none; min-height:400px;" placeholder="Write Markdown here..."></textarea>
@@ -601,7 +603,7 @@
 					<label class="form-label fw-semibold small">Teilbare URL</label>
 					<div class="input-group mb-1">
 						<input type="text" id="share-url-input" class="form-control form-control-sm font-monospace" readonly>
-						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="URL kopieren"><i class="fas fa-copy"></i></button>
+						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="URL kopieren" aria-label="URL kopieren"><i class="fas fa-copy"></i></button>
 					</div>
 					<div class="d-flex align-items-center justify-content-between mb-2">
 						<span id="share-copy-feedback" class="small text-success"></span>
