@@ -1,0 +1,16 @@
+name: Check generated pages
+on:
+  pull_request:
+  push:
+    branches: [gh-pages]
+jobs:
+  i18n:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate translations
+        run: python3 tools/build_i18n.py check
+      - name: Generated pages are up to date
+        run: |
+          python3 tools/build_i18n.py build
+          git diff --exit-code -- . ':!CLAUDE.md' || { echo "Run 'python3 tools/build_i18n.py build' and commit the result."; exit 1; }
