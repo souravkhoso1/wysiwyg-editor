@@ -148,6 +148,22 @@ mark.find-match-current {
 	border-right: 4px solid #dee2e6;
 }
 
+/* Mixed-direction documents: each paragraph picks its own direction from its first strong character,
+   unless the author set one with the LTR / RTL buttons (an explicit dir attribute). */
+#editor :is(p, h1, h2, h3, h4, h5, h6, li, blockquote, pre, div):not([dir]) {
+	unicode-bidi: plaintext;
+}
+
+#editor blockquote[dir="rtl"] {
+	border-left: 0;
+	border-right: 4px solid #dee2e6;
+}
+
+#editor blockquote[dir="ltr"] {
+	border-right: 0;
+	border-left: 4px solid #dee2e6;
+}
+
 /* Placeholder shown while the editor is empty (text comes from data-placeholder, translated per page) */
 #editor.is-empty::before {
 	content: attr(data-placeholder);

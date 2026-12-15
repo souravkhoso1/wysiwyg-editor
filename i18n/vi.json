@@ -201,7 +201,9 @@
   "save-as-new-copy-79e4": "Lưu thành bản sao mới",
   "my-documents-ec6b": "Tài liệu của tôi",
   "loading-33ce": "Đang tải…",
-  "no-saved-documents-yet-8ab9": "Chưa có tài liệu nào được lưu — hãy dùng biểu tượng đám mây trên thanh công cụ để lưu một tài liệu vào đây."
+  "no-saved-documents-yet-8ab9": "Chưa có tài liệu nào được lưu — hãy dùng biểu tượng đám mây trên thanh công cụ để lưu một tài liệu vào đây.",
+  "left-to-right-text-a060": "Văn bản từ trái sang phải",
+  "right-to-left-text-549f": "Văn bản từ phải sang trái"
  },
  "js": {
   "account": "Tài khoản",

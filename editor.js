@@ -826,6 +826,47 @@ function execCmd(command) {
 	document.execCommand(command, false, null);
 }
 
+// Sets dir="ltr"/"rtl" on every block the selection touches (list items and their lists included),
+// so Arabic/Hebrew and English paragraphs can mix in one document. Clicking the active direction again
+// removes the attribute and the paragraph goes back to automatic detection.
+var DIR_BLOCKS = 'p,h1,h2,h3,h4,h5,h6,li,blockquote,pre,div';
+
+function setTextDirection(dir) {
+	restoreSelection();
+	trackEvent('format', { command: 'direction', value: dir });
+	var sel = window.getSelection();
+	if (!sel.rangeCount) return;
+	var range = sel.getRangeAt(0);
+	function blockOf(node) {
+		var el = node.nodeType === 1 ? node : node.parentElement;
+		var b = el && el.closest(DIR_BLOCKS);
+		return b && b !== editor && editor.contains(b) && !b.classList.contains('video-embed') ? b : null;
+	}
+	// Text typed straight into the editor has no block yet: wrap it in a paragraph first.
+	if (!blockOf(range.startContainer)) {
+		document.execCommand('formatBlock', false, 'p');
+		sel = window.getSelection();
+		if (!sel.rangeCount) return;
+		range = sel.getRangeAt(0);
+	}
+	var blocks = [];
+	var first = blockOf(range.startContainer), last = blockOf(range.endContainer);
+	if (first) blocks.push(first);
+	editor.querySelectorAll(DIR_BLOCKS).forEach(function(b) {
+		if (b !== first && range.intersectsNode(b) && !b.classList.contains('video-embed')) blocks.push(b);
+	});
+	if (last && blocks.indexOf(last) === -1) blocks.push(last);
+	if (!blocks.length) return;
+	// Leaf blocks only: a wrapper <div> around paragraphs should not override them.
+	blocks = blocks.filter(function(b) { return !b.querySelector(DIR_BLOCKS) || b.tagName === 'LI' || b.tagName === 'BLOCKQUOTE'; });
+	var allSame = blocks.every(function(b) { return b.getAttribute('dir') === dir; });
+	blocks.forEach(function(b) {
+		if (allSame) b.removeAttribute('dir');
+		else b.setAttribute('dir', dir);
+	});
+	editor.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
 var colorTrackTimers = {};
 
 function execCommandWithArg(command, arg) {
@@ -1202,7 +1243,7 @@ function loadExporter() {
 	if (exporterLoading) return exporterLoading;
 	exporterLoading = new Promise(function(resolve, reject) {
 		var el = document.createElement('script');
-		el.src = '/export.js?v=1';
+		el.src = '/export.js?v=2';
 		el.onload = resolve;
 		el.onerror = function() { exporterLoading = null; reject(new Error('Could not load export.js')); };
 		document.head.appendChild(el);

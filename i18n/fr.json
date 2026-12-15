@@ -201,7 +201,9 @@
   "save-as-new-copy-79e4": "Enregistrer une nouvelle copie",
   "my-documents-ec6b": "Mes documents",
   "loading-33ce": "Chargement…",
-  "no-saved-documents-yet-8ab9": "Aucun document enregistré pour l'instant — utilisez l'icône de nuage de la barre d'outils pour en enregistrer un ici."
+  "no-saved-documents-yet-8ab9": "Aucun document enregistré pour l'instant — utilisez l'icône de nuage de la barre d'outils pour en enregistrer un ici.",
+  "left-to-right-text-a060": "Texte de gauche à droite",
+  "right-to-left-text-549f": "Texte de droite à gauche"
  },
  "js": {
   "account": "Compte",

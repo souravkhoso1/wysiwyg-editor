@@ -201,7 +201,9 @@
   "save-as-new-copy-79e4": "새 사본으로 저장",
   "my-documents-ec6b": "내 문서",
   "loading-33ce": "불러오는 중…",
-  "no-saved-documents-yet-8ab9": "저장된 문서가 아직 없습니다. 도구 모음의 클라우드 아이콘을 눌러 여기에 저장하세요."
+  "no-saved-documents-yet-8ab9": "저장된 문서가 아직 없습니다. 도구 모음의 클라우드 아이콘을 눌러 여기에 저장하세요.",
+  "left-to-right-text-a060": "왼쪽에서 오른쪽 텍스트",
+  "right-to-left-text-549f": "오른쪽에서 왼쪽 텍스트"
  },
  "js": {
   "account": "계정",

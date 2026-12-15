@@ -378,6 +378,12 @@
 
 	function blockProps(el, ctx) {
 		var s = cs(el), o = { bidi: s.direction === 'rtl' };
+		// Paragraphs without an explicit dir pick their direction from the first strong character
+		// (CSS unicode-bidi: plaintext), which computed `direction` does not report.
+		if (!el.hasAttribute('dir') && s.unicodeBidi === 'plaintext') {
+			var m = /[A-Za-z\u00C0-\u024F\u0370-\u058F\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.exec(el.textContent || '');
+			if (m) o.bidi = RTL_RE.test(m[0]);
+		}
 		if (!o.bidi) {
 			var a = s.textAlign;
 			if (a === 'center') o.jc = 'center'; else if (a === 'right' || a === 'end') o.jc = 'right'; else if (a === 'justify') o.jc = 'both';

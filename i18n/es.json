@@ -201,7 +201,9 @@
   "save-as-new-copy-79e4": "Guardar como copia nueva",
   "my-documents-ec6b": "Mis documentos",
   "loading-33ce": "Cargando…",
-  "no-saved-documents-yet-8ab9": "Aún no hay documentos guardados: usa el icono de la nube de la barra de herramientas para guardar uno aquí."
+  "no-saved-documents-yet-8ab9": "Aún no hay documentos guardados: usa el icono de la nube de la barra de herramientas para guardar uno aquí.",
+  "left-to-right-text-a060": "Texto de izquierda a derecha",
+  "right-to-left-text-549f": "Texto de derecha a izquierda"
  },
  "js": {
   "account": "Cuenta",

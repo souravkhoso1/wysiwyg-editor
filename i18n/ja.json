@@ -201,7 +201,9 @@
   "save-as-new-copy-79e4": "新しいコピーとして保存",
   "my-documents-ec6b": "マイドキュメント",
   "loading-33ce": "読み込み中…",
-  "no-saved-documents-yet-8ab9": "保存されたドキュメントはまだありません。ツールバーのクラウドアイコンから保存できます。"
+  "no-saved-documents-yet-8ab9": "保存されたドキュメントはまだありません。ツールバーのクラウドアイコンから保存できます。",
+  "left-to-right-text-a060": "左から右のテキスト",
+  "right-to-left-text-549f": "右から左のテキスト"
  },
  "js": {
   "account": "アカウント",

@@ -201,7 +201,9 @@
   "save-as-new-copy-79e4": "Als neue Kopie speichern",
   "my-documents-ec6b": "Meine Dokumente",
   "loading-33ce": "Wird geladen…",
-  "no-saved-documents-yet-8ab9": "Noch keine gespeicherten Dokumente – nutzen Sie das Wolkensymbol in der Symbolleiste, um hier eines zu speichern."
+  "no-saved-documents-yet-8ab9": "Noch keine gespeicherten Dokumente – nutzen Sie das Wolkensymbol in der Symbolleiste, um hier eines zu speichern.",
+  "left-to-right-text-a060": "Text von links nach rechts",
+  "right-to-left-text-549f": "Text von rechts nach links"
  },
  "js": {
   "account": "Konto",
