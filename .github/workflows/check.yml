@@ -14,3 +14,5 @@ jobs:
         run: |
           python3 tools/build_i18n.py build
           git diff --exit-code -- . ':!CLAUDE.md' || { echo "Run 'python3 tools/build_i18n.py build' and commit the result."; exit 1; }
+      - name: HTML checks and browser smoke test
+        run: python3 tools/smoke_test.py

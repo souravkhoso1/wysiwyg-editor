@@ -15,5 +15,5 @@ Run `python3 tools/build_i18n.py check` to validate without writing. If you chan
 ## Pull requests
 
 - Target the `gh-pages` branch (it is the live branch).
-- A GitHub Actions check runs `check` and fails if the generated pages are out of date.
+- A GitHub Actions check runs `check`, fails if the generated pages are out of date, and runs `python3 tools/smoke_test.py` (static HTML checks plus a headless-Chrome smoke test of every page; `--static` skips the browser). Run it locally before pushing.
 - Bump `?v=` on `editor.js` / `styles.css` in `index.html` when you change them, so browsers fetch the new file.

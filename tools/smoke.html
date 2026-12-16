@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>smoke</title>
+<!-- Loaded by tools/smoke_test.py in headless Chrome; results are written to #out as JSON. -->
+<pre id="out">pending</pre>
+<script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+<script>
+var PAGES = ['/', '/ja/', '/fr/', '/es/', '/ar/', '/pt/', '/ru/', '/de/', '/zh/', '/ko/', '/vi/', '/id/'];
+var results = [];
+function check(name, ok, detail) { results.push({ name: name, ok: !!ok, detail: detail || '' }); }
+function wait(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+function open(path) {
+	return new Promise(function(resolve) {
+		var f = document.createElement('iframe');
+		f.style.cssText = 'width:1100px;height:800px';
+		f.onload = function() { setTimeout(function() { resolve(f); }, 800); };
+		f.src = path;
+		document.body.appendChild(f);
+	});
+}
+(async function() {
+	for (var i = 0; i < PAGES.length; i++) {
+		var f = await open(PAGES[i]), d = f.contentDocument, w = f.contentWindow, p = PAGES[i];
+		var ed = d.getElementById('editor');
+		check(p + ' editor present', ed && ed.getAttribute('role') === 'textbox');
+		check(p + ' toolbar present', d.querySelector('[role=toolbar]'));
+		check(p + ' lang attribute', d.documentElement.lang);
+		if (p === '/') {
+			w.localStorage.removeItem('richtext-online-content');
+			ed.innerHTML = '<p>Hello <b>big</b> world</p>';
+			ed.dispatchEvent(new Event('input', { bubbles: true }));
+			await wait(900);
+			check('autosave writes localStorage', (w.localStorage.getItem('richtext-online-content') || '').indexOf('big') > -1);
+			check('word counter updates', /3/.test(d.getElementById('counter-text').textContent), d.getElementById('counter-text').textContent);
+			w.openShareModal(); await wait(1500);
+			var url = d.getElementById('share-url-input').value;
+			check('share URL is a #v1: link', url.indexOf('#v1:') > -1, url.slice(0, 60));
+			w.toggleMarkdown(); await wait(1200);
+			var mi = d.getElementById('markdown-input'); mi.value = '# T\n\n**x**'; mi.dispatchEvent(new Event('input'));
+			await wait(1200);
+			check('markdown preview renders', /<h1/.test(d.getElementById('markdown-preview').innerHTML));
+			w.localStorage.removeItem('richtext-online-content');
+		}
+		f.remove();
+	}
+	// shared-link restore
+	var h = '#v1:' + LZString.compressToEncodedURIComponent('<p>Shared <i>text</i></p>');
+	var g = await open('/' + h);
+	check('shared link restores content', g.contentDocument.getElementById('editor').innerHTML.indexOf('Shared') > -1);
+	check('shared link shows banner', getComputedStyle(g.contentDocument.getElementById('shared-banner')).display !== 'none');
+	// embed mode must not touch the visitor's drafts
+	var e = await open('/?embed=1&embed_host=localhost&parent_origin=' + encodeURIComponent(location.origin));
+	e.contentWindow.localStorage.setItem('richtext-online-content', '<p>SECRET</p>');
+	var e2 = await open('/?embed=1&embed_host=localhost&parent_origin=' + encodeURIComponent(location.origin));
+	check('embed does not load saved draft', e2.contentDocument.getElementById('editor').innerHTML.indexOf('SECRET') < 0);
+	e.contentWindow.localStorage.removeItem('richtext-online-content');
+	document.getElementById('out').textContent = JSON.stringify(results);
+})();
+</script>
