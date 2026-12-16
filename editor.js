@@ -650,6 +650,28 @@ function initEmbedMode() {
 	postToParent({ type: 'ready' });
 }
 
+// Libraries needed only for some actions are loaded on demand (pinned, with SRI).
+var LAZY_LIBS = {
+	lz: { global: 'LZString', src: 'https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js', integrity: 'sha384-0d+Gr7vM4Drod8E3hXKgciWJSWbjD/opKLLygI9ktiWbuvlDwQLzU46wJ9s5gsp7' },
+	marked: { global: 'marked', src: 'https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js', integrity: 'sha384-948ahk4ZmxYVYOc+rxN1H2gM1EJ2Duhp7uHtZ4WSLkV4Vtx5MUqnV+l7u9B+jFv+' }
+};
+var lazyLoading = {};
+function loadLib(name) {
+	var lib = LAZY_LIBS[name];
+	if (window[lib.global]) return Promise.resolve();
+	if (lazyLoading[name]) return lazyLoading[name];
+	lazyLoading[name] = new Promise(function(resolve, reject) {
+		var el = document.createElement('script');
+		el.src = lib.src;
+		el.integrity = lib.integrity;
+		el.crossOrigin = 'anonymous';
+		el.onload = resolve;
+		el.onerror = function() { lazyLoading[name] = null; reject(new Error('Could not load ' + name)); };
+		document.head.appendChild(el);
+	});
+	return lazyLoading[name];
+}
+
 (function initContent() {
 	if (EMBED.embedded) {
 		initEmbedMode();
@@ -663,7 +685,11 @@ function initEmbedMode() {
 	if (gistId) {
 		restoreFromGist(gistId);
 	} else if (hash && hash.startsWith('#v1:')) {
-		restoreFromHash(hash.slice(4));
+		restoreFromHash(hash.slice(4)).then(function() {
+			updateCounter();
+			updateEditorActions();
+		});
+		return;
 	} else {
 		restoreFromStorage();
 	}
@@ -682,7 +708,7 @@ function restoreFromStorage() {
 }
 
 function restoreFromHash(compressed) {
-	try {
+	return loadLib('lz').then(function() {
 		var html = LZString.decompressFromEncodedURIComponent(compressed);
 		if (html) {
 			editor.innerHTML = sanitizeHtml(html);
@@ -690,8 +716,10 @@ function restoreFromHash(compressed) {
 			trackEvent('share_link_opened', { method: 'hash' });
 			return;
 		}
-	} catch (e) {}
-	restoreFromStorage();
+		restoreFromStorage();
+	}).catch(function() {
+		restoreFromStorage();
+	});
 }
 
 function showSharedLoadError() {
@@ -871,6 +899,10 @@ function restoreSnapshot(timestamp) {
 function openShareModal() {
 	if (!editor.textContent.trim()) return;
 	trackEvent('open_share');
+	loadLib('lz').then(showShareModal).catch(function() {});
+}
+
+function showShareModal() {
 	var compressed = LZString.compressToEncodedURIComponent(editor.innerHTML);
 	var shareUrl = location.origin + location.pathname + '#v1:' + compressed;
 	document.getElementById('share-url-input').value = shareUrl;
@@ -1532,6 +1564,7 @@ function toggleMarkdown() {
 		btn.classList.replace('btn-outline-secondary', 'btn-primary');
 		setToolbarDisabled(true, 'btn-markdown');
 		document.getElementById('markdown-input').focus();
+		loadLib('marked');
 	} else {
 		editorEl.classList.remove('d-none');
 		counterEl.classList.remove('d-none');
@@ -1544,7 +1577,10 @@ function toggleMarkdown() {
 var mdInput = document.getElementById('markdown-input');
 if (mdInput) {
 	mdInput.addEventListener('input', function() {
-		document.getElementById('markdown-preview').innerHTML = DOMPurify.sanitize(marked.parse(this.value));
+		var text = this.value;
+		loadLib('marked').then(function() {
+			document.getElementById('markdown-preview').innerHTML = DOMPurify.sanitize(marked.parse(text));
+		});
 	});
 }
 
