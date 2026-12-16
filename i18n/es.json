@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "Esto elimina de forma permanente todos los documentos guardados en tu cuenta y tu registro de inicio de sesión en RichText.online. No se puede deshacer.",
   "drafts-stored-in-this-a483": "Los borradores guardados en este navegador no se ven afectados. Primero se te pedirá confirmar con Google. Usa «Exportar todos mis documentos» antes si quieres una copia.",
   "delete-everything-5543": "Eliminar todo",
-  "create-a-fine-grained-d1ce": "Crea un <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token de GitHub de acceso detallado</a> con solo el permiso <strong>Gists: lectura y escritura</strong> y una caducidad corta, y pégalo abajo. Solo se envía a GitHub y nunca se almacena. El Gist es secreto: cualquiera con el enlace puede abrirlo, pero no aparece en tu perfil."
+  "create-a-fine-grained-d1ce": "Crea un <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token de GitHub de acceso detallado</a> con solo el permiso <strong>Gists: lectura y escritura</strong> y una caducidad corta, y pégalo abajo. Solo se envía a GitHub y nunca se almacena. El Gist es secreto: cualquiera con el enlace puede abrirlo, pero no aparece en tu perfil.",
+  "is-richtext-online-free-d585": "¿RichText.online es gratis?",
+  "yes-the-editor-is-110a": "Sí. El editor es gratuito, sin registro y sin instalar nada. Iniciar sesión con Google es opcional y solo hace falta si quieres guardar documentos en tu cuenta.",
+  "where-is-my-document-445b": "¿Dónde se guarda mi documento?",
+  "in-your-browser-s-04d3": "En el almacenamiento local del navegador, en tu propio dispositivo, y se guarda automáticamente mientras escribes. No se sube a ningún sitio salvo que inicies sesión y elijas guardarlo en tu cuenta. Borrar los datos del navegador elimina la copia local, así que exporta lo importante.",
+  "how-do-i-export-0ba2": "¿Cómo exporto mi documento?",
+  "open-the-export-menu-8b82": "Abre el menú Exportar. Puedes copiar el texto con formato o el HTML, o descargar el documento como archivo HTML, Markdown, documento de Word (.docx), texto sin formato o PDF mediante el cuadro de impresión.",
+  "can-i-paste-from-f908": "¿Puedo pegar desde Word o Google Docs?",
+  "yes-pasted-content-keeps-8ec5": "Sí. El contenido pegado conserva su formato, y el marcado propio de Word se limpia para obtener un HTML ordenado.",
+  "how-do-i-share-a019": "¿Cómo comparto un documento?",
+  "click-share-to-get-0530": "Haz clic en Compartir para obtener un enlace que contiene el propio documento, de modo que quien lo abra vea el mismo contenido sin necesitar una cuenta. Los documentos demasiado largos para un enlace pueden compartirse como un Gist privado de GitHub.",
+  "does-it-support-markdown-4e9b": "¿Admite Markdown?",
+  "yes-turn-on-markdown-459b": "Sí. Activa el modo Markdown para una vista dividida con vista previa en directo y luego exporta el resultado como Markdown o HTML.",
+  "can-i-add-the-9f67": "¿Puedo añadir el editor a mi propio sitio web?",
+  "yes-with-a-single-e730": "Sí, con una sola etiqueta script. Consulta la sección sobre cómo incrustar el editor en esta página."
  },
  "js": {
   "account": "Cuenta",

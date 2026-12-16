@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "Thao tác này xóa vĩnh viễn mọi tài liệu bạn đã lưu vào tài khoản và hồ sơ đăng nhập của bạn trên RichText.online. Không thể hoàn tác.",
   "drafts-stored-in-this-a483": "Bản nháp lưu trong trình duyệt này không bị ảnh hưởng. Trước tiên bạn sẽ được yêu cầu xác nhận với Google. Hãy dùng \"Xuất tất cả tài liệu của tôi\" trước nếu bạn muốn có bản sao.",
   "delete-everything-5543": "Xóa tất cả",
-  "create-a-fine-grained-d1ce": "Hãy tạo một <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token GitHub chi tiết</a> chỉ với quyền <strong>Gists: đọc và ghi</strong> và thời hạn ngắn, rồi dán vào bên dưới. Token chỉ được gửi tới GitHub và không bao giờ được lưu. Gist là bí mật: ai có liên kết đều mở được, nhưng nó không hiển thị trên hồ sơ của bạn."
+  "create-a-fine-grained-d1ce": "Hãy tạo một <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token GitHub chi tiết</a> chỉ với quyền <strong>Gists: đọc và ghi</strong> và thời hạn ngắn, rồi dán vào bên dưới. Token chỉ được gửi tới GitHub và không bao giờ được lưu. Gist là bí mật: ai có liên kết đều mở được, nhưng nó không hiển thị trên hồ sơ của bạn.",
+  "is-richtext-online-free-d585": "RichText.online có miễn phí không?",
+  "yes-the-editor-is-110a": "Có. Trình soạn thảo miễn phí, không cần đăng ký và không cần cài đặt. Đăng nhập bằng Google là tùy chọn và chỉ cần khi bạn muốn lưu tài liệu vào tài khoản.",
+  "where-is-my-document-445b": "Tài liệu của tôi được lưu ở đâu?",
+  "in-your-browser-s-04d3": "Trong bộ nhớ cục bộ của trình duyệt trên chính thiết bị của bạn, tự động lưu khi bạn gõ. Tài liệu không được tải lên đâu cả trừ khi bạn đăng nhập và chọn lưu vào tài khoản. Xóa dữ liệu trình duyệt sẽ xóa bản sao cục bộ, vì vậy hãy xuất những nội dung quan trọng.",
+  "how-do-i-export-0ba2": "Làm thế nào để xuất tài liệu?",
+  "open-the-export-menu-8b82": "Mở menu Xuất. Bạn có thể sao chép văn bản có định dạng hoặc HTML, hoặc tải tài liệu xuống dưới dạng tệp HTML, Markdown, tài liệu Word (.docx), văn bản thuần, hoặc PDF qua hộp thoại in.",
+  "can-i-paste-from-f908": "Tôi có thể dán từ Word hoặc Google Docs không?",
+  "yes-pasted-content-keeps-8ec5": "Có. Nội dung dán vào giữ nguyên định dạng, và phần đánh dấu riêng của Word được làm sạch để cho ra HTML gọn gàng.",
+  "how-do-i-share-a019": "Làm thế nào để chia sẻ tài liệu?",
+  "click-share-to-get-0530": "Nhấp Chia sẻ để nhận một liên kết chứa chính tài liệu, nên ai mở liên kết cũng thấy cùng nội dung mà không cần tài khoản. Tài liệu quá dài cho một liên kết có thể được chia sẻ dưới dạng GitHub Gist riêng tư.",
+  "does-it-support-markdown-4e9b": "Có hỗ trợ Markdown không?",
+  "yes-turn-on-markdown-459b": "Có. Bật chế độ Markdown để dùng chế độ chia đôi màn hình với bản xem trước trực tiếp, rồi xuất kết quả dưới dạng Markdown hoặc HTML.",
+  "can-i-add-the-9f67": "Tôi có thể thêm trình soạn thảo vào trang web của mình không?",
+  "yes-with-a-single-e730": "Có, chỉ với một thẻ script. Xem phần về cách nhúng trình soạn thảo trên trang này."
  },
  "js": {
   "account": "Tài khoản",

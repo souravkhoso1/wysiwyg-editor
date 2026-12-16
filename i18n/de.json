@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "Dadurch werden alle in deinem Konto gespeicherten Dokumente und dein Anmeldedatensatz bei RichText.online dauerhaft gelöscht. Das kann nicht rückgängig gemacht werden.",
   "drafts-stored-in-this-a483": "Entwürfe, die in diesem Browser gespeichert sind, bleiben unberührt. Zuerst musst du dich bei Google bestätigen. Nutze vorher „Alle meine Dokumente exportieren“, wenn du eine Kopie möchtest.",
   "delete-everything-5543": "Alles löschen",
-  "create-a-fine-grained-d1ce": "Erstelle ein <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">feingranulares GitHub-Token</a> nur mit der Berechtigung <strong>Gists: Lesen und Schreiben</strong> und kurzer Gültigkeit und füge es unten ein. Es wird nur an GitHub gesendet und nie gespeichert. Das Gist ist geheim: Jeder mit dem Link kann es öffnen, es wird aber nicht in deinem Profil aufgelistet."
+  "create-a-fine-grained-d1ce": "Erstelle ein <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">feingranulares GitHub-Token</a> nur mit der Berechtigung <strong>Gists: Lesen und Schreiben</strong> und kurzer Gültigkeit und füge es unten ein. Es wird nur an GitHub gesendet und nie gespeichert. Das Gist ist geheim: Jeder mit dem Link kann es öffnen, es wird aber nicht in deinem Profil aufgelistet.",
+  "is-richtext-online-free-d585": "Ist RichText.online kostenlos?",
+  "yes-the-editor-is-110a": "Ja. Der Editor ist kostenlos, ohne Registrierung und ohne Installation. Die Anmeldung mit Google ist optional und nur nötig, wenn Sie Dokumente in Ihrem Konto speichern möchten.",
+  "where-is-my-document-445b": "Wo wird mein Dokument gespeichert?",
+  "in-your-browser-s-04d3": "Im lokalen Speicher Ihres Browsers auf Ihrem eigenen Gerät, automatisch während der Eingabe. Es wird nirgendwohin hochgeladen, es sei denn, Sie melden sich an und speichern es in Ihrem Konto. Wenn Sie die Browserdaten löschen, ist auch die lokale Kopie weg – exportieren Sie Wichtiges daher.",
+  "how-do-i-export-0ba2": "Wie exportiere ich mein Dokument?",
+  "open-the-export-menu-8b82": "Öffnen Sie das Menü „Exportieren“. Sie können formatierten Text oder HTML kopieren oder das Dokument als HTML-Datei, Markdown, Word-Dokument (.docx), reinen Text oder über den Druckdialog als PDF herunterladen.",
+  "can-i-paste-from-f908": "Kann ich aus Word oder Google Docs einfügen?",
+  "yes-pasted-content-keeps-8ec5": "Ja. Eingefügte Inhalte behalten ihre Formatierung, und Word-spezifisches Markup wird bereinigt, sodass sauberes HTML entsteht.",
+  "how-do-i-share-a019": "Wie teile ich ein Dokument?",
+  "click-share-to-get-0530": "Klicken Sie auf „Teilen“, um einen Link zu erhalten, der das Dokument selbst enthält – wer ihn öffnet, sieht denselben Inhalt, ohne ein Konto zu brauchen. Dokumente, die für einen Link zu lang sind, lassen sich stattdessen als privater GitHub Gist teilen.",
+  "does-it-support-markdown-4e9b": "Unterstützt es Markdown?",
+  "yes-turn-on-markdown-459b": "Ja. Aktivieren Sie den Markdown-Modus für eine geteilte Ansicht mit Live-Vorschau und exportieren Sie das Ergebnis anschließend als Markdown oder HTML.",
+  "can-i-add-the-9f67": "Kann ich den Editor in meine eigene Website einbinden?",
+  "yes-with-a-single-e730": "Ja, mit einem einzigen Script-Tag. Siehe den Abschnitt zum Einbetten des Editors auf dieser Seite."
  },
  "js": {
   "account": "Konto",

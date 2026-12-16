@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "Cette action supprime définitivement tous les documents enregistrés dans votre compte et votre enregistrement de connexion sur RichText.online. Elle est irréversible.",
   "drafts-stored-in-this-a483": "Les brouillons stockés dans ce navigateur ne sont pas affectés. Vous devrez d'abord confirmer avec Google. Utilisez « Exporter tous mes documents » avant si vous voulez une copie.",
   "delete-everything-5543": "Tout supprimer",
-  "create-a-fine-grained-d1ce": "Créez un <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">jeton GitHub à granularité fine</a> avec uniquement l'autorisation <strong>Gists : lecture et écriture</strong> et une courte durée de validité, puis collez-le ci-dessous. Il est envoyé uniquement à GitHub et jamais stocké. Le Gist est secret : toute personne disposant du lien peut l'ouvrir, mais il n'apparaît pas sur votre profil."
+  "create-a-fine-grained-d1ce": "Créez un <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">jeton GitHub à granularité fine</a> avec uniquement l'autorisation <strong>Gists : lecture et écriture</strong> et une courte durée de validité, puis collez-le ci-dessous. Il est envoyé uniquement à GitHub et jamais stocké. Le Gist est secret : toute personne disposant du lien peut l'ouvrir, mais il n'apparaît pas sur votre profil.",
+  "is-richtext-online-free-d585": "RichText.online est-il gratuit ?",
+  "yes-the-editor-is-110a": "Oui. L'éditeur est gratuit, sans inscription ni installation. La connexion avec Google est facultative et ne sert qu'à enregistrer vos documents dans votre compte.",
+  "where-is-my-document-445b": "Où mon document est-il stocké ?",
+  "in-your-browser-s-04d3": "Dans le stockage local du navigateur, sur votre appareil, avec un enregistrement automatique pendant la saisie. Rien n'est envoyé nulle part, sauf si vous vous connectez et choisissez de l'enregistrer dans votre compte. Effacer les données du navigateur supprime la copie locale : exportez donc ce qui est important.",
+  "how-do-i-export-0ba2": "Comment exporter mon document ?",
+  "open-the-export-menu-8b82": "Ouvrez le menu Exporter. Vous pouvez copier le texte mis en forme ou le HTML, ou télécharger le document au format HTML, Markdown, Word (.docx), texte brut, ou en PDF via la boîte de dialogue d'impression.",
+  "can-i-paste-from-f908": "Puis-je coller depuis Word ou Google Docs ?",
+  "yes-pasted-content-keeps-8ec5": "Oui. Le contenu collé conserve sa mise en forme, et le balisage propre à Word est nettoyé pour obtenir un HTML propre.",
+  "how-do-i-share-a019": "Comment partager un document ?",
+  "click-share-to-get-0530": "Cliquez sur Partager pour obtenir un lien qui contient le document lui-même : toute personne qui l'ouvre voit le même contenu, sans compte. Les documents trop longs pour un lien peuvent être partagés sous forme de Gist GitHub privé.",
+  "does-it-support-markdown-4e9b": "Prend-il en charge Markdown ?",
+  "yes-turn-on-markdown-459b": "Oui. Activez le mode Markdown pour un affichage scindé avec aperçu en direct, puis exportez le résultat en Markdown ou en HTML.",
+  "can-i-add-the-9f67": "Puis-je ajouter l'éditeur à mon propre site ?",
+  "yes-with-a-single-e730": "Oui, avec une seule balise script. Consultez la section sur l'intégration de l'éditeur sur cette page."
  },
  "js": {
   "account": "Compte",

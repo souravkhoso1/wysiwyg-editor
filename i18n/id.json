@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "Ini menghapus secara permanen semua dokumen yang Anda simpan di akun dan catatan masuk Anda di RichText.online. Tindakan ini tidak dapat dibatalkan.",
   "drafts-stored-in-this-a483": "Draf yang tersimpan di browser ini tidak terpengaruh. Anda akan diminta mengonfirmasi dengan Google terlebih dahulu. Gunakan \"Ekspor semua dokumen saya\" sebelumnya jika Anda ingin salinan.",
   "delete-everything-5543": "Hapus semuanya",
-  "create-a-fine-grained-d1ce": "Buat <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token GitHub berbutir halus</a> hanya dengan izin <strong>Gists: baca dan tulis</strong> dan masa berlaku singkat, lalu tempelkan di bawah. Token hanya dikirim ke GitHub dan tidak pernah disimpan. Gist bersifat rahasia: siapa pun yang memiliki tautan dapat membukanya, tetapi tidak tercantum di profil Anda."
+  "create-a-fine-grained-d1ce": "Buat <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">token GitHub berbutir halus</a> hanya dengan izin <strong>Gists: baca dan tulis</strong> dan masa berlaku singkat, lalu tempelkan di bawah. Token hanya dikirim ke GitHub dan tidak pernah disimpan. Gist bersifat rahasia: siapa pun yang memiliki tautan dapat membukanya, tetapi tidak tercantum di profil Anda.",
+  "is-richtext-online-free-d585": "Apakah RichText.online gratis?",
+  "yes-the-editor-is-110a": "Ya. Editor ini gratis, tanpa pendaftaran dan tanpa perlu menginstal apa pun. Masuk dengan Google bersifat opsional dan hanya diperlukan jika Anda ingin menyimpan dokumen ke akun Anda.",
+  "where-is-my-document-445b": "Di mana dokumen saya disimpan?",
+  "in-your-browser-s-04d3": "Di penyimpanan lokal browser pada perangkat Anda sendiri, tersimpan otomatis saat Anda mengetik. Dokumen tidak diunggah ke mana pun kecuali Anda masuk dan memilih menyimpannya ke akun. Menghapus data browser akan menghapus salinan lokal, jadi ekspor hal-hal yang penting.",
+  "how-do-i-export-0ba2": "Bagaimana cara mengekspor dokumen?",
+  "open-the-export-menu-8b82": "Buka menu Ekspor. Anda dapat menyalin teks berformat atau HTML, atau mengunduh dokumen sebagai file HTML, Markdown, dokumen Word (.docx), teks biasa, atau PDF melalui dialog cetak.",
+  "can-i-paste-from-f908": "Bisakah saya menempel dari Word atau Google Docs?",
+  "yes-pasted-content-keeps-8ec5": "Bisa. Konten yang ditempel mempertahankan formatnya, dan markup khusus Word dibersihkan sehingga Anda mendapatkan HTML yang rapi.",
+  "how-do-i-share-a019": "Bagaimana cara membagikan dokumen?",
+  "click-share-to-get-0530": "Klik Bagikan untuk mendapatkan tautan yang berisi dokumen itu sendiri, sehingga siapa pun yang membukanya melihat konten yang sama tanpa perlu akun. Dokumen yang terlalu panjang untuk tautan dapat dibagikan sebagai GitHub Gist privat.",
+  "does-it-support-markdown-4e9b": "Apakah mendukung Markdown?",
+  "yes-turn-on-markdown-459b": "Ya. Aktifkan mode Markdown untuk tampilan terpisah dengan pratinjau langsung, lalu ekspor hasilnya sebagai Markdown atau HTML.",
+  "can-i-add-the-9f67": "Bisakah saya menambahkan editor ke situs web saya sendiri?",
+  "yes-with-a-single-e730": "Bisa, dengan satu tag script. Lihat bagian tentang menyematkan editor di halaman ini."
  },
  "js": {
   "account": "Akun",

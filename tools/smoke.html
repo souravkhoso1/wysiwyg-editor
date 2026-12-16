@@ -62,6 +62,13 @@ function open(path) {
 	await wait(3500);
 	check('v1 embed loader reports ready', embedReady);
 	check('v1 embed loads the translated page', ed.iframe.src.indexOf('/de/?embed=1') > -1, ed.iframe.src);
+	var credit = ed.iframe.contentDocument.getElementById('embed-powered');
+	check('embed shows the Powered by link by default', !!credit && getComputedStyle(credit).display === 'block');
+	var host2 = document.createElement('div'); document.body.appendChild(host2);
+	var ed2 = RichTextEditor.create(host2, { poweredBy: false });
+	await wait(3000);
+	var credit2 = ed2.iframe.contentDocument.getElementById('embed-powered');
+	check('poweredBy:false hides the link', !!credit2 && getComputedStyle(credit2).display === 'none');
 	var gotHtml = await Promise.race([ed.getHTML(), wait(3000).then(function() { return null; })]);
 	check('v1 embed sanitises content and returns HTML', gotHtml === '<p>Hi <b>there</b></p>', String(gotHtml));
 	document.getElementById('out').textContent = JSON.stringify(results);

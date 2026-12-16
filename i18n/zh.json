@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "这将永久删除您保存到账户中的所有文档以及您在 RichText.online 的登录记录,且无法撤销。",
   "drafts-stored-in-this-a483": "保存在此浏览器中的草稿不受影响。系统会先要求您通过 Google 进行确认。如需副本,请先使用“导出我的所有文档”。",
   "delete-everything-5543": "全部删除",
-  "create-a-fine-grained-d1ce": "创建一个仅具有 <strong>Gists:读取和写入</strong>权限且有效期较短的<a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">细粒度 GitHub 令牌</a>,然后粘贴到下方。它只会发送给 GitHub,绝不会被保存。该 Gist 是私密的:任何拥有链接的人都可以打开,但不会显示在您的个人资料中。"
+  "create-a-fine-grained-d1ce": "创建一个仅具有 <strong>Gists:读取和写入</strong>权限且有效期较短的<a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">细粒度 GitHub 令牌</a>,然后粘贴到下方。它只会发送给 GitHub,绝不会被保存。该 Gist 是私密的:任何拥有链接的人都可以打开,但不会显示在您的个人资料中。",
+  "is-richtext-online-free-d585": "RichText.online 免费吗？",
+  "yes-the-editor-is-110a": "是的。编辑器免费使用，无需注册，也无需安装。使用 Google 登录是可选的，只有想把文档保存到账户时才需要。",
+  "where-is-my-document-445b": "我的文档存储在哪里？",
+  "in-your-browser-s-04d3": "存储在你自己设备上浏览器的本地存储中，输入时自动保存。除非你登录并选择保存到账户，否则不会上传到任何地方。清除浏览器数据会删除本地副本，所以重要内容请先导出。",
+  "how-do-i-export-0ba2": "如何导出文档？",
+  "open-the-export-menu-8b82": "打开“导出”菜单。你可以复制带格式的文本或 HTML，也可以将文档下载为 HTML 文件、Markdown、Word 文档 (.docx)、纯文本，或通过打印对话框保存为 PDF。",
+  "can-i-paste-from-f908": "可以从 Word 或 Google 文档粘贴吗？",
+  "yes-pasted-content-keeps-8ec5": "可以。粘贴的内容会保留格式，Word 特有的标记会被清理，得到整洁的 HTML。",
+  "how-do-i-share-a019": "如何分享文档？",
+  "click-share-to-get-0530": "点击“分享”会得到一个包含文档本身的链接，任何打开链接的人无需账户即可看到相同内容。对于链接放不下的长文档，可以改为作为私有 GitHub Gist 分享。",
+  "does-it-support-markdown-4e9b": "支持 Markdown 吗？",
+  "yes-turn-on-markdown-459b": "支持。开启 Markdown 模式即可使用带实时预览的分栏视图，然后将结果导出为 Markdown 或 HTML。",
+  "can-i-add-the-9f67": "可以把编辑器添加到我自己的网站吗？",
+  "yes-with-a-single-e730": "可以，只需一个 script 标签。请参阅本页关于嵌入编辑器的部分。"
  },
  "js": {
   "account": "账号",

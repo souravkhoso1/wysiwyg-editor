@@ -44,6 +44,72 @@
 	<meta name="twitter:description" content="Da formato, estiliza y exporta texto directamente en tu navegador, sin registro ni instalación.">
 	<meta name="twitter:image" content="https://richtext.online/social-preview.png">
 
+	<!-- faq-jsonld:start -->
+	<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	"mainEntity": [
+		{
+			"@type": "Question",
+			"name": "¿RichText.online es gratis?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Sí. El editor es gratuito, sin registro y sin instalar nada. Iniciar sesión con Google es opcional y solo hace falta si quieres guardar documentos en tu cuenta."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "¿Dónde se guarda mi documento?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "En el almacenamiento local del navegador, en tu propio dispositivo, y se guarda automáticamente mientras escribes. No se sube a ningún sitio salvo que inicies sesión y elijas guardarlo en tu cuenta. Borrar los datos del navegador elimina la copia local, así que exporta lo importante."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "¿Cómo exporto mi documento?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Abre el menú Exportar. Puedes copiar el texto con formato o el HTML, o descargar el documento como archivo HTML, Markdown, documento de Word (.docx), texto sin formato o PDF mediante el cuadro de impresión."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "¿Puedo pegar desde Word o Google Docs?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Sí. El contenido pegado conserva su formato, y el marcado propio de Word se limpia para obtener un HTML ordenado."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "¿Cómo comparto un documento?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Haz clic en Compartir para obtener un enlace que contiene el propio documento, de modo que quien lo abra vea el mismo contenido sin necesitar una cuenta. Los documentos demasiado largos para un enlace pueden compartirse como un Gist privado de GitHub."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "¿Admite Markdown?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Sí. Activa el modo Markdown para una vista dividida con vista previa en directo y luego exporta el resultado como Markdown o HTML."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "¿Puedo añadir el editor a mi propio sitio web?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Sí, con una sola etiqueta script. Consulta la sección sobre cómo incrustar el editor en esta página."
+			}
+		}
+	]
+}
+	</script>
+	<!-- faq-jsonld:end -->
 	<!-- Structured data -->
 	<script type="application/ld+json">
 	{
@@ -87,7 +153,7 @@
 	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=10">
+	<link rel="stylesheet" href="/styles.css?v=11">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -98,6 +164,7 @@
     var info = { embedded: embedded, host: '', parentOrigin: '' };
     if (!embedded) return info;
     document.documentElement.classList.add('embed-mode');
+    if (p.get('powered') === '0') document.documentElement.classList.add('embed-no-credit');
     var hostRe = /^[a-z0-9]([a-z0-9.-]{0,98}[a-z0-9])?$/i;
     var host = p.get('embed_host') || '';
     if (!hostRe.test(host)) {
@@ -394,6 +461,8 @@
 			</div>
 		</div>
 		<div id="editor-counter" class="bg-white border border-top-0 rounded-bottom px-3 py-1 small text-muted d-flex justify-content-between align-items-center gap-3"><span id="save-status" aria-live="polite"></span><span id="counter-text">Palabras: 0 | Caracteres: 0</span></div>
+		<a id="embed-powered" class="embed-powered" href="https://richtext.online/?utm_source=embed&amp;utm_medium=powered_by" target="_blank" rel="noopener" translate="no">Powered by RichText.online</a>
+
 		<footer class="mt-5 pt-4 border-top">
 
 			<p class="text-muted small mb-5"><strong>RichText.online</strong> es un editor de texto enriquecido WYSIWYG gratuito que funciona en el navegador. Escribe y da formato a documentos con negrita, cursiva, subrayado, tachado, títulos (H1–H6), listas con viñetas y numeradas, color de texto, color de fondo, tipo de letra, tamaño de fuente, enlaces, imágenes y líneas horizontales. Cambia al modo Markdown para ver una vista previa en directo en paneles divididos, muestra el código fuente HTML o exporta tu documento como un archivo HTML independiente, todo sin crear una cuenta.</p>
@@ -511,11 +580,45 @@
 				</div>
 			</section>
 
+			<section class="mb-5" id="faq">
+				<h2 class="h4 fw-bold mb-3">Preguntas frecuentes</h2>
+				<div class="row g-3 small">
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">¿RichText.online es gratis?</h3>
+						<p>Sí. El editor es gratuito, sin registro y sin instalar nada. Iniciar sesión con Google es opcional y solo hace falta si quieres guardar documentos en tu cuenta.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">¿Dónde se guarda mi documento?</h3>
+						<p>En el almacenamiento local del navegador, en tu propio dispositivo, y se guarda automáticamente mientras escribes. No se sube a ningún sitio salvo que inicies sesión y elijas guardarlo en tu cuenta. Borrar los datos del navegador elimina la copia local, así que exporta lo importante.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">¿Cómo exporto mi documento?</h3>
+						<p>Abre el menú Exportar. Puedes copiar el texto con formato o el HTML, o descargar el documento como archivo HTML, Markdown, documento de Word (.docx), texto sin formato o PDF mediante el cuadro de impresión.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">¿Puedo pegar desde Word o Google Docs?</h3>
+						<p>Sí. El contenido pegado conserva su formato, y el marcado propio de Word se limpia para obtener un HTML ordenado.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">¿Cómo comparto un documento?</h3>
+						<p>Haz clic en Compartir para obtener un enlace que contiene el propio documento, de modo que quien lo abra vea el mismo contenido sin necesitar una cuenta. Los documentos demasiado largos para un enlace pueden compartirse como un Gist privado de GitHub.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">¿Admite Markdown?</h3>
+						<p>Sí. Activa el modo Markdown para una vista dividida con vista previa en directo y luego exporta el resultado como Markdown o HTML.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">¿Puedo añadir el editor a mi propio sitio web?</h3>
+						<p>Sí, con una sola etiqueta script. Consulta la sección sobre cómo incrustar el editor en esta página.</p>
+					</div>
+				</div>
+			</section>
+
 			<section class="mb-5" id="embed">
 				<h2 class="h4 fw-bold mb-3">Inserta el editor en tu propio sitio web</h2>
 				<p class="small">¿Quieres este editor en tu sitio? Añade un contenedor y una etiqueta script. El editor se carga en un marco aislado y tu página puede leer o establecer su contenido con unas pocas líneas de JavaScript.</p>
 <pre class="small bg-white border rounded p-3" dir="ltr"><code>&lt;div id="editor"&gt;&lt;/div&gt;
-&lt;script src="https://richtext.online/embed.js"&gt;&lt;/script&gt;
+&lt;script src="https://richtext.online/v1/embed.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   var ed = RichTextEditor.create('#editor', { height: 400 });
   ed.onChange(function (html) { /* save html */ });

@@ -142,6 +142,19 @@ mark.find-match-current {
 	visibility: hidden;
 }
 
+/* "Powered by" credit: embeds only, host can remove it with poweredBy: false (?powered=0) */
+.embed-powered { display: none; }
+.embed-mode .embed-powered {
+	display: block;
+	text-align: right;
+	font-size: 0.75rem;
+	padding: 0.25rem 0.5rem;
+	color: #6c757d;
+	text-decoration: none;
+}
+.embed-mode .embed-powered:hover { text-decoration: underline; }
+.embed-no-credit .embed-powered { display: none !important; }
+
 /* Right-to-left languages (Arabic) */
 [dir="rtl"] #editor blockquote {
 	border-left: 0;

@@ -16,18 +16,19 @@
 	<h1>Embed RichText.online</h1>
 	<p>Add a container and the script — the editor loads inside an isolated iframe.</p>
 <pre>&lt;div id="editor"&gt;&lt;/div&gt;
-&lt;script src="https://richtext.online/embed.js"&gt;&lt;/script&gt;
+&lt;script src="https://richtext.online/v1/embed.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   var ed = RichTextEditor.create('#editor', {
     height: 400,                        // number (px) or any CSS size
     lang: 'ja',                         // optional: en (default), ja fr es ar pt ru de zh ko vi id
     content: '&lt;p&gt;Initial HTML&lt;/p&gt;',    // optional
+    poweredBy: false,                   // optional: hide the small "Powered by RichText.online" link
     onChange: function (html) { /* fires as the user types */ }
   });
   ed.getHTML().then(function (html) { /* current content */ });
   ed.setHTML('&lt;p&gt;Replace content&lt;/p&gt;');
 &lt;/script&gt;</pre>
-	<p>Or declaratively: <code>&lt;div data-richtext-editor data-height="400" data-lang="ja"&gt;&lt;/div&gt;</code></p>
+	<p>Or declaratively: <code>&lt;div data-richtext-editor data-height="400" data-lang="ja" data-powered-by="false"&gt;&lt;/div&gt;</code></p>
 	<p><strong>Analytics disclosure:</strong> the embedded editor sends anonymous, cookie-free usage events (such as formatting and export actions) to RichText.online's analytics, labelled with your site's hostname. It stores no cookies and does not read the visitor's own saved drafts. Please mention this in your privacy policy; details are in <a href="/privacy/">our privacy policy</a>.</p>
 	<p>The HTML you get back is user-authored — sanitise it (e.g. DOMPurify) before rendering it on your own pages.</p>
 

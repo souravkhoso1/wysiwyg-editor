@@ -230,6 +230,30 @@ def replace_once(s, old, new):
     return s.replace(old, new)
 
 
+FAQ_START, FAQ_END = '<!-- faq-jsonld:start -->', '<!-- faq-jsonld:end -->'
+
+
+def faq_jsonld(page):
+    """FAQPage JSON-LD built from the visible FAQ section (h3 question + p answer), so the two can't differ."""
+    m = re.search(r'<section[^>]*id="faq".*?</section>', page, re.S)
+    if not m:
+        raise SystemExit('FAQ section (id="faq") not found')
+    pairs = re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p[^>]*>(.*?)</p>', m.group(0), re.S)
+    if not pairs:
+        raise SystemExit('FAQ section has no questions')
+    def txt(x):
+        return html.unescape(' '.join(re.sub(r'<[^>]+>', '', x).split()))
+    data = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': txt(q), 'acceptedAnswer': {'@type': 'Answer', 'text': txt(a)}} for q, a in pairs]}
+    body = json.dumps(data, ensure_ascii=False, indent='\t').replace('</', '<\\/')
+    return '%s\n\t<script type="application/ld+json">\n%s\n\t</script>\n\t%s' % (FAQ_START, body, FAQ_END)
+
+
+def with_faq_jsonld(page):
+    a, b = page.index(FAQ_START), page.index(FAQ_END) + len(FAQ_END)
+    return page[:a] + faq_jsonld(page) + page[b:]
+
+
 def build_page(src, segs, code, tr):
     meta = LANGS[code]
     out = src
@@ -257,6 +281,7 @@ def build_page(src, segs, code, tr):
         # the RTL stylesheet is a different file, so it needs its own Subresource Integrity hash
         out = replace_once(out, 'dist/css/bootstrap.min.css" integrity="%s"' % BOOTSTRAP_LTR_SRI,
                            'dist/css/bootstrap.rtl.min.css" integrity="%s"' % BOOTSTRAP_RTL_SRI)
+    out = with_faq_jsonld(out)
     note = '<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">%s</div>' % tr['note']
     out = replace_once(out, '\t\t</header>\n', '\t\t</header>\n\t\t' + note + '\n')
     payload = json.dumps(tr['js'], ensure_ascii=False).replace('</', '<\\/')
@@ -308,6 +333,13 @@ def check_language_lists(src):
 def check(write):
     src = (ROOT / 'index.html').read_text(encoding='utf-8')
     problems = check_language_lists(src)
+    fixed = with_faq_jsonld(src)
+    if fixed != src:
+        if write:
+            (ROOT / 'index.html').write_text(fixed, encoding='utf-8')
+            src = fixed
+        else:
+            problems.append('index.html: FAQ JSON-LD is out of date; run build')
     if problems:
         print('\n'.join(problems))
         raise SystemExit(1)

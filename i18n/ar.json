@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "سيؤدي هذا إلى حذف جميع المستندات التي حفظتها في حسابك وسجل تسجيل الدخول الخاص بك في RichText.online نهائيًا. لا يمكن التراجع عن ذلك.",
   "drafts-stored-in-this-a483": "لا تتأثر المسودات المخزّنة في هذا المتصفح. سيُطلب منك التأكيد عبر Google أولًا. استخدم «تصدير كل مستنداتي» قبل ذلك إذا أردت نسخة.",
   "delete-everything-5543": "حذف كل شيء",
-  "create-a-fine-grained-d1ce": "أنشئ <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">رمز GitHub دقيق الصلاحيات</a> بصلاحية <strong>Gists: قراءة وكتابة</strong> فقط ومدة صلاحية قصيرة، ثم الصقه أدناه. يُرسل إلى GitHub فقط ولا يُخزَّن أبدًا. الـ Gist سري: يمكن لأي شخص لديه الرابط فتحه، لكنه لا يظهر في ملفك الشخصي."
+  "create-a-fine-grained-d1ce": "أنشئ <a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">رمز GitHub دقيق الصلاحيات</a> بصلاحية <strong>Gists: قراءة وكتابة</strong> فقط ومدة صلاحية قصيرة، ثم الصقه أدناه. يُرسل إلى GitHub فقط ولا يُخزَّن أبدًا. الـ Gist سري: يمكن لأي شخص لديه الرابط فتحه، لكنه لا يظهر في ملفك الشخصي.",
+  "is-richtext-online-free-d585": "هل RichText.online مجاني؟",
+  "yes-the-editor-is-110a": "نعم. المحرر مجاني، دون تسجيل ودون تثبيت أي شيء. تسجيل الدخول عبر Google اختياري، ويلزم فقط إذا أردت حفظ المستندات في حسابك.",
+  "where-is-my-document-445b": "أين يُخزَّن مستندي؟",
+  "in-your-browser-s-04d3": "في التخزين المحلي للمتصفح على جهازك، ويُحفظ تلقائيًا أثناء الكتابة. لا يُرفع إلى أي مكان ما لم تسجّل الدخول وتختر حفظه في حسابك. مسح بيانات المتصفح يحذف النسخة المحلية، لذا صدّر ما هو مهم.",
+  "how-do-i-export-0ba2": "كيف أصدّر مستندي؟",
+  "open-the-export-menu-8b82": "افتح قائمة التصدير. يمكنك نسخ النص المنسّق أو HTML، أو تنزيل المستند كملف HTML أو Markdown أو مستند Word ‏(.docx) أو نص عادي، أو بصيغة PDF عبر نافذة الطباعة.",
+  "can-i-paste-from-f908": "هل يمكنني اللصق من Word أو Google Docs؟",
+  "yes-pasted-content-keeps-8ec5": "نعم. يحتفظ المحتوى الملصوق بتنسيقه، ويتم تنظيف ترميز Word الخاص للحصول على HTML مرتب.",
+  "how-do-i-share-a019": "كيف أشارك مستندًا؟",
+  "click-share-to-get-0530": "انقر على «مشاركة» للحصول على رابط يحتوي على المستند نفسه، فيرى كل من يفتحه المحتوى ذاته دون حاجة إلى حساب. يمكن مشاركة المستندات الطويلة جدًا على الرابط كـ GitHub Gist خاص.",
+  "does-it-support-markdown-4e9b": "هل يدعم Markdown؟",
+  "yes-turn-on-markdown-459b": "نعم. فعّل وضع Markdown للحصول على عرض مقسّم مع معاينة مباشرة، ثم صدّر النتيجة بصيغة Markdown أو HTML.",
+  "can-i-add-the-9f67": "هل يمكنني إضافة المحرر إلى موقعي؟",
+  "yes-with-a-single-e730": "نعم، بوسم script واحد. راجع القسم الخاص بتضمين المحرر في هذه الصفحة."
  },
  "js": {
   "account": "الحساب",

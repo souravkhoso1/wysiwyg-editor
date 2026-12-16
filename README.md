@@ -52,7 +52,7 @@ Third-party scripts (Bootstrap, marked, DOMPurify, LZ-String, Font Awesome, the 
 
 ```html
 <div id="editor"></div>
-<script src="https://richtext.online/embed.js"></script>
+<script src="https://richtext.online/v1/embed.js"></script>
 <script>
   var ed = RichTextEditor.create('#editor', { height: 400 });
   ed.onChange(function (html) { /* save html */ });

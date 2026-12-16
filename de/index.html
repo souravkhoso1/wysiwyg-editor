@@ -44,6 +44,72 @@
 	<meta name="twitter:description" content="Formatieren, gestalten und exportieren Sie Text direkt im Browser – ohne Anmeldung und ohne Installation.">
 	<meta name="twitter:image" content="https://richtext.online/social-preview.png">
 
+	<!-- faq-jsonld:start -->
+	<script type="application/ld+json">
+{
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	"mainEntity": [
+		{
+			"@type": "Question",
+			"name": "Ist RichText.online kostenlos?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Ja. Der Editor ist kostenlos, ohne Registrierung und ohne Installation. Die Anmeldung mit Google ist optional und nur nötig, wenn Sie Dokumente in Ihrem Konto speichern möchten."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Wo wird mein Dokument gespeichert?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Im lokalen Speicher Ihres Browsers auf Ihrem eigenen Gerät, automatisch während der Eingabe. Es wird nirgendwohin hochgeladen, es sei denn, Sie melden sich an und speichern es in Ihrem Konto. Wenn Sie die Browserdaten löschen, ist auch die lokale Kopie weg – exportieren Sie Wichtiges daher."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Wie exportiere ich mein Dokument?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Öffnen Sie das Menü „Exportieren“. Sie können formatierten Text oder HTML kopieren oder das Dokument als HTML-Datei, Markdown, Word-Dokument (.docx), reinen Text oder über den Druckdialog als PDF herunterladen."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Kann ich aus Word oder Google Docs einfügen?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Ja. Eingefügte Inhalte behalten ihre Formatierung, und Word-spezifisches Markup wird bereinigt, sodass sauberes HTML entsteht."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Wie teile ich ein Dokument?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Klicken Sie auf „Teilen“, um einen Link zu erhalten, der das Dokument selbst enthält – wer ihn öffnet, sieht denselben Inhalt, ohne ein Konto zu brauchen. Dokumente, die für einen Link zu lang sind, lassen sich stattdessen als privater GitHub Gist teilen."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Unterstützt es Markdown?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Ja. Aktivieren Sie den Markdown-Modus für eine geteilte Ansicht mit Live-Vorschau und exportieren Sie das Ergebnis anschließend als Markdown oder HTML."
+			}
+		},
+		{
+			"@type": "Question",
+			"name": "Kann ich den Editor in meine eigene Website einbinden?",
+			"acceptedAnswer": {
+				"@type": "Answer",
+				"text": "Ja, mit einem einzigen Script-Tag. Siehe den Abschnitt zum Einbetten des Editors auf dieser Seite."
+			}
+		}
+	]
+}
+	</script>
+	<!-- faq-jsonld:end -->
 	<!-- Structured data -->
 	<script type="application/ld+json">
 	{
@@ -87,7 +153,7 @@
 	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=10">
+	<link rel="stylesheet" href="/styles.css?v=11">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -98,6 +164,7 @@
     var info = { embedded: embedded, host: '', parentOrigin: '' };
     if (!embedded) return info;
     document.documentElement.classList.add('embed-mode');
+    if (p.get('powered') === '0') document.documentElement.classList.add('embed-no-credit');
     var hostRe = /^[a-z0-9]([a-z0-9.-]{0,98}[a-z0-9])?$/i;
     var host = p.get('embed_host') || '';
     if (!hostRe.test(host)) {
@@ -394,6 +461,8 @@
 			</div>
 		</div>
 		<div id="editor-counter" class="bg-white border border-top-0 rounded-bottom px-3 py-1 small text-muted d-flex justify-content-between align-items-center gap-3"><span id="save-status" aria-live="polite"></span><span id="counter-text">Wörter: 0 | Zeichen: 0</span></div>
+		<a id="embed-powered" class="embed-powered" href="https://richtext.online/?utm_source=embed&amp;utm_medium=powered_by" target="_blank" rel="noopener" translate="no">Powered by RichText.online</a>
+
 		<footer class="mt-5 pt-4 border-top">
 
 			<p class="text-muted small mb-5"><strong>RichText.online</strong> ist ein kostenloser, browserbasierter WYSIWYG-Editor für formatierten Text. Schreiben und formatieren Sie Dokumente mit Fett, Kursiv, Unterstrichen, Durchgestrichen, Überschriften (H1–H6), Aufzählungs- und nummerierten Listen, Text- und Hintergrundfarbe, Schriftart, Schriftgröße, Links, Bildern und horizontalen Linien. Wechseln Sie in den Markdown-Modus für eine Live-Vorschau im geteilten Fenster, zeigen Sie den HTML-Quelltext an oder exportieren Sie Ihr Dokument als eigenständige HTML-Datei – alles ohne Konto.</p>
@@ -511,11 +580,45 @@
 				</div>
 			</section>
 
+			<section class="mb-5" id="faq">
+				<h2 class="h4 fw-bold mb-3">Häufig gestellte Fragen</h2>
+				<div class="row g-3 small">
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">Ist RichText.online kostenlos?</h3>
+						<p>Ja. Der Editor ist kostenlos, ohne Registrierung und ohne Installation. Die Anmeldung mit Google ist optional und nur nötig, wenn Sie Dokumente in Ihrem Konto speichern möchten.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">Wo wird mein Dokument gespeichert?</h3>
+						<p>Im lokalen Speicher Ihres Browsers auf Ihrem eigenen Gerät, automatisch während der Eingabe. Es wird nirgendwohin hochgeladen, es sei denn, Sie melden sich an und speichern es in Ihrem Konto. Wenn Sie die Browserdaten löschen, ist auch die lokale Kopie weg – exportieren Sie Wichtiges daher.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">Wie exportiere ich mein Dokument?</h3>
+						<p>Öffnen Sie das Menü „Exportieren“. Sie können formatierten Text oder HTML kopieren oder das Dokument als HTML-Datei, Markdown, Word-Dokument (.docx), reinen Text oder über den Druckdialog als PDF herunterladen.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">Kann ich aus Word oder Google Docs einfügen?</h3>
+						<p>Ja. Eingefügte Inhalte behalten ihre Formatierung, und Word-spezifisches Markup wird bereinigt, sodass sauberes HTML entsteht.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">Wie teile ich ein Dokument?</h3>
+						<p>Klicken Sie auf „Teilen“, um einen Link zu erhalten, der das Dokument selbst enthält – wer ihn öffnet, sieht denselben Inhalt, ohne ein Konto zu brauchen. Dokumente, die für einen Link zu lang sind, lassen sich stattdessen als privater GitHub Gist teilen.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">Unterstützt es Markdown?</h3>
+						<p>Ja. Aktivieren Sie den Markdown-Modus für eine geteilte Ansicht mit Live-Vorschau und exportieren Sie das Ergebnis anschließend als Markdown oder HTML.</p>
+					</div>
+					<div class="col-md-6">
+						<h3 class="h6 fw-semibold">Kann ich den Editor in meine eigene Website einbinden?</h3>
+						<p>Ja, mit einem einzigen Script-Tag. Siehe den Abschnitt zum Einbetten des Editors auf dieser Seite.</p>
+					</div>
+				</div>
+			</section>
+
 			<section class="mb-5" id="embed">
 				<h2 class="h4 fw-bold mb-3">Den Editor in die eigene Website einbetten</h2>
 				<p class="small">Möchten Sie diesen Editor auf Ihrer eigenen Website nutzen? Fügen Sie einen Container und ein Script-Tag hinzu. Der Editor wird in einem isolierten Frame geladen, und Ihre Seite kann seinen Inhalt mit wenigen Zeilen JavaScript lesen oder setzen.</p>
 <pre class="small bg-white border rounded p-3" dir="ltr"><code>&lt;div id="editor"&gt;&lt;/div&gt;
-&lt;script src="https://richtext.online/embed.js"&gt;&lt;/script&gt;
+&lt;script src="https://richtext.online/v1/embed.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   var ed = RichTextEditor.create('#editor', { height: 400 });
   ed.onChange(function (html) { /* save html */ });

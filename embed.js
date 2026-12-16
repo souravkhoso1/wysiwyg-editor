@@ -15,7 +15,7 @@
  * Elements with a data-richtext-editor attribute are initialised automatically
  * (optional data-height / data-content / data-lang).
  *
- * Options: height, content, lang ('en' default; ja fr es ar pt ru de zh ko vi id),
+ * Options: poweredBy (false hides the small "Powered by RichText.online" link), height, content, lang ('en' default; ja fr es ar pt ru de zh ko vi id),
  * onChange, onReady.
  */
 (function () {
@@ -38,6 +38,8 @@
 		var src = base + (lang === 'en' ? '/' : '/' + lang + '/') + '?embed=1' +
 			'&embed_host=' + encodeURIComponent(location.hostname) +
 			'&parent_origin=' + encodeURIComponent(location.origin);
+		// small "Powered by RichText.online" link under the editor; hosts can remove it
+		if (options.poweredBy === false || container.getAttribute('data-powered-by') === 'false') src += '&powered=0';
 
 		var iframe = document.createElement('iframe');
 		iframe.src = src;

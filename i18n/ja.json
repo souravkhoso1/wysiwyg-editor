@@ -208,7 +208,21 @@
   "this-permanently-deletes-every-a449": "アカウントに保存したすべてのドキュメントと、RichText.online のサインイン情報を完全に削除します。この操作は元に戻せません。",
   "drafts-stored-in-this-a483": "このブラウザに保存された下書きは影響を受けません。最初にGoogleで確認が求められます。コピーが必要な場合は、事前に「すべてのドキュメントをエクスポート」を使ってください。",
   "delete-everything-5543": "すべて削除",
-  "create-a-fine-grained-d1ce": "<a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">細かい粒度の GitHub トークン</a>を、<strong>Gists の読み取りと書き込み</strong>の権限のみ・短い有効期限で作成し、下に貼り付けてください。トークンは GitHub にのみ送信され、保存されることはありません。Gist はシークレットです。リンクを知っている人は開けますが、プロフィールには表示されません。"
+  "create-a-fine-grained-d1ce": "<a href=\"https://github.com/settings/personal-access-tokens/new?name=RichText.online&expires_in=7\" target=\"_blank\" rel=\"noopener noreferrer\">細かい粒度の GitHub トークン</a>を、<strong>Gists の読み取りと書き込み</strong>の権限のみ・短い有効期限で作成し、下に貼り付けてください。トークンは GitHub にのみ送信され、保存されることはありません。Gist はシークレットです。リンクを知っている人は開けますが、プロフィールには表示されません。",
+  "is-richtext-online-free-d585": "RichText.online は無料ですか？",
+  "yes-the-editor-is-110a": "はい。エディタは無料で、登録もインストールも不要です。Google でのログインは任意で、ドキュメントをアカウントに保存したい場合のみ必要です。",
+  "where-is-my-document-445b": "ドキュメントはどこに保存されますか？",
+  "in-your-browser-s-04d3": "お使いのデバイスのブラウザのローカルストレージに、入力するたびに自動保存されます。ログインしてアカウントへの保存を選ばない限り、どこにもアップロードされません。ブラウザのデータを消去するとローカルのコピーも消えるため、大切な内容はエクスポートしてください。",
+  "how-do-i-export-0ba2": "ドキュメントをエクスポートするには？",
+  "open-the-export-menu-8b82": "エクスポートメニューを開きます。書式付きテキストや HTML をコピーしたり、HTML ファイル、Markdown、Word 文書 (.docx)、プレーンテキストとしてダウンロードしたり、印刷ダイアログから PDF に保存したりできます。",
+  "can-i-paste-from-f908": "Word や Google ドキュメントから貼り付けられますか？",
+  "yes-pasted-content-keeps-8ec5": "はい。貼り付けた内容は書式が保持され、Word 固有のマークアップは整理されて、すっきりした HTML になります。",
+  "how-do-i-share-a019": "ドキュメントを共有するには？",
+  "click-share-to-get-0530": "「共有」をクリックすると、ドキュメントそのものを含むリンクが作成されます。リンクを開いた人は、アカウントなしで同じ内容を見られます。リンクに収まらない長いドキュメントは、非公開の GitHub Gist として共有できます。",
+  "does-it-support-markdown-4e9b": "Markdown に対応していますか？",
+  "yes-turn-on-markdown-459b": "はい。Markdown モードをオンにすると、ライブプレビュー付きの分割表示になり、結果を Markdown または HTML としてエクスポートできます。",
+  "can-i-add-the-9f67": "自分のウェブサイトにエディタを追加できますか？",
+  "yes-with-a-single-e730": "はい。スクリプトタグ 1 つで追加できます。このページのエディタの埋め込みに関するセクションをご覧ください。"
  },
  "js": {
   "account": "アカウント",
