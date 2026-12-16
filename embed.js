@@ -1,7 +1,11 @@
 /* RichText.online embeddable editor.
  *
+ * Use the pinned loader in production: https://richtext.online/v1/embed.js
+ * /v1/ only receives bug fixes that keep the API below working; breaking changes would ship
+ * as /v2/. This file (/embed.js) is the moving "latest" copy and can change.
+ *
  *   <div id="editor"></div>
- *   <script src="https://richtext.online/embed.js"></script>
+ *   <script src="https://richtext.online/v1/embed.js"></script>
  *   <script>
  *     var ed = RichTextEditor.create('#editor', { height: 500, content: '<p>Hello</p>' });
  *     ed.onChange(function(html) { ... });

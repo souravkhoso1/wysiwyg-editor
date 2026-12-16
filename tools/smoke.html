@@ -54,6 +54,16 @@ function open(path) {
 	var e2 = await open('/?embed=1&embed_host=localhost&parent_origin=' + encodeURIComponent(location.origin));
 	check('embed does not load saved draft', e2.contentDocument.getElementById('editor').innerHTML.indexOf('SECRET') < 0);
 	e.contentWindow.localStorage.removeItem('richtext-online-content');
+	// pinned embed loader: ready message, setHTML sanitising, getHTML round trip
+	await new Promise(function(res) { var sc = document.createElement('script'); sc.src = '/v1/embed.js'; sc.onload = res; document.head.appendChild(sc); });
+	var host = document.createElement('div'); document.body.appendChild(host);
+	var embedReady = false;
+	var ed = RichTextEditor.create(host, { lang: 'de', content: '<p>Hi <script>alert(1)<\/script><b>there</b></p>', onReady: function() { embedReady = true; } });
+	await wait(3500);
+	check('v1 embed loader reports ready', embedReady);
+	check('v1 embed loads the translated page', ed.iframe.src.indexOf('/de/?embed=1') > -1, ed.iframe.src);
+	var gotHtml = await Promise.race([ed.getHTML(), wait(3000).then(function() { return null; })]);
+	check('v1 embed sanitises content and returns HTML', gotHtml === '<p>Hi <b>there</b></p>', String(gotHtml));
 	document.getElementById('out').textContent = JSON.stringify(results);
 })();
 </script>

@@ -31,13 +31,27 @@
 	<p><strong>Analytics disclosure:</strong> the embedded editor sends anonymous, cookie-free usage events (such as formatting and export actions) to RichText.online's analytics, labelled with your site's hostname. It stores no cookies and does not read the visitor's own saved drafts. Please mention this in your privacy policy; details are in <a href="/privacy/">our privacy policy</a>.</p>
 	<p>The HTML you get back is user-authored — sanitise it (e.g. DOMPurify) before rendering it on your own pages.</p>
 
+	<h2>Versions</h2>
+	<p>Load <code>https://richtext.online/v1/embed.js</code>. The <code>/v1/</code> loader is frozen: it only gets bug fixes that keep the API above working, and a breaking change would be published as <code>/v2/</code>, so your site keeps working. <code>https://richtext.online/embed.js</code> is the moving "latest" copy; don't use it in production. The editor itself (inside the iframe) is always the current site, but the message format between it and the loader (<code>{rt: 1, type: ...}</code>) is versioned the same way.</p>
+
+	<h2>Security model</h2>
+	<ul>
+		<li><strong>Isolation.</strong> The editor runs in a cross-origin iframe served from <code>richtext.online</code>. Your page's scripts, cookies and storage cannot be reached from the editor, and the editor's cannot be reached from your page. They only talk through <code>postMessage</code>; the loader accepts messages only from its own iframe and from <code>https://richtext.online</code>, and the editor accepts messages only from the page that framed it and sends only to that page's origin.</li>
+		<li><strong>What the iframe can do.</strong> It has no <code>sandbox</code> attribute (the editor needs scripts) and is allowed <code>clipboard-read</code>, <code>clipboard-write</code> and <code>fullscreen</code>. It does not read the visitor's saved drafts or version history from richtext.online, does not offer sign-in, cloud saving or history, starts no service worker and loads no Firebase. Content comes only from your page (<code>content</code> / <code>setHTML</code>).</li>
+		<li><strong>Content going in.</strong> <code>content</code> and <code>setHTML</code> are sanitised inside the editor (DOMPurify; <code>&lt;iframe&gt;</code> is kept only for YouTube and Vimeo embed URLs). Scripts and event handlers are removed.</li>
+		<li><strong>Content coming out is untrusted.</strong> <code>getHTML()</code> and <code>onChange</code> return the editor's HTML as typed or pasted by the visitor. Always sanitise it again on your server and before inserting it into a page (for example with DOMPurify), and don't store it unsanitised. Pasted or inserted images are included as <code>data:</code> URIs and can be large; set your own size limits.</li>
+		<li><strong>Content Security Policy.</strong> If your site sets a CSP, allow <code>https://richtext.online</code> in <code>script-src</code> (for the loader) and <code>frame-src</code> (for the iframe).</li>
+		<li><strong>Framing.</strong> richtext.online can be framed by any site (GitHub Pages cannot restrict this), so don't treat "this iframe loaded on my page" as proof of anything. The <code>embed_host</code> label in our analytics comes from a URL parameter and is not tamper-proof.</li>
+		<li><strong>Analytics.</strong> The embedded editor sends anonymous, cookie-free usage events labelled with your site's hostname; it reads and writes no storage of the visitor's. See the disclosure below and the <a href="/privacy/">privacy policy</a>.</li>
+	</ul>
+
 	<h2>Live demo</h2>
 	<div id="editor"></div>
 	<button id="get">Get HTML</button>
 	<button id="set">Set sample HTML</button>
 	<div id="output"></div>
 
-	<script src="embed.js"></script>
+	<script src="v1/embed.js"></script>
 	<script>
 		var ed = RichTextEditor.create('#editor', {
 			height: 400,
