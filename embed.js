@@ -9,11 +9,16 @@
  *   </script>
  *
  * Elements with a data-richtext-editor attribute are initialised automatically
- * (optional data-height / data-content).
+ * (optional data-height / data-content / data-lang).
+ *
+ * Options: height, content, lang ('en' default; ja fr es ar pt ru de zh ko vi id),
+ * onChange, onReady.
  */
 (function () {
 	var script = document.currentScript;
 	var base = script && script.src ? new URL(script.src).origin : 'https://richtext.online';
+
+	var LANGS = ['en', 'ja', 'fr', 'es', 'ar', 'pt', 'ru', 'de', 'zh', 'ko', 'vi', 'id'];
 
 	function toCssSize(v) {
 		return typeof v === 'number' ? v + 'px' : String(v);
@@ -24,7 +29,9 @@
 		var container = typeof target === 'string' ? document.querySelector(target) : target;
 		if (!container) throw new Error('RichTextEditor: target element not found');
 
-		var src = base + '/?embed=1' +
+		var lang = String(options.lang || container.getAttribute('data-lang') || '').toLowerCase().slice(0, 2);
+		if (LANGS.indexOf(lang) < 0) lang = 'en';
+		var src = base + (lang === 'en' ? '/' : '/' + lang + '/') + '?embed=1' +
 			'&embed_host=' + encodeURIComponent(location.hostname) +
 			'&parent_origin=' + encodeURIComponent(location.origin);
 
