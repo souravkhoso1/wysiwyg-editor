@@ -222,7 +222,11 @@
   "does-it-support-markdown-4e9b": "Markdown に対応していますか？",
   "yes-turn-on-markdown-459b": "はい。Markdown モードをオンにすると、ライブプレビュー付きの分割表示になり、結果を Markdown または HTML としてエクスポートできます。",
   "can-i-add-the-9f67": "自分のウェブサイトにエディタを追加できますか？",
-  "yes-with-a-single-e730": "はい。スクリプトタグ 1 つで追加できます。このページのエディタの埋め込みに関するセクションをご覧ください。"
+  "yes-with-a-single-e730": "はい。スクリプトタグ 1 つで追加できます。このページのエディタの埋め込みに関するセクションをご覧ください。",
+  "ltr-left-to-right-5ac8": "LTR: 左から右のテキスト",
+  "rtl-right-to-left-87ce": "RTL: 右から左のテキスト",
+  "hr-horizontal-rule-e9d9": "HR: 水平線",
+  "md-markdown-mode-0dc8": "MD: Markdownモード"
  },
  "js": {
   "account": "アカウント",

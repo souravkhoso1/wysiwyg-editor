@@ -222,7 +222,11 @@
   "does-it-support-markdown-4e9b": "Ele é compatível com Markdown?",
   "yes-turn-on-markdown-459b": "Sim. Ative o modo Markdown para uma visualização dividida com pré-visualização ao vivo e depois exporte o resultado como Markdown ou HTML.",
   "can-i-add-the-9f67": "Posso adicionar o editor ao meu próprio site?",
-  "yes-with-a-single-e730": "Sim, com uma única tag script. Veja a seção sobre como incorporar o editor nesta página."
+  "yes-with-a-single-e730": "Sim, com uma única tag script. Veja a seção sobre como incorporar o editor nesta página.",
+  "ltr-left-to-right-5ac8": "LTR: Texto da esquerda para a direita",
+  "rtl-right-to-left-87ce": "RTL: Texto da direita para a esquerda",
+  "hr-horizontal-rule-e9d9": "HR: Linha horizontal",
+  "md-markdown-mode-0dc8": "MD: Modo Markdown"
  },
  "js": {
   "account": "Conta",

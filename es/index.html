@@ -153,7 +153,7 @@
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=12">
+	<link rel="stylesheet" href="/styles.css?v=14">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -162,7 +162,11 @@
     var p = new URLSearchParams(location.search);
     var embedded = p.get('embed') === '1';
     var info = { embedded: embedded, host: '', parentOrigin: '' };
-    if (!embedded) return info;
+    if (!embedded) {
+      // Show the signed-in header layout before first paint (the avatar replaces the wide sign-in button), so the page doesn't shift when Firebase finishes loading
+      try { if (localStorage.getItem('richtext-online-signed-in') === '1') document.documentElement.classList.add('rt-signed-in'); } catch (e) {}
+      return info;
+    }
     document.documentElement.classList.add('embed-mode');
     if (p.get('powered') === '0') document.documentElement.classList.add('embed-no-credit');
     var hostRe = /^[a-z0-9]([a-z0-9.-]{0,98}[a-z0-9])?$/i;
@@ -226,7 +230,7 @@
 			</div>
 			<div class="d-flex align-items-center flex-wrap gap-2">
 				<div class="dropdown" id="lang-switcher">
-					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="Idioma" aria-label="Idioma"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">Español</span></button>
+					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="Idioma"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">Español</span></button>
 					<ul class="dropdown-menu dropdown-menu-end">
 						<li><a class="dropdown-item" href="/" hreflang="en" lang="en" translate="no">English</a></li>
 						<li><a class="dropdown-item" href="/ja/" hreflang="ja" lang="ja" translate="no">日本語</a></li>
@@ -255,6 +259,7 @@
 			</div>
 		</header>
 		<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">Esta página se ha traducido automáticamente (traducción automática) y puede contener errores. Si consideras que la traducción no es lo bastante buena en tu lengua materna, contribuye al repositorio de Git: <a href="https://github.com/souravkhoso1/wysiwyg-editor" target="_blank" rel="noopener noreferrer">github.com/souravkhoso1/wysiwyg-editor</a></div>
+		<main>
 		<div id="toolbar" role="toolbar" aria-labelledby="site-title" aria-controls="editor" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
 			<div class="dropdown d-inline-block">
 				<button id="btn-export-menu" title="Exportar o copiar este documento" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="Exportar o copiar este documento"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg>Exportar</button>
@@ -280,8 +285,8 @@
 			<button title="Centrar" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="Centrar"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-center"></use></svg></button>
 			<button title="Alinear a la derecha" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="Alinear a la derecha"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-right"></use></svg></button>
 			<button title="Justificar" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="Justificar"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-justify"></use></svg></button>
-			<button title="Texto de izquierda a derecha" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="Texto de izquierda a derecha"><span translate="no" class="fw-semibold small">LTR</span></button>
-			<button title="Texto de derecha a izquierda" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="Texto de derecha a izquierda"><span translate="no" class="fw-semibold small">RTL</span></button>
+			<button title="Texto de izquierda a derecha" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="LTR: Texto de izquierda a derecha"><span translate="no" class="fw-semibold small">LTR</span></button>
+			<button title="Texto de derecha a izquierda" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="RTL: Texto de derecha a izquierda"><span translate="no" class="fw-semibold small">RTL</span></button>
 			<div class="vr mx-1"></div>
 			<button title="Cortar" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="Cortar"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scissors"></use></svg></button>
 			<button title="Copiar" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="Copiar"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
@@ -306,7 +311,7 @@
 				<option value="H5">H5</option>
 				<option value="H6">H6</option>
 			</select>
-			<button title="Línea horizontal" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="Línea horizontal">HR</button>
+			<button title="Línea horizontal" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="HR: Línea horizontal">HR</button>
 			<div class="dropdown d-inline-block">
 				<button title="Insertar tabla" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="Insertar tabla"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-table"></use></svg></button>
 				<ul class="dropdown-menu">
@@ -328,12 +333,12 @@
 			<button title="Insertar enlace" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="Insertar enlace"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg></button>
 			<button title="Quitar enlace" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="Quitar enlace"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link-slash"></use></svg></button>
 			<button title="Insertar imagen desde URL" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="Insertar imagen desde URL"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg></button>
-			<label title="Subir imagen desde un archivo" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="Subir imagen desde un archivo"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
+			<label title="Subir imagen desde un archivo" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" aria-label="Subir imagen desde un archivo" onchange="insertImageFromFile(this)"></label>
 			<button title="Insertar vídeo de YouTube / Vimeo" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="Insertar vídeo de YouTube / Vimeo"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-video"></use></svg></button>
 			<div class="vr mx-1"></div>
 			<button title="Borrar formato" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="Borrar formato"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-eraser"></use></svg></button>
 			<button id="btn-source" title="Mostrar/ocultar código HTML" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="Mostrar/ocultar código HTML"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg></button>
-			<button id="btn-markdown" title="Modo Markdown" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="Modo Markdown">MD</button>
+			<button id="btn-markdown" title="Modo Markdown" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="MD: Modo Markdown">MD</button>
 			<div class="w-100"></div>
 			<select title="Tipo de letra" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('fontName', this.value); this.selectedIndex = 0;">
 				<option value="">Fuente</option>
@@ -461,6 +466,7 @@
 			</div>
 		</div>
 		<div id="editor-counter" class="bg-white border border-top-0 rounded-bottom px-3 py-1 small text-muted d-flex justify-content-between align-items-center gap-3"><span id="save-status" aria-live="polite"></span><span id="counter-text">Palabras: 0 | Caracteres: 0</span></div>
+		</main>
 		<a id="embed-powered" class="embed-powered" href="https://richtext.online/?utm_source=embed&amp;utm_medium=powered_by" target="_blank" rel="noopener" translate="no">Powered by RichText.online</a>
 
 		<footer class="mt-5 pt-4 border-top">
@@ -817,6 +823,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" crossorigin="anonymous"></script>
 	<script>window.RT_I18N = {"account": "Cuenta", "myDocuments": "Mis documentos", "signOut": "Cerrar sesión", "signInFailed": "Error al iniciar sesión: {msg}", "untitledDocument": "Documento sin título", "saveFailed": "No se pudo guardar el documento.", "loadDocsFailed": "No se pudieron cargar los documentos: {msg}", "open": "Abrir", "deleteConfirm": "¿Eliminar este documento? Esta acción no se puede deshacer.", "loadingShared": "Cargando el documento compartido…", "sharedLoadFailed": "No se pudo cargar el documento compartido.", "justNow": "Ahora mismo", "emptyDocument": "(documento vacío)", "restore": "Restaurar", "copied": "¡Copiado!", "gistTokenRequired": "Introduce un token de acceso personal de GitHub.", "creating": "Creando…", "createGist": "Crear Gist", "gistCreated": "¡Gist creado! La URL de arriba se ha actualizado: cópiala y compártela.", "gistApiError": "Error de la API de GitHub ({status})", "gistFailed": "No se pudo crear el Gist.", "unsupportedVideo": "URL no compatible: pega un enlace de YouTube o Vimeo.", "imageLoadFailed": "No se pudo cargar la imagen: comprueba la URL.", "counter": "Palabras: {words} | Caracteres: {chars}", "darkMode": "Modo oscuro", "lightMode": "Modo claro", "fullscreen": "Pantalla completa", "exitFullscreen": "Salir de pantalla completa", "noMatches": "Sin coincidencias", "matchOf": "{current} de {total}", "allReplaced": "Todo reemplazado", "editingOn": "Edición", "editingOff": "Solo lectura", "signInUnavailable": "Inicio de sesión no disponible: no se pudieron cargar los servicios de Google. Comprueba tu conexión o tu bloqueador de contenido e inténtalo de nuevo.", "close": "Cerrar", "clipboardBlocked": "Tu navegador ha bloqueado el acceso al portapapeles. Usa Ctrl/Cmd+C, X o V.", "exportFailed": "No se pudo crear el archivo. Inténtalo de nuevo.", "savedLocal": "Guardado en este navegador", "savedCloud": "Guardado en tu cuenta", "cloudDirty": "Los cambios aún no se han guardado en tu cuenta", "cloudHint": "Has iniciado sesión. Usa el botón de la nube de la barra de herramientas para guardar este documento en tu cuenta y abrirlo en cualquier dispositivo.", "saveLocalFailed": "No se pudo guardar en este navegador: el almacenamiento está lleno. Exporta o copia tu trabajo.", "otherTabChanged": "Este documento se modificó en otra pestaña. Tu versión se conserva en el historial de versiones.", "loadOtherTab": "Cargar la otra versión", "keepMine": "Mantener esta versión", "cloudTooLarge": "Este documento es demasiado grande para guardarlo en tu cuenta (límite de 1 MB aproximadamente). Elimina o reduce las imágenes grandes e inténtalo de nuevo.", "consentText": "Usamos Google Analytics para ver cómo se utiliza el editor. Si aceptas, puede guardar cookies en tu dispositivo. Si rechazas, solo se envían señales anónimas sin cookies. Tus documentos nunca se envían.", "consentAccept": "Aceptar", "consentDecline": "Rechazar", "consentPolicy": "Política de privacidad", "exportAllDocs": "Exportar todos mis documentos", "deleteAccountItem": "Eliminar mi cuenta y mis documentos", "noDocsToExport": "No tienes documentos guardados para exportar.", "exportDocsFailed": "No se pudieron exportar tus documentos: {msg}", "accountDeleted": "Tu cuenta y tus documentos guardados se eliminaron.", "deleteAccountFailed": "No se pudo eliminar tu cuenta: {msg}", "deleteCancelled": "Eliminación cancelada: no se completó la confirmación de inicio de sesión. No se eliminó nada.", "deletePartial": "Tus documentos se eliminaron, pero falló la eliminación de tu registro de inicio de sesión: {msg}. Escribe a support@richtext.online.", "libLoadFailed": "No se pudo cargar una parte del editor necesaria para esto. Comprueba tu conexión e inténtalo de nuevo."};</script>
-	<script src="/editor.js?v=16"></script>
+	<script src="/editor.js?v=17"></script>
 </body>
 </html>

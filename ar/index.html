@@ -153,7 +153,7 @@
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=12">
+	<link rel="stylesheet" href="/styles.css?v=14">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -162,7 +162,11 @@
     var p = new URLSearchParams(location.search);
     var embedded = p.get('embed') === '1';
     var info = { embedded: embedded, host: '', parentOrigin: '' };
-    if (!embedded) return info;
+    if (!embedded) {
+      // Show the signed-in header layout before first paint (the avatar replaces the wide sign-in button), so the page doesn't shift when Firebase finishes loading
+      try { if (localStorage.getItem('richtext-online-signed-in') === '1') document.documentElement.classList.add('rt-signed-in'); } catch (e) {}
+      return info;
+    }
     document.documentElement.classList.add('embed-mode');
     if (p.get('powered') === '0') document.documentElement.classList.add('embed-no-credit');
     var hostRe = /^[a-z0-9]([a-z0-9.-]{0,98}[a-z0-9])?$/i;
@@ -226,7 +230,7 @@
 			</div>
 			<div class="d-flex align-items-center flex-wrap gap-2">
 				<div class="dropdown" id="lang-switcher">
-					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="اللغة" aria-label="اللغة"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">العربية</span></button>
+					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="اللغة"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">العربية</span></button>
 					<ul class="dropdown-menu dropdown-menu-end">
 						<li><a class="dropdown-item" href="/" hreflang="en" lang="en" translate="no">English</a></li>
 						<li><a class="dropdown-item" href="/ja/" hreflang="ja" lang="ja" translate="no">日本語</a></li>
@@ -255,6 +259,7 @@
 			</div>
 		</header>
 		<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">تمت ترجمة هذه الصفحة آليًا (ترجمة آلية) وقد تحتوي على أخطاء. إذا رأيت أن الترجمة ليست جيدة بما يكفي بلغتك الأم، فيرجى المساهمة في مستودع Git عبر الرابط التالي: <a href="https://github.com/souravkhoso1/wysiwyg-editor" target="_blank" rel="noopener noreferrer">github.com/souravkhoso1/wysiwyg-editor</a></div>
+		<main>
 		<div id="toolbar" role="toolbar" aria-labelledby="site-title" aria-controls="editor" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
 			<div class="dropdown d-inline-block">
 				<button id="btn-export-menu" title="تصدير هذا المستند أو نسخه" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="تصدير هذا المستند أو نسخه"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg>تصدير</button>
@@ -280,8 +285,8 @@
 			<button title="توسيط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="توسيط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-center"></use></svg></button>
 			<button title="محاذاة لليمين" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="محاذاة لليمين"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-right"></use></svg></button>
 			<button title="ضبط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="ضبط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-justify"></use></svg></button>
-			<button title="نص من اليسار إلى اليمين" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="نص من اليسار إلى اليمين"><span translate="no" class="fw-semibold small">LTR</span></button>
-			<button title="نص من اليمين إلى اليسار" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="نص من اليمين إلى اليسار"><span translate="no" class="fw-semibold small">RTL</span></button>
+			<button title="نص من اليسار إلى اليمين" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="LTR: نص من اليسار إلى اليمين"><span translate="no" class="fw-semibold small">LTR</span></button>
+			<button title="نص من اليمين إلى اليسار" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="RTL: نص من اليمين إلى اليسار"><span translate="no" class="fw-semibold small">RTL</span></button>
 			<div class="vr mx-1"></div>
 			<button title="قص" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="قص"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scissors"></use></svg></button>
 			<button title="نسخ" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="نسخ"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
@@ -306,7 +311,7 @@
 				<option value="H5">H5</option>
 				<option value="H6">H6</option>
 			</select>
-			<button title="خط أفقي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="خط أفقي">HR</button>
+			<button title="خط أفقي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="HR: خط أفقي">HR</button>
 			<div class="dropdown d-inline-block">
 				<button title="إدراج جدول" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="إدراج جدول"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-table"></use></svg></button>
 				<ul class="dropdown-menu">
@@ -328,12 +333,12 @@
 			<button title="إدراج رابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="إدراج رابط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg></button>
 			<button title="إزالة الرابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="إزالة الرابط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link-slash"></use></svg></button>
 			<button title="إدراج صورة من رابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="إدراج صورة من رابط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg></button>
-			<label title="رفع صورة من ملف" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="رفع صورة من ملف"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
+			<label title="رفع صورة من ملف" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" aria-label="رفع صورة من ملف" onchange="insertImageFromFile(this)"></label>
 			<button title="تضمين فيديو من YouTube / Vimeo" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="تضمين فيديو من YouTube / Vimeo"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-video"></use></svg></button>
 			<div class="vr mx-1"></div>
 			<button title="مسح التنسيق" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="مسح التنسيق"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-eraser"></use></svg></button>
 			<button id="btn-source" title="تبديل عرض شيفرة HTML" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="تبديل عرض شيفرة HTML"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg></button>
-			<button id="btn-markdown" title="وضع Markdown" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="وضع Markdown">MD</button>
+			<button id="btn-markdown" title="وضع Markdown" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="MD: وضع Markdown">MD</button>
 			<div class="w-100"></div>
 			<select title="نوع الخط" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('fontName', this.value); this.selectedIndex = 0;">
 				<option value="">الخط</option>
@@ -461,6 +466,7 @@
 			</div>
 		</div>
 		<div id="editor-counter" class="bg-white border border-top-0 rounded-bottom px-3 py-1 small text-muted d-flex justify-content-between align-items-center gap-3"><span id="save-status" aria-live="polite"></span><span id="counter-text">الكلمات: 0 | الأحرف: 0</span></div>
+		</main>
 		<a id="embed-powered" class="embed-powered" href="https://richtext.online/?utm_source=embed&amp;utm_medium=powered_by" target="_blank" rel="noopener" translate="no">Powered by RichText.online</a>
 
 		<footer class="mt-5 pt-4 border-top">
@@ -817,6 +823,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" crossorigin="anonymous"></script>
 	<script>window.RT_I18N = {"account": "الحساب", "myDocuments": "مستنداتي", "signOut": "تسجيل الخروج", "signInFailed": "فشل تسجيل الدخول: {msg}", "untitledDocument": "مستند بلا عنوان", "saveFailed": "تعذّر حفظ المستند.", "loadDocsFailed": "تعذّر تحميل المستندات: {msg}", "open": "فتح", "deleteConfirm": "هل تريد حذف هذا المستند؟ لا يمكن التراجع عن هذا الإجراء.", "loadingShared": "جارٍ تحميل المستند المشترك…", "sharedLoadFailed": "تعذّر تحميل المستند المشترك.", "justNow": "الآن", "emptyDocument": "(مستند فارغ)", "restore": "استعادة", "copied": "تم النسخ!", "gistTokenRequired": "الرجاء إدخال رمز وصول شخصي من GitHub.", "creating": "جارٍ الإنشاء…", "createGist": "إنشاء Gist", "gistCreated": "تم إنشاء Gist! تم تحديث الرابط أعلاه — انسخه وشاركه.", "gistApiError": "خطأ في واجهة GitHub البرمجية ({status})", "gistFailed": "تعذّر إنشاء Gist.", "unsupportedVideo": "رابط غير مدعوم — الصق رابط YouTube أو Vimeo.", "imageLoadFailed": "تعذّر تحميل الصورة — تحقق من الرابط.", "counter": "الكلمات: {words} | الأحرف: {chars}", "darkMode": "الوضع الداكن", "lightMode": "الوضع الفاتح", "fullscreen": "ملء الشاشة", "exitFullscreen": "الخروج من ملء الشاشة", "noMatches": "لا توجد نتائج", "matchOf": "{current} من {total}", "allReplaced": "تم استبدال الكل", "editingOn": "التحرير", "editingOff": "قراءة فقط", "signInUnavailable": "تسجيل الدخول غير متاح: تعذّر تحميل خدمات Google. تحقق من اتصالك أو من مانع المحتوى ثم أعد المحاولة.", "close": "إغلاق", "clipboardBlocked": "حظر متصفحك الوصول إلى الحافظة. استخدم Ctrl/Cmd+C أو X أو V بدلًا من ذلك.", "exportFailed": "تعذّر إنشاء الملف. حاول مرة أخرى.", "savedLocal": "تم الحفظ في هذا المتصفح", "savedCloud": "تم الحفظ في حسابك", "cloudDirty": "لم تُحفظ التغييرات في حسابك بعد", "cloudHint": "تم تسجيل دخولك. استخدم زر السحابة في شريط الأدوات لحفظ هذا المستند في حسابك وفتحه على أي جهاز.", "saveLocalFailed": "تعذّر الحفظ في هذا المتصفح: مساحة التخزين ممتلئة. صدّر عملك أو انسخه.", "otherTabChanged": "تم تغيير هذا المستند في علامة تبويب أخرى. تم الاحتفاظ بنسختك هنا في سجل الإصدارات.", "loadOtherTab": "تحميل النسخة الأخرى", "keepMine": "الاحتفاظ بهذه النسخة", "cloudTooLarge": "هذا المستند كبير جدًا بحيث لا يمكن حفظه في حسابك (الحد الأقصى نحو 1 ميغابايت). احذف الصور الكبيرة أو صغّرها وأعد المحاولة.", "consentText": "نستخدم Google Analytics لمعرفة كيفية استخدام المحرر. إذا وافقت فقد يخزّن ملفات تعريف الارتباط على جهازك. وإذا رفضت فلن تُرسل سوى إشارات مجهولة بدون ملفات تعريف الارتباط. لا تُرسل مستنداتك أبدًا.", "consentAccept": "قبول", "consentDecline": "رفض", "consentPolicy": "سياسة الخصوصية", "exportAllDocs": "تصدير كل مستنداتي", "deleteAccountItem": "حذف حسابي ومستنداتي", "noDocsToExport": "ليس لديك مستندات محفوظة للتصدير.", "exportDocsFailed": "تعذّر تصدير مستنداتك: {msg}", "accountDeleted": "تم حذف حسابك ومستنداتك المحفوظة.", "deleteAccountFailed": "تعذّر حذف حسابك: {msg}", "deleteCancelled": "أُلغي الحذف: لم يكتمل تأكيد تسجيل الدخول. لم يُحذف أي شيء.", "deletePartial": "تم حذف مستنداتك، لكن فشل حذف سجل تسجيل الدخول: {msg}. يرجى مراسلة support@richtext.online.", "libLoadFailed": "تعذّر تحميل جزء من المحرر مطلوب لهذه الميزة. تحقق من اتصالك وحاول مرة أخرى."};</script>
-	<script src="/editor.js?v=16"></script>
+	<script src="/editor.js?v=17"></script>
 </body>
 </html>

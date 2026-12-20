@@ -321,3 +321,20 @@ mark.find-match-current {
 	color: inherit;
 	text-decoration: underline;
 }
+
+/* Accessibility (Lighthouse): contrast of links and muted text on the light background, footer link tap targets */
+html:not([data-bs-theme="dark"]) {
+	--bs-link-color: #0a58ca;
+	--bs-link-color-rgb: 10, 88, 202;
+	--bs-link-hover-color: #084298;
+	--bs-link-hover-color-rgb: 8, 66, 152;
+}
+html:not([data-bs-theme="dark"]) .text-muted { color: #5c636a !important; }
+html:not([data-bs-theme="dark"]) .btn-link { --bs-btn-color: #0a58ca; }
+footer .list-inline-item > a { display: inline-block; padding: 0.35rem 0.1rem; }
+#site-title ~ p a.text-decoration-none, header p a.text-decoration-none { text-decoration: underline !important; }
+
+/* Signed-in hint (set in the head before paint): same header layout as after sign-in, to avoid a layout shift */
+html.rt-signed-in #btn-signin { display: none !important; }
+html.rt-signed-in #account-widget { display: inline-block !important; }
+html.rt-signed-in #btn-account:empty::before { content: ""; display: inline-block; width: 20px; height: 20px; vertical-align: middle; }

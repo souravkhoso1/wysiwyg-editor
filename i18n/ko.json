@@ -222,7 +222,11 @@
   "does-it-support-markdown-4e9b": "Markdown을 지원하나요?",
   "yes-turn-on-markdown-459b": "네. Markdown 모드를 켜면 실시간 미리보기가 있는 분할 화면을 쓸 수 있고, 결과를 Markdown이나 HTML로 내보낼 수 있습니다.",
   "can-i-add-the-9f67": "내 웹사이트에 편집기를 추가할 수 있나요?",
-  "yes-with-a-single-e730": "네, script 태그 하나면 됩니다. 이 페이지의 편집기 삽입 섹션을 참고하세요."
+  "yes-with-a-single-e730": "네, script 태그 하나면 됩니다. 이 페이지의 편집기 삽입 섹션을 참고하세요.",
+  "ltr-left-to-right-5ac8": "LTR: 왼쪽에서 오른쪽 텍스트",
+  "rtl-right-to-left-87ce": "RTL: 오른쪽에서 왼쪽 텍스트",
+  "hr-horizontal-rule-e9d9": "HR: 가로줄",
+  "md-markdown-mode-0dc8": "MD: Markdown 모드"
  },
  "js": {
   "account": "계정",

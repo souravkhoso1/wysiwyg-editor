@@ -222,7 +222,11 @@
   "does-it-support-markdown-4e9b": "هل يدعم Markdown؟",
   "yes-turn-on-markdown-459b": "نعم. فعّل وضع Markdown للحصول على عرض مقسّم مع معاينة مباشرة، ثم صدّر النتيجة بصيغة Markdown أو HTML.",
   "can-i-add-the-9f67": "هل يمكنني إضافة المحرر إلى موقعي؟",
-  "yes-with-a-single-e730": "نعم، بوسم script واحد. راجع القسم الخاص بتضمين المحرر في هذه الصفحة."
+  "yes-with-a-single-e730": "نعم، بوسم script واحد. راجع القسم الخاص بتضمين المحرر في هذه الصفحة.",
+  "ltr-left-to-right-5ac8": "LTR: نص من اليسار إلى اليمين",
+  "rtl-right-to-left-87ce": "RTL: نص من اليمين إلى اليسار",
+  "hr-horizontal-rule-e9d9": "HR: خط أفقي",
+  "md-markdown-mode-0dc8": "MD: وضع Markdown"
  },
  "js": {
   "account": "الحساب",

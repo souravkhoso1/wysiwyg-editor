@@ -388,6 +388,7 @@ function updateAccountUI(user) {
 	if (user) {
 		signInBtn.classList.add('d-none');
 		widget.classList.remove('d-none');
+		document.documentElement.classList.remove('rt-signed-in');
 
 		btn.innerHTML = '';
 		if (user.photoURL) {
@@ -450,6 +451,7 @@ function updateAccountUI(user) {
 	} else {
 		signInBtn.classList.remove('d-none');
 		widget.classList.add('d-none');
+		document.documentElement.classList.remove('rt-signed-in');
 	}
 }
 

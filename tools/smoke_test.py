@@ -91,17 +91,25 @@ def browser_checks():
             super().__init__(*a, directory=ROOT, **k)
         def log_message(self, *a):
             pass
-    socketserver.TCPServer.allow_reuse_address = True
-    srv = socketserver.TCPServer(('127.0.0.1', 0), Quiet)
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    socketserver.ThreadingTCPServer.daemon_threads = True
+    srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), Quiet)
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()
+    m = None
     try:
-        out = subprocess.run([chrome, '--headless=new', '--no-sandbox', '--disable-gpu', '--virtual-time-budget=120000',
-                              '--dump-dom', 'http://127.0.0.1:%d/tools/smoke.html' % port],
-                             capture_output=True, text=True, timeout=240).stdout
+        # the page loads real CDN scripts under headless Chrome's virtual clock, which occasionally
+        # stalls before the harness finishes, so retry a stalled run a few times
+        for attempt in range(5):
+            out = subprocess.run([chrome, '--headless=new', '--no-sandbox', '--disable-gpu', '--virtual-time-budget=120000',
+                                  '--dump-dom', 'http://localhost:%d/tools/smoke.html' % port],
+                                 capture_output=True, text=True, timeout=240).stdout
+            m = re.search(r'<pre id="out">(.*?)</pre>', out, re.S)
+            if m and m.group(1) != 'pending':
+                break
+            print('browser run stalled (attempt %d), retrying' % (attempt + 1))
     finally:
         srv.shutdown()
-    m = re.search(r'<pre id="out">(.*?)</pre>', out, re.S)
     if not m or m.group(1) == 'pending':
         return ['browser run did not finish (harness result missing)']
     results = json.loads(html.unescape(m.group(1)))

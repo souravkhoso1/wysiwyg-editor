@@ -222,7 +222,11 @@
   "does-it-support-markdown-4e9b": "Unterstützt es Markdown?",
   "yes-turn-on-markdown-459b": "Ja. Aktivieren Sie den Markdown-Modus für eine geteilte Ansicht mit Live-Vorschau und exportieren Sie das Ergebnis anschließend als Markdown oder HTML.",
   "can-i-add-the-9f67": "Kann ich den Editor in meine eigene Website einbinden?",
-  "yes-with-a-single-e730": "Ja, mit einem einzigen Script-Tag. Siehe den Abschnitt zum Einbetten des Editors auf dieser Seite."
+  "yes-with-a-single-e730": "Ja, mit einem einzigen Script-Tag. Siehe den Abschnitt zum Einbetten des Editors auf dieser Seite.",
+  "ltr-left-to-right-5ac8": "LTR: Text von links nach rechts",
+  "rtl-right-to-left-87ce": "RTL: Text von rechts nach links",
+  "hr-horizontal-rule-e9d9": "HR: Horizontale Linie",
+  "md-markdown-mode-0dc8": "MD: Markdown-Modus"
  },
  "js": {
   "account": "Konto",
