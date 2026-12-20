@@ -282,7 +282,8 @@
   "accountDeleted": "Dein Konto und deine gespeicherten Dokumente wurden gelöscht.",
   "deleteAccountFailed": "Dein Konto konnte nicht gelöscht werden: {msg}",
   "deleteCancelled": "Löschen abgebrochen: Die Anmeldebestätigung wurde nicht abgeschlossen. Es wurde nichts gelöscht.",
-  "deletePartial": "Deine Dokumente wurden gelöscht, aber das Entfernen deines Anmeldedatensatzes ist fehlgeschlagen: {msg}. Bitte schreibe an support@richtext.online."
+  "deletePartial": "Deine Dokumente wurden gelöscht, aber das Entfernen deines Anmeldedatensatzes ist fehlgeschlagen: {msg}. Bitte schreibe an support@richtext.online.",
+  "libLoadFailed": "Ein dafür benötigter Teil des Editors konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
  },
  "note": "Diese Seite wurde maschinell übersetzt (automatische Übersetzung) und kann Fehler enthalten. Wenn die Übersetzung in Ihrer Muttersprache nicht gut genug ist, tragen Sie bitte zum Git-Repository bei: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

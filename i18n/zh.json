@@ -282,7 +282,8 @@
   "accountDeleted": "您的账户和已保存的文档已被删除。",
   "deleteAccountFailed": "无法删除您的账户:{msg}",
   "deleteCancelled": "删除已取消:未完成登录确认。没有任何内容被删除。",
-  "deletePartial": "您的文档已删除,但删除登录记录失败:{msg}。请发送邮件至 support@richtext.online。"
+  "deletePartial": "您的文档已删除,但删除登录记录失败:{msg}。请发送邮件至 support@richtext.online。",
+  "libLoadFailed": "无法加载此功能所需的编辑器组件。请检查网络连接后重试。"
  },
  "note": "本页面为机器翻译（自动翻译），可能存在错误。如果您觉得母语翻译质量不够好，欢迎为 Git 仓库做出贡献：<a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

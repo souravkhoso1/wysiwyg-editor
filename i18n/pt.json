@@ -282,7 +282,8 @@
   "accountDeleted": "Sua conta e seus documentos salvos foram excluídos.",
   "deleteAccountFailed": "Não foi possível excluir sua conta: {msg}",
   "deleteCancelled": "Exclusão cancelada: a confirmação de login não foi concluída. Nada foi excluído.",
-  "deletePartial": "Seus documentos foram excluídos, mas a remoção do seu registro de login falhou: {msg}. Escreva para support@richtext.online."
+  "deletePartial": "Seus documentos foram excluídos, mas a remoção do seu registro de login falhou: {msg}. Escreva para support@richtext.online.",
+  "libLoadFailed": "Não foi possível carregar uma parte do editor necessária para isso. Verifique sua conexão e tente novamente."
  },
  "note": "Esta página foi traduzida automaticamente (tradução automática) e pode conter erros. Se você achar que a tradução não está boa o bastante no seu idioma nativo, contribua com o repositório Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

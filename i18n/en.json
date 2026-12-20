@@ -240,6 +240,7 @@
   "emptyDocument": "(empty document)",
   "restore": "Restore",
   "copied": "Copied!",
+  "libLoadFailed": "Could not load part of the editor needed for this. Check your connection and try again.",
   "gistTokenRequired": "Please enter a GitHub personal access token.",
   "creating": "Creating…",
   "createGist": "Create Gist",

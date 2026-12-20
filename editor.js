@@ -32,6 +32,7 @@ var RT_DEFAULTS = {
 	"emptyDocument": "(empty document)",
 	"restore": "Restore",
 	"copied": "Copied!",
+	"libLoadFailed": "Could not load part of the editor needed for this. Check your connection and try again.",
 	"gistTokenRequired": "Please enter a GitHub personal access token.",
 	"creating": "Creating…",
 	"createGist": "Create Gist",
@@ -899,7 +900,7 @@ function restoreSnapshot(timestamp) {
 function openShareModal() {
 	if (!editor.textContent.trim()) return;
 	trackEvent('open_share');
-	loadLib('lz').then(showShareModal).catch(function() {});
+	loadLib('lz').then(showShareModal).catch(function() { alert(rtT('libLoadFailed')); });
 }
 
 function showShareModal() {
@@ -1580,6 +1581,8 @@ if (mdInput) {
 		var text = this.value;
 		loadLib('marked').then(function() {
 			document.getElementById('markdown-preview').innerHTML = DOMPurify.sanitize(marked.parse(text));
+		}).catch(function() {
+			document.getElementById('markdown-preview').textContent = rtT('libLoadFailed');
 		});
 	});
 }
