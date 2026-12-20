@@ -152,10 +152,8 @@
 	</script>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=11">
+	<link rel="stylesheet" href="/styles.css?v=12">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -228,7 +226,7 @@
 			</div>
 			<div class="d-flex align-items-center flex-wrap gap-2">
 				<div class="dropdown" id="lang-switcher">
-					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="语言" aria-label="语言"><i class="fas fa-globe me-1"></i><span data-lang-current translate="no">简体中文</span></button>
+					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="语言" aria-label="语言"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">简体中文</span></button>
 					<ul class="dropdown-menu dropdown-menu-end">
 						<li><a class="dropdown-item" href="/" hreflang="en" lang="en" translate="no">English</a></li>
 						<li><a class="dropdown-item" href="/ja/" hreflang="ja" lang="ja" translate="no">日本語</a></li>
@@ -245,60 +243,60 @@
 					</ul>
 				</div>
 				<button id="btn-signin" title="登录后可将文档保存到您的账号，并在任何设备上打开" class="btn btn-sm btn-primary fw-semibold text-nowrap" onmousedown="event.preventDefault()" onclick="signInWithGoogle();" aria-label="登录后可将文档保存到您的账号，并在任何设备上打开">
-					<i class="fa-brands fa-google me-1"></i>使用 Google 登录
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-google"></use></svg>使用 Google 登录
 				</button>
 				<div class="dropdown d-inline-block d-none" id="account-widget">
 					<button id="btn-account" title="账号" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="账号"></button>
 					<ul class="dropdown-menu dropdown-menu-end" id="account-menu"></ul>
 				</div>
 				<a href="https://buymeacoffee.com/souravkhoso1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-warning fw-semibold text-nowrap">
-					<i class="fas fa-mug-hot me-1"></i>请我喝杯咖啡
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-mug-hot"></use></svg>请我喝杯咖啡
 				</a>
 			</div>
 		</header>
 		<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">本页面为机器翻译（自动翻译），可能存在错误。如果您觉得母语翻译质量不够好，欢迎为 Git 仓库做出贡献：<a href="https://github.com/souravkhoso1/wysiwyg-editor" target="_blank" rel="noopener noreferrer">github.com/souravkhoso1/wysiwyg-editor</a></div>
 		<div id="toolbar" role="toolbar" aria-labelledby="site-title" aria-controls="editor" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
 			<div class="dropdown d-inline-block">
-				<button id="btn-export-menu" title="导出或复制此文档" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="导出或复制此文档"><i class="fas fa-download me-1"></i>导出</button>
+				<button id="btn-export-menu" title="导出或复制此文档" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="导出或复制此文档"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg>导出</button>
 				<ul class="dropdown-menu">
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><i class="fas fa-copy fa-fw me-2"></i>复制带格式的文本</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><i class="fas fa-code fa-fw me-2"></i>复制为 HTML</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg>复制带格式的文本</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg>复制为 HTML</button></li>
 					<li><hr class="dropdown-divider"></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><i class="fa-brands fa-html5 fa-fw me-2"></i>HTML 文件 (.html)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><i class="fa-brands fa-markdown fa-fw me-2"></i>Markdown (.md)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><i class="fas fa-file-word fa-fw me-2"></i>Word 文档 (.docx)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><i class="fas fa-file-lines fa-fw me-2"></i>纯文本 (.txt)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><i class="fas fa-file-pdf fa-fw me-2"></i>PDF（打开打印对话框）</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><i class="fas fa-print fa-fw me-2"></i>打印</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-html5"></use></svg>HTML 文件 (.html)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-markdown"></use></svg>Markdown (.md)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-word"></use></svg>Word 文档 (.docx)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-lines"></use></svg>纯文本 (.txt)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-pdf"></use></svg>PDF（打开打印对话框）</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-print"></use></svg>打印</button></li>
 				</ul>
 			</div>
 			<div class="vr mx-1"></div>
-			<button id="btn-bold" title="粗体" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="粗体"><i class="fas fa-bold"></i></button>
-			<button id="btn-italic" title="斜体" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="斜体"><i class="fas fa-italic"></i></button>
-			<button id="btn-underline" title="下划线" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="下划线"><i class="fas fa-underline"></i></button>
-			<button id="btn-strikeThrough" title="删除线" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="删除线"><i class="fas fa-strikethrough"></i></button>
+			<button id="btn-bold" title="粗体" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="粗体"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-bold"></use></svg></button>
+			<button id="btn-italic" title="斜体" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="斜体"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-italic"></use></svg></button>
+			<button id="btn-underline" title="下划线" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="下划线"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-underline"></use></svg></button>
+			<button id="btn-strikeThrough" title="删除线" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="删除线"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-strikethrough"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="左对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="左对齐"><i class="fas fa-align-left"></i></button>
-			<button title="居中对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="居中对齐"><i class="fas fa-align-center"></i></button>
-			<button title="右对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="右对齐"><i class="fas fa-align-right"></i></button>
-			<button title="两端对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="两端对齐"><i class="fas fa-align-justify"></i></button>
+			<button title="左对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="左对齐"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-left"></use></svg></button>
+			<button title="居中对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="居中对齐"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-center"></use></svg></button>
+			<button title="右对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="右对齐"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-right"></use></svg></button>
+			<button title="两端对齐" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="两端对齐"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-justify"></use></svg></button>
 			<button title="从左到右的文本" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="从左到右的文本"><span translate="no" class="fw-semibold small">LTR</span></button>
 			<button title="从右到左的文本" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="从右到左的文本"><span translate="no" class="fw-semibold small">RTL</span></button>
 			<div class="vr mx-1"></div>
-			<button title="剪切" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="剪切"><i class="fas fa-scissors"></i></button>
-			<button title="复制" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="复制"><i class="fas fa-copy"></i></button>
-			<button title="粘贴" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="粘贴"><i class="fas fa-paste"></i></button>
+			<button title="剪切" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="剪切"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scissors"></use></svg></button>
+			<button title="复制" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="复制"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
+			<button title="粘贴" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="粘贴"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-paste"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="增加缩进" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="增加缩进"><i class="fas fa-indent"></i></button>
-			<button title="减少缩进" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="减少缩进"><i class="fas fa-outdent"></i></button>
-			<button title="下标" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="下标"><i class="fas fa-subscript"></i></button>
-			<button title="上标" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="上标"><i class="fas fa-superscript"></i></button>
+			<button title="增加缩进" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="增加缩进"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-indent"></use></svg></button>
+			<button title="减少缩进" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="减少缩进"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-outdent"></use></svg></button>
+			<button title="下标" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="下标"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-subscript"></use></svg></button>
+			<button title="上标" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="上标"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-superscript"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="撤销" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="撤销"><i class="fas fa-rotate-left"></i></button>
-			<button title="重做" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="重做"><i class="fas fa-rotate-right"></i></button>
+			<button title="撤销" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="撤销"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-left"></use></svg></button>
+			<button title="重做" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="重做"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-right"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="项目符号列表" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="项目符号列表"><i class="fas fa-list-ul"></i></button>
-			<button title="编号列表" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="编号列表"><i class="fas fa-list-ol"></i></button>
+			<button title="项目符号列表" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="项目符号列表"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ul"></use></svg></button>
+			<button title="编号列表" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="编号列表"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ol"></use></svg></button>
 			<select title="标题" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('formatBlock', this.value); this.selectedIndex = 0;">
 				<option value="">标题</option>
 				<option value="H1">H1</option>
@@ -310,7 +308,7 @@
 			</select>
 			<button title="水平线" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="水平线">HR</button>
 			<div class="dropdown d-inline-block">
-				<button title="插入表格" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="插入表格"><i class="fas fa-table"></i></button>
+				<button title="插入表格" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="插入表格"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-table"></use></svg></button>
 				<ul class="dropdown-menu">
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,2);return false;">2 × 2</a></li>
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,3);return false;">2 × 3</a></li>
@@ -324,17 +322,17 @@
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="tableDeleteCol();return false;">删除列</a></li>
 				</ul>
 			</div>
-			<button title="引用" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="引用"><i class="fas fa-quote-right"></i></button>
-			<button title="代码块" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="代码块"><i class="fas fa-terminal"></i></button>
+			<button title="引用" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="引用"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-quote-right"></use></svg></button>
+			<button title="代码块" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="代码块"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-terminal"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="插入链接" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="插入链接"><i class="fas fa-link"></i></button>
-			<button title="删除链接" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="删除链接"><i class="fas fa-link-slash"></i></button>
-			<button title="通过 URL 插入图片" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="通过 URL 插入图片"><i class="fas fa-image"></i></button>
-			<label title="从文件上传图片" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="从文件上传图片"><i class="fas fa-file-image"></i><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
-			<button title="嵌入 YouTube / Vimeo 视频" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="嵌入 YouTube / Vimeo 视频"><i class="fas fa-video"></i></button>
+			<button title="插入链接" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="插入链接"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg></button>
+			<button title="删除链接" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="删除链接"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link-slash"></use></svg></button>
+			<button title="通过 URL 插入图片" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="通过 URL 插入图片"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg></button>
+			<label title="从文件上传图片" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="从文件上传图片"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
+			<button title="嵌入 YouTube / Vimeo 视频" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="嵌入 YouTube / Vimeo 视频"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-video"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="清除格式" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="清除格式"><i class="fas fa-eraser"></i></button>
-			<button id="btn-source" title="切换 HTML 源代码" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="切换 HTML 源代码"><i class="fas fa-code"></i></button>
+			<button title="清除格式" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="清除格式"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-eraser"></use></svg></button>
+			<button id="btn-source" title="切换 HTML 源代码" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="切换 HTML 源代码"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg></button>
 			<button id="btn-markdown" title="Markdown 模式" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="Markdown 模式">MD</button>
 			<div class="w-100"></div>
 			<select title="字体" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('fontName', this.value); this.selectedIndex = 0;">
@@ -371,14 +369,14 @@
 			<button title="全部清除" class="btn btn-sm btn-outline-danger" onmousedown="event.preventDefault()" onclick="clearAll();" aria-label="全部清除">全部清除</button>
 			<div class="vr mx-1"></div>
 			<button id="btn-toggle-edit" title="在编辑模式和只读模式之间切换" class="btn btn-sm btn-success" onmousedown="event.preventDefault()" onclick="toggleEdit();" aria-label="在编辑模式和只读模式之间切换">编辑中</button>
-			<button id="btn-share" title="分享文档" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="分享文档"><i class="fas fa-share-nodes"></i></button>
-			<button id="btn-history" title="版本历史" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="版本历史"><i class="fas fa-clock-rotate-left"></i></button>
-			<button id="btn-cloud-save" title="保存到云端（需要登录）" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="保存到云端（需要登录）"><i class="fas fa-cloud-arrow-up"></i></button>
-			<button id="btn-char-picker" title="特殊字符和表情符号" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="特殊字符和表情符号"><i class="fas fa-smile"></i></button>
-			<button id="btn-find" title="查找和替换 (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="查找和替换 (Ctrl+H)"><i class="fas fa-search"></i></button>
-			<button title="键盘快捷键" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="键盘快捷键"><i class="fas fa-keyboard"></i></button>
-			<button id="btn-dark-mode" title="深色模式" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="深色模式"><i class="fas fa-moon"></i></button>
-			<button id="btn-fullscreen" title="全屏" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="全屏"><i class="fas fa-expand"></i></button>
+			<button id="btn-share" title="分享文档" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="分享文档"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg></button>
+			<button id="btn-history" title="版本历史" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg></button>
+			<button id="btn-cloud-save" title="保存到云端（需要登录）" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="保存到云端（需要登录）"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg></button>
+			<button id="btn-char-picker" title="特殊字符和表情符号" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="特殊字符和表情符号"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-face-smile"></use></svg></button>
+			<button id="btn-find" title="查找和替换 (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="查找和替换 (Ctrl+H)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-magnifying-glass"></use></svg></button>
+			<button title="键盘快捷键" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="键盘快捷键"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-keyboard"></use></svg></button>
+			<button id="btn-dark-mode" title="深色模式" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="深色模式"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-moon"></use></svg></button>
+			<button id="btn-fullscreen" title="全屏" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="全屏"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-expand"></use></svg></button>
 		</div>
 		<div id="url-bar" style="display:none;">
 			<div class="input-group input-group-sm p-2 bg-light border border-top-0 border-bottom-0">
@@ -449,7 +447,7 @@
 			</div>
 		</div>
 		<div id="shared-banner" class="alert alert-info alert-dismissible d-none d-flex align-items-center gap-2 py-2 px-3 border border-top-0 border-info rounded-0 mb-0" role="alert">
-			<i class="fas fa-circle-info flex-shrink-0"></i>
+			<svg class="icon flex-shrink-0" aria-hidden="true"><use href="/icons.svg#i-circle-info"></use></svg>
 			<span class="small">您正在查看一份共享的文档。</span>
 			<button class="btn btn-sm btn-outline-info ms-2" onmousedown="event.preventDefault()" onclick="newDocument();">新建文档</button>
 			<button type="button" class="btn-close ms-auto" onclick="dismissSharedBanner();"></button>
@@ -714,7 +712,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="shareModalLabel"><i class="fas fa-share-nodes me-2"></i>分享文档</h5>
+					<h5 class="modal-title" id="shareModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg>分享文档</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 				</div>
 				<div class="modal-body">
@@ -722,14 +720,14 @@
 					<label class="form-label fw-semibold small">分享链接</label>
 					<div class="input-group mb-1">
 						<input type="text" id="share-url-input" class="form-control form-control-sm font-monospace" readonly>
-						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="复制网址" aria-label="复制网址"><i class="fas fa-copy"></i></button>
+						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="复制网址" aria-label="复制网址"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
 					</div>
 					<div class="d-flex align-items-center justify-content-between mb-2">
 						<span id="share-copy-feedback" class="small text-success"></span>
 						<button class="btn btn-link btn-sm text-muted p-0 small" onclick="showGistSection();">改用 GitHub Gist &rsaquo;</button>
 					</div>
 					<div id="share-url-warning" class="alert alert-warning small py-2 px-3 mb-2" style="display:none;">
-						<i class="fas fa-triangle-exclamation me-1"></i>
+						<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>
 						此网址超过 2&thinsp;000 个字符，部分应用或邮件客户端可能会将其截断。请使用下方的 GitHub Gist 获取更短的链接。
 					</div>
 					<div id="share-gist-section" style="display:none;">
@@ -751,7 +749,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="historyModalLabel"><i class="fas fa-clock-rotate-left me-2"></i>版本历史</h5>
+					<h5 class="modal-title" id="historyModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg>版本历史</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 				</div>
 				<div class="modal-body">
@@ -766,7 +764,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="cloudSaveModalLabel"><i class="fas fa-cloud-arrow-up me-2"></i>保存到云端</h5>
+					<h5 class="modal-title" id="cloudSaveModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg>保存到云端</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 				</div>
 				<div class="modal-body">
@@ -786,7 +784,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="documentsModalLabel"><i class="fas fa-folder-open me-2"></i>我的文档</h5>
+					<h5 class="modal-title" id="documentsModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-folder-open"></use></svg>我的文档</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 				</div>
 				<div class="modal-body">
@@ -801,7 +799,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="deleteAccountModalLabel"><i class="fas fa-triangle-exclamation me-2 text-danger"></i>删除我的账户和文档</h5>
+					<h5 class="modal-title" id="deleteAccountModalLabel"><svg class="icon me-2 text-danger" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>删除我的账户和文档</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 				</div>
 				<div class="modal-body">
@@ -819,6 +817,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" crossorigin="anonymous"></script>
 	<script>window.RT_I18N = {"account": "账号", "myDocuments": "我的文档", "signOut": "退出登录", "signInFailed": "登录失败：{msg}", "untitledDocument": "未命名文档", "saveFailed": "无法保存文档。", "loadDocsFailed": "无法加载文档：{msg}", "open": "打开", "deleteConfirm": "要删除此文档吗？此操作无法撤销。", "loadingShared": "正在加载共享文档…", "sharedLoadFailed": "无法加载共享文档。", "justNow": "刚刚", "emptyDocument": "（空文档）", "restore": "恢复", "copied": "已复制！", "gistTokenRequired": "请输入 GitHub 个人访问令牌。", "creating": "正在创建…", "createGist": "创建 Gist", "gistCreated": "Gist 已创建！上方的网址已更新——请复制并分享。", "gistApiError": "GitHub API 错误 ({status})", "gistFailed": "无法创建 Gist。", "unsupportedVideo": "不支持的网址——请粘贴 YouTube 或 Vimeo 链接。", "imageLoadFailed": "无法加载图片——请检查网址。", "counter": "字数：{words} | 字符数：{chars}", "darkMode": "深色模式", "lightMode": "浅色模式", "fullscreen": "全屏", "exitFullscreen": "退出全屏", "noMatches": "无匹配项", "matchOf": "第 {current} 个，共 {total} 个", "allReplaced": "已全部替换", "editingOn": "编辑中", "editingOff": "只读", "signInUnavailable": "无法登录：Google 服务未能加载。请检查网络连接或内容拦截器，然后重试。", "close": "关闭", "clipboardBlocked": "您的浏览器阻止了对剪贴板的访问。请改用 Ctrl/Cmd+C、X 或 V。", "exportFailed": "无法创建文件，请重试。", "savedLocal": "已保存在此浏览器中", "savedCloud": "已保存到您的账号", "cloudDirty": "更改尚未保存到您的账号", "cloudHint": "您已登录。使用工具栏中的云按钮，可将此文档保存到您的账号，并在任何设备上打开。", "saveLocalFailed": "无法保存到此浏览器:存储空间已满。请导出或复制您的内容。", "otherTabChanged": "此文档已在另一个标签页中被修改。您当前的版本已保存在版本历史中。", "loadOtherTab": "加载另一个版本", "keepMine": "保留此版本", "cloudTooLarge": "此文档过大,无法保存到您的账户(上限约 1 MB)。请删除或缩小大图片后重试。", "consentText": "我们使用 Google Analytics 了解编辑器的使用情况。如果您接受,可能会在您的设备上存储 Cookie。如果您拒绝,则只会发送不含 Cookie 的匿名信号。您的文档绝不会被发送。", "consentAccept": "接受", "consentDecline": "拒绝", "consentPolicy": "隐私政策", "exportAllDocs": "导出我的所有文档", "deleteAccountItem": "删除我的账户和文档", "noDocsToExport": "您没有可导出的已保存文档。", "exportDocsFailed": "无法导出您的文档:{msg}", "accountDeleted": "您的账户和已保存的文档已被删除。", "deleteAccountFailed": "无法删除您的账户:{msg}", "deleteCancelled": "删除已取消:未完成登录确认。没有任何内容被删除。", "deletePartial": "您的文档已删除,但删除登录记录失败:{msg}。请发送邮件至 support@richtext.online。", "libLoadFailed": "无法加载此功能所需的编辑器组件。请检查网络连接后重试。"};</script>
-	<script src="/editor.js?v=15"></script>
+	<script src="/editor.js?v=16"></script>
 </body>
 </html>

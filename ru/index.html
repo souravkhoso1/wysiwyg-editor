@@ -152,10 +152,8 @@
 	</script>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=11">
+	<link rel="stylesheet" href="/styles.css?v=12">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -228,7 +226,7 @@
 			</div>
 			<div class="d-flex align-items-center flex-wrap gap-2">
 				<div class="dropdown" id="lang-switcher">
-					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="Язык" aria-label="Язык"><i class="fas fa-globe me-1"></i><span data-lang-current translate="no">Русский</span></button>
+					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="Язык" aria-label="Язык"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">Русский</span></button>
 					<ul class="dropdown-menu dropdown-menu-end">
 						<li><a class="dropdown-item" href="/" hreflang="en" lang="en" translate="no">English</a></li>
 						<li><a class="dropdown-item" href="/ja/" hreflang="ja" lang="ja" translate="no">日本語</a></li>
@@ -245,60 +243,60 @@
 					</ul>
 				</div>
 				<button id="btn-signin" title="Войдите, чтобы сохранять документы в аккаунте и открывать их на любом устройстве" class="btn btn-sm btn-primary fw-semibold text-nowrap" onmousedown="event.preventDefault()" onclick="signInWithGoogle();" aria-label="Войдите, чтобы сохранять документы в аккаунте и открывать их на любом устройстве">
-					<i class="fa-brands fa-google me-1"></i>Войти через Google
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-google"></use></svg>Войти через Google
 				</button>
 				<div class="dropdown d-inline-block d-none" id="account-widget">
 					<button id="btn-account" title="Аккаунт" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="Аккаунт"></button>
 					<ul class="dropdown-menu dropdown-menu-end" id="account-menu"></ul>
 				</div>
 				<a href="https://buymeacoffee.com/souravkhoso1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-warning fw-semibold text-nowrap">
-					<i class="fas fa-mug-hot me-1"></i>Угостить кофе
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-mug-hot"></use></svg>Угостить кофе
 				</a>
 			</div>
 		</header>
 		<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">Эта страница переведена автоматически (машинный перевод) и может содержать ошибки. Если вы считаете, что перевод на вашем родном языке недостаточно хорош, пожалуйста, внесите вклад в Git-репозиторий: <a href="https://github.com/souravkhoso1/wysiwyg-editor" target="_blank" rel="noopener noreferrer">github.com/souravkhoso1/wysiwyg-editor</a></div>
 		<div id="toolbar" role="toolbar" aria-labelledby="site-title" aria-controls="editor" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
 			<div class="dropdown d-inline-block">
-				<button id="btn-export-menu" title="Экспортировать или скопировать документ" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="Экспортировать или скопировать документ"><i class="fas fa-download me-1"></i>Экспорт</button>
+				<button id="btn-export-menu" title="Экспортировать или скопировать документ" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="Экспортировать или скопировать документ"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg>Экспорт</button>
 				<ul class="dropdown-menu">
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><i class="fas fa-copy fa-fw me-2"></i>Копировать с форматированием</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><i class="fas fa-code fa-fw me-2"></i>Копировать как HTML</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg>Копировать с форматированием</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg>Копировать как HTML</button></li>
 					<li><hr class="dropdown-divider"></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><i class="fa-brands fa-html5 fa-fw me-2"></i>HTML-файл (.html)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><i class="fa-brands fa-markdown fa-fw me-2"></i>Markdown (.md)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><i class="fas fa-file-word fa-fw me-2"></i>Документ Word (.docx)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><i class="fas fa-file-lines fa-fw me-2"></i>Простой текст (.txt)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><i class="fas fa-file-pdf fa-fw me-2"></i>PDF (открывает диалог печати)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><i class="fas fa-print fa-fw me-2"></i>Печать</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-html5"></use></svg>HTML-файл (.html)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-markdown"></use></svg>Markdown (.md)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-word"></use></svg>Документ Word (.docx)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-lines"></use></svg>Простой текст (.txt)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-pdf"></use></svg>PDF (открывает диалог печати)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-print"></use></svg>Печать</button></li>
 				</ul>
 			</div>
 			<div class="vr mx-1"></div>
-			<button id="btn-bold" title="Жирный" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="Жирный"><i class="fas fa-bold"></i></button>
-			<button id="btn-italic" title="Курсив" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="Курсив"><i class="fas fa-italic"></i></button>
-			<button id="btn-underline" title="Подчёркнутый" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="Подчёркнутый"><i class="fas fa-underline"></i></button>
-			<button id="btn-strikeThrough" title="Зачёркнутый" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="Зачёркнутый"><i class="fas fa-strikethrough"></i></button>
+			<button id="btn-bold" title="Жирный" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="Жирный"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-bold"></use></svg></button>
+			<button id="btn-italic" title="Курсив" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="Курсив"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-italic"></use></svg></button>
+			<button id="btn-underline" title="Подчёркнутый" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="Подчёркнутый"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-underline"></use></svg></button>
+			<button id="btn-strikeThrough" title="Зачёркнутый" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="Зачёркнутый"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-strikethrough"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="По левому краю" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="По левому краю"><i class="fas fa-align-left"></i></button>
-			<button title="По центру" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="По центру"><i class="fas fa-align-center"></i></button>
-			<button title="По правому краю" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="По правому краю"><i class="fas fa-align-right"></i></button>
-			<button title="По ширине" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="По ширине"><i class="fas fa-align-justify"></i></button>
+			<button title="По левому краю" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="По левому краю"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-left"></use></svg></button>
+			<button title="По центру" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="По центру"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-center"></use></svg></button>
+			<button title="По правому краю" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="По правому краю"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-right"></use></svg></button>
+			<button title="По ширине" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="По ширине"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-justify"></use></svg></button>
 			<button title="Текст слева направо" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="Текст слева направо"><span translate="no" class="fw-semibold small">LTR</span></button>
 			<button title="Текст справа налево" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="Текст справа налево"><span translate="no" class="fw-semibold small">RTL</span></button>
 			<div class="vr mx-1"></div>
-			<button title="Вырезать" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="Вырезать"><i class="fas fa-scissors"></i></button>
-			<button title="Копировать" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="Копировать"><i class="fas fa-copy"></i></button>
-			<button title="Вставить" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="Вставить"><i class="fas fa-paste"></i></button>
+			<button title="Вырезать" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="Вырезать"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scissors"></use></svg></button>
+			<button title="Копировать" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="Копировать"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
+			<button title="Вставить" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="Вставить"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-paste"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="Увеличить отступ" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="Увеличить отступ"><i class="fas fa-indent"></i></button>
-			<button title="Уменьшить отступ" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="Уменьшить отступ"><i class="fas fa-outdent"></i></button>
-			<button title="Подстрочный индекс" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="Подстрочный индекс"><i class="fas fa-subscript"></i></button>
-			<button title="Надстрочный индекс" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="Надстрочный индекс"><i class="fas fa-superscript"></i></button>
+			<button title="Увеличить отступ" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="Увеличить отступ"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-indent"></use></svg></button>
+			<button title="Уменьшить отступ" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="Уменьшить отступ"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-outdent"></use></svg></button>
+			<button title="Подстрочный индекс" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="Подстрочный индекс"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-subscript"></use></svg></button>
+			<button title="Надстрочный индекс" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="Надстрочный индекс"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-superscript"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="Отменить" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="Отменить"><i class="fas fa-rotate-left"></i></button>
-			<button title="Повторить" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="Повторить"><i class="fas fa-rotate-right"></i></button>
+			<button title="Отменить" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="Отменить"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-left"></use></svg></button>
+			<button title="Повторить" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="Повторить"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-right"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="Маркированный список" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="Маркированный список"><i class="fas fa-list-ul"></i></button>
-			<button title="Нумерованный список" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="Нумерованный список"><i class="fas fa-list-ol"></i></button>
+			<button title="Маркированный список" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="Маркированный список"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ul"></use></svg></button>
+			<button title="Нумерованный список" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="Нумерованный список"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ol"></use></svg></button>
 			<select title="Заголовок" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('formatBlock', this.value); this.selectedIndex = 0;">
 				<option value="">Заголовок</option>
 				<option value="H1">H1</option>
@@ -310,7 +308,7 @@
 			</select>
 			<button title="Горизонтальная линия" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="Горизонтальная линия">HR</button>
 			<div class="dropdown d-inline-block">
-				<button title="Вставить таблицу" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="Вставить таблицу"><i class="fas fa-table"></i></button>
+				<button title="Вставить таблицу" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="Вставить таблицу"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-table"></use></svg></button>
 				<ul class="dropdown-menu">
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,2);return false;">2 × 2</a></li>
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,3);return false;">2 × 3</a></li>
@@ -324,17 +322,17 @@
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="tableDeleteCol();return false;">Удалить столбец</a></li>
 				</ul>
 			</div>
-			<button title="Цитата" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="Цитата"><i class="fas fa-quote-right"></i></button>
-			<button title="Блок кода" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="Блок кода"><i class="fas fa-terminal"></i></button>
+			<button title="Цитата" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="Цитата"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-quote-right"></use></svg></button>
+			<button title="Блок кода" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="Блок кода"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-terminal"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="Вставить ссылку" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="Вставить ссылку"><i class="fas fa-link"></i></button>
-			<button title="Удалить ссылку" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="Удалить ссылку"><i class="fas fa-link-slash"></i></button>
-			<button title="Вставить изображение по URL" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="Вставить изображение по URL"><i class="fas fa-image"></i></button>
-			<label title="Загрузить изображение из файла" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="Загрузить изображение из файла"><i class="fas fa-file-image"></i><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
-			<button title="Встроить видео YouTube / Vimeo" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="Встроить видео YouTube / Vimeo"><i class="fas fa-video"></i></button>
+			<button title="Вставить ссылку" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="Вставить ссылку"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg></button>
+			<button title="Удалить ссылку" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="Удалить ссылку"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link-slash"></use></svg></button>
+			<button title="Вставить изображение по URL" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="Вставить изображение по URL"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg></button>
+			<label title="Загрузить изображение из файла" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="Загрузить изображение из файла"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
+			<button title="Встроить видео YouTube / Vimeo" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="Встроить видео YouTube / Vimeo"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-video"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="Очистить форматирование" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="Очистить форматирование"><i class="fas fa-eraser"></i></button>
-			<button id="btn-source" title="Показать/скрыть HTML-код" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="Показать/скрыть HTML-код"><i class="fas fa-code"></i></button>
+			<button title="Очистить форматирование" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="Очистить форматирование"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-eraser"></use></svg></button>
+			<button id="btn-source" title="Показать/скрыть HTML-код" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="Показать/скрыть HTML-код"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg></button>
 			<button id="btn-markdown" title="Режим Markdown" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="Режим Markdown">MD</button>
 			<div class="w-100"></div>
 			<select title="Шрифт" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('fontName', this.value); this.selectedIndex = 0;">
@@ -371,14 +369,14 @@
 			<button title="Очистить всё" class="btn btn-sm btn-outline-danger" onmousedown="event.preventDefault()" onclick="clearAll();" aria-label="Очистить всё">Очистить всё</button>
 			<div class="vr mx-1"></div>
 			<button id="btn-toggle-edit" title="Переключить режим: редактирование или только чтение" class="btn btn-sm btn-success" onmousedown="event.preventDefault()" onclick="toggleEdit();" aria-label="Переключить режим: редактирование или только чтение">Редактирование</button>
-			<button id="btn-share" title="Поделиться документом" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="Поделиться документом"><i class="fas fa-share-nodes"></i></button>
-			<button id="btn-history" title="История версий" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="История версий"><i class="fas fa-clock-rotate-left"></i></button>
-			<button id="btn-cloud-save" title="Сохранить в облаке (нужен вход)" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="Сохранить в облаке (нужен вход)"><i class="fas fa-cloud-arrow-up"></i></button>
-			<button id="btn-char-picker" title="Специальные символы и эмодзи" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="Специальные символы и эмодзи"><i class="fas fa-smile"></i></button>
-			<button id="btn-find" title="Найти и заменить (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="Найти и заменить (Ctrl+H)"><i class="fas fa-search"></i></button>
-			<button title="Горячие клавиши" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="Горячие клавиши"><i class="fas fa-keyboard"></i></button>
-			<button id="btn-dark-mode" title="Тёмная тема" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="Тёмная тема"><i class="fas fa-moon"></i></button>
-			<button id="btn-fullscreen" title="Полноэкранный режим" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="Полноэкранный режим"><i class="fas fa-expand"></i></button>
+			<button id="btn-share" title="Поделиться документом" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="Поделиться документом"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg></button>
+			<button id="btn-history" title="История версий" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="История версий"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg></button>
+			<button id="btn-cloud-save" title="Сохранить в облаке (нужен вход)" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="Сохранить в облаке (нужен вход)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg></button>
+			<button id="btn-char-picker" title="Специальные символы и эмодзи" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="Специальные символы и эмодзи"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-face-smile"></use></svg></button>
+			<button id="btn-find" title="Найти и заменить (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="Найти и заменить (Ctrl+H)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-magnifying-glass"></use></svg></button>
+			<button title="Горячие клавиши" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="Горячие клавиши"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-keyboard"></use></svg></button>
+			<button id="btn-dark-mode" title="Тёмная тема" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="Тёмная тема"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-moon"></use></svg></button>
+			<button id="btn-fullscreen" title="Полноэкранный режим" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="Полноэкранный режим"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-expand"></use></svg></button>
 		</div>
 		<div id="url-bar" style="display:none;">
 			<div class="input-group input-group-sm p-2 bg-light border border-top-0 border-bottom-0">
@@ -449,7 +447,7 @@
 			</div>
 		</div>
 		<div id="shared-banner" class="alert alert-info alert-dismissible d-none d-flex align-items-center gap-2 py-2 px-3 border border-top-0 border-info rounded-0 mb-0" role="alert">
-			<i class="fas fa-circle-info flex-shrink-0"></i>
+			<svg class="icon flex-shrink-0" aria-hidden="true"><use href="/icons.svg#i-circle-info"></use></svg>
 			<span class="small">Вы просматриваете общий документ.</span>
 			<button class="btn btn-sm btn-outline-info ms-2" onmousedown="event.preventDefault()" onclick="newDocument();">Новый документ</button>
 			<button type="button" class="btn-close ms-auto" onclick="dismissSharedBanner();"></button>
@@ -714,7 +712,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="shareModalLabel"><i class="fas fa-share-nodes me-2"></i>Поделиться документом</h5>
+					<h5 class="modal-title" id="shareModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg>Поделиться документом</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
 				</div>
 				<div class="modal-body">
@@ -722,14 +720,14 @@
 					<label class="form-label fw-semibold small">Ссылка для обмена</label>
 					<div class="input-group mb-1">
 						<input type="text" id="share-url-input" class="form-control form-control-sm font-monospace" readonly>
-						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="Копировать URL" aria-label="Копировать URL"><i class="fas fa-copy"></i></button>
+						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="Копировать URL" aria-label="Копировать URL"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
 					</div>
 					<div class="d-flex align-items-center justify-content-between mb-2">
 						<span id="share-copy-feedback" class="small text-success"></span>
 						<button class="btn btn-link btn-sm text-muted p-0 small" onclick="showGistSection();">Использовать GitHub Gist &rsaquo;</button>
 					</div>
 					<div id="share-url-warning" class="alert alert-warning small py-2 px-3 mb-2" style="display:none;">
-						<i class="fas fa-triangle-exclamation me-1"></i>
+						<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>
 						Этот URL длиннее 2&thinsp;000 символов, и некоторые приложения или почтовые клиенты могут его обрезать. Для более короткой ссылки воспользуйтесь GitHub Gist ниже.
 					</div>
 					<div id="share-gist-section" style="display:none;">
@@ -751,7 +749,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="historyModalLabel"><i class="fas fa-clock-rotate-left me-2"></i>История версий</h5>
+					<h5 class="modal-title" id="historyModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg>История версий</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
 				</div>
 				<div class="modal-body">
@@ -766,7 +764,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="cloudSaveModalLabel"><i class="fas fa-cloud-arrow-up me-2"></i>Сохранить в облаке</h5>
+					<h5 class="modal-title" id="cloudSaveModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg>Сохранить в облаке</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
 				</div>
 				<div class="modal-body">
@@ -786,7 +784,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="documentsModalLabel"><i class="fas fa-folder-open me-2"></i>Мои документы</h5>
+					<h5 class="modal-title" id="documentsModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-folder-open"></use></svg>Мои документы</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
 				</div>
 				<div class="modal-body">
@@ -801,7 +799,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="deleteAccountModalLabel"><i class="fas fa-triangle-exclamation me-2 text-danger"></i>Удалить мой аккаунт и документы</h5>
+					<h5 class="modal-title" id="deleteAccountModalLabel"><svg class="icon me-2 text-danger" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>Удалить мой аккаунт и документы</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
 				</div>
 				<div class="modal-body">
@@ -819,6 +817,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" crossorigin="anonymous"></script>
 	<script>window.RT_I18N = {"account": "Аккаунт", "myDocuments": "Мои документы", "signOut": "Выйти", "signInFailed": "Не удалось войти: {msg}", "untitledDocument": "Документ без названия", "saveFailed": "Не удалось сохранить документ.", "loadDocsFailed": "Не удалось загрузить документы: {msg}", "open": "Открыть", "deleteConfirm": "Удалить этот документ? Это действие нельзя отменить.", "loadingShared": "Загрузка общего документа…", "sharedLoadFailed": "Не удалось загрузить общий документ.", "justNow": "Только что", "emptyDocument": "(пустой документ)", "restore": "Восстановить", "copied": "Скопировано!", "gistTokenRequired": "Введите персональный токен доступа GitHub.", "creating": "Создание…", "createGist": "Создать Gist", "gistCreated": "Gist создан! URL выше обновлён — скопируйте его и поделитесь.", "gistApiError": "Ошибка API GitHub ({status})", "gistFailed": "Не удалось создать Gist.", "unsupportedVideo": "Неподдерживаемый URL — вставьте ссылку на YouTube или Vimeo.", "imageLoadFailed": "Не удалось загрузить изображение — проверьте URL.", "counter": "Слов: {words} | Символов: {chars}", "darkMode": "Тёмная тема", "lightMode": "Светлая тема", "fullscreen": "Полноэкранный режим", "exitFullscreen": "Выйти из полноэкранного режима", "noMatches": "Совпадений нет", "matchOf": "{current} из {total}", "allReplaced": "Всё заменено", "editingOn": "Редактирование", "editingOff": "Только чтение", "signInUnavailable": "Вход недоступен: не удалось загрузить сервисы Google. Проверьте подключение или блокировщик контента и повторите попытку.", "close": "Закрыть", "clipboardBlocked": "Браузер заблокировал доступ к буферу обмена. Используйте Ctrl/Cmd+C, X или V.", "exportFailed": "Не удалось создать файл. Попробуйте ещё раз.", "savedLocal": "Сохранено в этом браузере", "savedCloud": "Сохранено в вашем аккаунте", "cloudDirty": "Изменения ещё не сохранены в аккаунте", "cloudHint": "Вы вошли в аккаунт. Нажмите кнопку с облаком на панели инструментов, чтобы сохранить документ в аккаунте и открывать его на любом устройстве.", "saveLocalFailed": "Не удалось сохранить в этом браузере: хранилище заполнено. Экспортируйте или скопируйте свою работу.", "otherTabChanged": "Этот документ был изменён в другой вкладке. Ваша версия сохранена в истории версий.", "loadOtherTab": "Загрузить другую версию", "keepMine": "Оставить эту версию", "cloudTooLarge": "Документ слишком большой, чтобы сохранить его в вашем аккаунте (лимит около 1 МБ). Удалите или уменьшите большие изображения и повторите попытку.", "consentText": "Мы используем Google Analytics, чтобы понимать, как используется редактор. Если вы согласитесь, на вашем устройстве могут сохраняться файлы cookie. Если откажетесь, отправляются только анонимные сигналы без cookie. Ваши документы никогда не отправляются.", "consentAccept": "Принять", "consentDecline": "Отклонить", "consentPolicy": "Политика конфиденциальности", "exportAllDocs": "Экспортировать все мои документы", "deleteAccountItem": "Удалить мой аккаунт и документы", "noDocsToExport": "У вас нет сохранённых документов для экспорта.", "exportDocsFailed": "Не удалось экспортировать документы: {msg}", "accountDeleted": "Ваш аккаунт и сохранённые документы удалены.", "deleteAccountFailed": "Не удалось удалить аккаунт: {msg}", "deleteCancelled": "Удаление отменено: подтверждение входа не завершено. Ничего не удалено.", "deletePartial": "Документы удалены, но удалить запись для входа не удалось: {msg}. Напишите на support@richtext.online.", "libLoadFailed": "Не удалось загрузить часть редактора, необходимую для этого. Проверьте подключение и повторите попытку."};</script>
-	<script src="/editor.js?v=15"></script>
+	<script src="/editor.js?v=16"></script>
 </body>
 </html>

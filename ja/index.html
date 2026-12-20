@@ -152,10 +152,8 @@
 	</script>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=11">
+	<link rel="stylesheet" href="/styles.css?v=12">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -228,7 +226,7 @@
 			</div>
 			<div class="d-flex align-items-center flex-wrap gap-2">
 				<div class="dropdown" id="lang-switcher">
-					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="言語" aria-label="言語"><i class="fas fa-globe me-1"></i><span data-lang-current translate="no">日本語</span></button>
+					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="言語" aria-label="言語"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">日本語</span></button>
 					<ul class="dropdown-menu dropdown-menu-end">
 						<li><a class="dropdown-item" href="/" hreflang="en" lang="en" translate="no">English</a></li>
 						<li><a class="dropdown-item active" href="/ja/" hreflang="ja" lang="ja" translate="no">日本語</a></li>
@@ -245,60 +243,60 @@
 					</ul>
 				</div>
 				<button id="btn-signin" title="ログインすると、ドキュメントをアカウントに保存して、どの端末からでも開けます" class="btn btn-sm btn-primary fw-semibold text-nowrap" onmousedown="event.preventDefault()" onclick="signInWithGoogle();" aria-label="ログインすると、ドキュメントをアカウントに保存して、どの端末からでも開けます">
-					<i class="fa-brands fa-google me-1"></i>Googleでログイン
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-google"></use></svg>Googleでログイン
 				</button>
 				<div class="dropdown d-inline-block d-none" id="account-widget">
 					<button id="btn-account" title="アカウント" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="アカウント"></button>
 					<ul class="dropdown-menu dropdown-menu-end" id="account-menu"></ul>
 				</div>
 				<a href="https://buymeacoffee.com/souravkhoso1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-warning fw-semibold text-nowrap">
-					<i class="fas fa-mug-hot me-1"></i>コーヒーをおごる
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-mug-hot"></use></svg>コーヒーをおごる
 				</a>
 			</div>
 		</header>
 		<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">このページは機械翻訳によって翻訳されており、誤りを含む場合があります。お使いの言語で翻訳の品質が十分でないと感じた場合は、Gitリポジトリへのご協力をお願いします: <a href="https://github.com/souravkhoso1/wysiwyg-editor" target="_blank" rel="noopener noreferrer">github.com/souravkhoso1/wysiwyg-editor</a></div>
 		<div id="toolbar" role="toolbar" aria-labelledby="site-title" aria-controls="editor" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
 			<div class="dropdown d-inline-block">
-				<button id="btn-export-menu" title="ドキュメントをエクスポートまたはコピー" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="ドキュメントをエクスポートまたはコピー"><i class="fas fa-download me-1"></i>エクスポート</button>
+				<button id="btn-export-menu" title="ドキュメントをエクスポートまたはコピー" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="ドキュメントをエクスポートまたはコピー"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg>エクスポート</button>
 				<ul class="dropdown-menu">
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><i class="fas fa-copy fa-fw me-2"></i>書式付きでコピー</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><i class="fas fa-code fa-fw me-2"></i>HTMLとしてコピー</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg>書式付きでコピー</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg>HTMLとしてコピー</button></li>
 					<li><hr class="dropdown-divider"></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><i class="fa-brands fa-html5 fa-fw me-2"></i>HTMLファイル (.html)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><i class="fa-brands fa-markdown fa-fw me-2"></i>Markdown (.md)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><i class="fas fa-file-word fa-fw me-2"></i>Word文書 (.docx)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><i class="fas fa-file-lines fa-fw me-2"></i>テキストファイル (.txt)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><i class="fas fa-file-pdf fa-fw me-2"></i>PDF (印刷ダイアログを開く)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><i class="fas fa-print fa-fw me-2"></i>印刷</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-html5"></use></svg>HTMLファイル (.html)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-markdown"></use></svg>Markdown (.md)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-word"></use></svg>Word文書 (.docx)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-lines"></use></svg>テキストファイル (.txt)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-pdf"></use></svg>PDF (印刷ダイアログを開く)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-print"></use></svg>印刷</button></li>
 				</ul>
 			</div>
 			<div class="vr mx-1"></div>
-			<button id="btn-bold" title="太字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="太字"><i class="fas fa-bold"></i></button>
-			<button id="btn-italic" title="斜体" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="斜体"><i class="fas fa-italic"></i></button>
-			<button id="btn-underline" title="下線" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="下線"><i class="fas fa-underline"></i></button>
-			<button id="btn-strikeThrough" title="取り消し線" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="取り消し線"><i class="fas fa-strikethrough"></i></button>
+			<button id="btn-bold" title="太字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="太字"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-bold"></use></svg></button>
+			<button id="btn-italic" title="斜体" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="斜体"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-italic"></use></svg></button>
+			<button id="btn-underline" title="下線" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="下線"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-underline"></use></svg></button>
+			<button id="btn-strikeThrough" title="取り消し線" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="取り消し線"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-strikethrough"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="左揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="左揃え"><i class="fas fa-align-left"></i></button>
-			<button title="中央揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="中央揃え"><i class="fas fa-align-center"></i></button>
-			<button title="右揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="右揃え"><i class="fas fa-align-right"></i></button>
-			<button title="両端揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="両端揃え"><i class="fas fa-align-justify"></i></button>
+			<button title="左揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="左揃え"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-left"></use></svg></button>
+			<button title="中央揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="中央揃え"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-center"></use></svg></button>
+			<button title="右揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="右揃え"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-right"></use></svg></button>
+			<button title="両端揃え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="両端揃え"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-justify"></use></svg></button>
 			<button title="左から右のテキスト" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="左から右のテキスト"><span translate="no" class="fw-semibold small">LTR</span></button>
 			<button title="右から左のテキスト" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="右から左のテキスト"><span translate="no" class="fw-semibold small">RTL</span></button>
 			<div class="vr mx-1"></div>
-			<button title="切り取り" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="切り取り"><i class="fas fa-scissors"></i></button>
-			<button title="コピー" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="コピー"><i class="fas fa-copy"></i></button>
-			<button title="貼り付け" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="貼り付け"><i class="fas fa-paste"></i></button>
+			<button title="切り取り" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="切り取り"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scissors"></use></svg></button>
+			<button title="コピー" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="コピー"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
+			<button title="貼り付け" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="貼り付け"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-paste"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="インデントを増やす" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="インデントを増やす"><i class="fas fa-indent"></i></button>
-			<button title="インデントを減らす" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="インデントを減らす"><i class="fas fa-outdent"></i></button>
-			<button title="下付き文字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="下付き文字"><i class="fas fa-subscript"></i></button>
-			<button title="上付き文字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="上付き文字"><i class="fas fa-superscript"></i></button>
+			<button title="インデントを増やす" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="インデントを増やす"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-indent"></use></svg></button>
+			<button title="インデントを減らす" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="インデントを減らす"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-outdent"></use></svg></button>
+			<button title="下付き文字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="下付き文字"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-subscript"></use></svg></button>
+			<button title="上付き文字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="上付き文字"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-superscript"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="元に戻す" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="元に戻す"><i class="fas fa-rotate-left"></i></button>
-			<button title="やり直し" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="やり直し"><i class="fas fa-rotate-right"></i></button>
+			<button title="元に戻す" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="元に戻す"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-left"></use></svg></button>
+			<button title="やり直し" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="やり直し"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-right"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="箇条書きリスト" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="箇条書きリスト"><i class="fas fa-list-ul"></i></button>
-			<button title="番号付きリスト" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="番号付きリスト"><i class="fas fa-list-ol"></i></button>
+			<button title="箇条書きリスト" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="箇条書きリスト"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ul"></use></svg></button>
+			<button title="番号付きリスト" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="番号付きリスト"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ol"></use></svg></button>
 			<select title="見出し" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('formatBlock', this.value); this.selectedIndex = 0;">
 				<option value="">見出し</option>
 				<option value="H1">H1</option>
@@ -310,7 +308,7 @@
 			</select>
 			<button title="水平線" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="水平線">HR</button>
 			<div class="dropdown d-inline-block">
-				<button title="表を挿入" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="表を挿入"><i class="fas fa-table"></i></button>
+				<button title="表を挿入" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="表を挿入"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-table"></use></svg></button>
 				<ul class="dropdown-menu">
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,2);return false;">2 × 2</a></li>
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,3);return false;">2 × 3</a></li>
@@ -324,17 +322,17 @@
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="tableDeleteCol();return false;">列を削除</a></li>
 				</ul>
 			</div>
-			<button title="引用" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="引用"><i class="fas fa-quote-right"></i></button>
-			<button title="コードブロック" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="コードブロック"><i class="fas fa-terminal"></i></button>
+			<button title="引用" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="引用"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-quote-right"></use></svg></button>
+			<button title="コードブロック" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="コードブロック"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-terminal"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="リンクを挿入" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="リンクを挿入"><i class="fas fa-link"></i></button>
-			<button title="リンクを削除" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="リンクを削除"><i class="fas fa-link-slash"></i></button>
-			<button title="URLから画像を挿入" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="URLから画像を挿入"><i class="fas fa-image"></i></button>
-			<label title="ファイルから画像をアップロード" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="ファイルから画像をアップロード"><i class="fas fa-file-image"></i><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
-			<button title="YouTube / Vimeo動画を埋め込む" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="YouTube / Vimeo動画を埋め込む"><i class="fas fa-video"></i></button>
+			<button title="リンクを挿入" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="リンクを挿入"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg></button>
+			<button title="リンクを削除" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="リンクを削除"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link-slash"></use></svg></button>
+			<button title="URLから画像を挿入" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="URLから画像を挿入"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg></button>
+			<label title="ファイルから画像をアップロード" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="ファイルから画像をアップロード"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
+			<button title="YouTube / Vimeo動画を埋め込む" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="YouTube / Vimeo動画を埋め込む"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-video"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="書式をクリア" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="書式をクリア"><i class="fas fa-eraser"></i></button>
-			<button id="btn-source" title="HTMLソースの表示切り替え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="HTMLソースの表示切り替え"><i class="fas fa-code"></i></button>
+			<button title="書式をクリア" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="書式をクリア"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-eraser"></use></svg></button>
+			<button id="btn-source" title="HTMLソースの表示切り替え" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="HTMLソースの表示切り替え"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg></button>
 			<button id="btn-markdown" title="Markdownモード" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="Markdownモード">MD</button>
 			<div class="w-100"></div>
 			<select title="フォントの種類" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('fontName', this.value); this.selectedIndex = 0;">
@@ -371,14 +369,14 @@
 			<button title="すべてクリア" class="btn btn-sm btn-outline-danger" onmousedown="event.preventDefault()" onclick="clearAll();" aria-label="すべてクリア">すべてクリア</button>
 			<div class="vr mx-1"></div>
 			<button id="btn-toggle-edit" title="編集モードと読み取り専用モードを切り替え" class="btn btn-sm btn-success" onmousedown="event.preventDefault()" onclick="toggleEdit();" aria-label="編集モードと読み取り専用モードを切り替え">編集中</button>
-			<button id="btn-share" title="ドキュメントを共有" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="ドキュメントを共有"><i class="fas fa-share-nodes"></i></button>
-			<button id="btn-history" title="バージョン履歴" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="バージョン履歴"><i class="fas fa-clock-rotate-left"></i></button>
-			<button id="btn-cloud-save" title="クラウドに保存（ログインが必要）" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="クラウドに保存（ログインが必要）"><i class="fas fa-cloud-arrow-up"></i></button>
-			<button id="btn-char-picker" title="特殊文字と絵文字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="特殊文字と絵文字"><i class="fas fa-smile"></i></button>
-			<button id="btn-find" title="検索と置換 (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="検索と置換 (Ctrl+H)"><i class="fas fa-search"></i></button>
-			<button title="キーボードショートカット" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="キーボードショートカット"><i class="fas fa-keyboard"></i></button>
-			<button id="btn-dark-mode" title="ダークモード" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="ダークモード"><i class="fas fa-moon"></i></button>
-			<button id="btn-fullscreen" title="全画面表示" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="全画面表示"><i class="fas fa-expand"></i></button>
+			<button id="btn-share" title="ドキュメントを共有" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="ドキュメントを共有"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg></button>
+			<button id="btn-history" title="バージョン履歴" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="バージョン履歴"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg></button>
+			<button id="btn-cloud-save" title="クラウドに保存（ログインが必要）" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="クラウドに保存（ログインが必要）"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg></button>
+			<button id="btn-char-picker" title="特殊文字と絵文字" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="特殊文字と絵文字"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-face-smile"></use></svg></button>
+			<button id="btn-find" title="検索と置換 (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="検索と置換 (Ctrl+H)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-magnifying-glass"></use></svg></button>
+			<button title="キーボードショートカット" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="キーボードショートカット"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-keyboard"></use></svg></button>
+			<button id="btn-dark-mode" title="ダークモード" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="ダークモード"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-moon"></use></svg></button>
+			<button id="btn-fullscreen" title="全画面表示" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="全画面表示"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-expand"></use></svg></button>
 		</div>
 		<div id="url-bar" style="display:none;">
 			<div class="input-group input-group-sm p-2 bg-light border border-top-0 border-bottom-0">
@@ -449,7 +447,7 @@
 			</div>
 		</div>
 		<div id="shared-banner" class="alert alert-info alert-dismissible d-none d-flex align-items-center gap-2 py-2 px-3 border border-top-0 border-info rounded-0 mb-0" role="alert">
-			<i class="fas fa-circle-info flex-shrink-0"></i>
+			<svg class="icon flex-shrink-0" aria-hidden="true"><use href="/icons.svg#i-circle-info"></use></svg>
 			<span class="small">共有されたドキュメントを表示しています。</span>
 			<button class="btn btn-sm btn-outline-info ms-2" onmousedown="event.preventDefault()" onclick="newDocument();">新しいドキュメント</button>
 			<button type="button" class="btn-close ms-auto" onclick="dismissSharedBanner();"></button>
@@ -714,7 +712,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="shareModalLabel"><i class="fas fa-share-nodes me-2"></i>ドキュメントを共有</h5>
+					<h5 class="modal-title" id="shareModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg>ドキュメントを共有</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
 				</div>
 				<div class="modal-body">
@@ -722,14 +720,14 @@
 					<label class="form-label fw-semibold small">共有用URL</label>
 					<div class="input-group mb-1">
 						<input type="text" id="share-url-input" class="form-control form-control-sm font-monospace" readonly>
-						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="URLをコピー" aria-label="URLをコピー"><i class="fas fa-copy"></i></button>
+						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="URLをコピー" aria-label="URLをコピー"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
 					</div>
 					<div class="d-flex align-items-center justify-content-between mb-2">
 						<span id="share-copy-feedback" class="small text-success"></span>
 						<button class="btn btn-link btn-sm text-muted p-0 small" onclick="showGistSection();">代わりにGitHub Gistを使う &rsaquo;</button>
 					</div>
 					<div id="share-url-warning" class="alert alert-warning small py-2 px-3 mb-2" style="display:none;">
-						<i class="fas fa-triangle-exclamation me-1"></i>
+						<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>
 						このURLは2&thinsp;000文字を超えており、一部のアプリやメールクライアントで途中で切れる可能性があります。より短いリンクには、下のGitHub Gistをご利用ください。
 					</div>
 					<div id="share-gist-section" style="display:none;">
@@ -751,7 +749,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="historyModalLabel"><i class="fas fa-clock-rotate-left me-2"></i>バージョン履歴</h5>
+					<h5 class="modal-title" id="historyModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg>バージョン履歴</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
 				</div>
 				<div class="modal-body">
@@ -766,7 +764,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="cloudSaveModalLabel"><i class="fas fa-cloud-arrow-up me-2"></i>クラウドに保存</h5>
+					<h5 class="modal-title" id="cloudSaveModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg>クラウドに保存</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
 				</div>
 				<div class="modal-body">
@@ -786,7 +784,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="documentsModalLabel"><i class="fas fa-folder-open me-2"></i>マイドキュメント</h5>
+					<h5 class="modal-title" id="documentsModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-folder-open"></use></svg>マイドキュメント</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
 				</div>
 				<div class="modal-body">
@@ -801,7 +799,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="deleteAccountModalLabel"><i class="fas fa-triangle-exclamation me-2 text-danger"></i>アカウントとドキュメントを削除</h5>
+					<h5 class="modal-title" id="deleteAccountModalLabel"><svg class="icon me-2 text-danger" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>アカウントとドキュメントを削除</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
 				</div>
 				<div class="modal-body">
@@ -819,6 +817,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" crossorigin="anonymous"></script>
 	<script>window.RT_I18N = {"account": "アカウント", "myDocuments": "マイドキュメント", "signOut": "ログアウト", "signInFailed": "ログインに失敗しました: {msg}", "untitledDocument": "無題のドキュメント", "saveFailed": "ドキュメントを保存できませんでした。", "loadDocsFailed": "ドキュメントを読み込めませんでした: {msg}", "open": "開く", "deleteConfirm": "このドキュメントを削除しますか？ この操作は元に戻せません。", "loadingShared": "共有ドキュメントを読み込み中…", "sharedLoadFailed": "共有ドキュメントを読み込めませんでした。", "justNow": "たった今", "emptyDocument": "(空のドキュメント)", "restore": "復元", "copied": "コピーしました！", "gistTokenRequired": "GitHubのパーソナルアクセストークンを入力してください。", "creating": "作成中…", "createGist": "Gistを作成", "gistCreated": "Gistを作成しました！ 上のURLが更新されています。コピーして共有してください。", "gistApiError": "GitHub APIエラー ({status})", "gistFailed": "Gistを作成できませんでした。", "unsupportedVideo": "未対応のURLです。YouTubeまたはVimeoのリンクを貼り付けてください。", "imageLoadFailed": "画像を読み込めませんでした。URLを確認してください。", "counter": "単語数: {words} | 文字数: {chars}", "darkMode": "ダークモード", "lightMode": "ライトモード", "fullscreen": "全画面表示", "exitFullscreen": "全画面表示を終了", "noMatches": "一致なし", "matchOf": "{current} / {total}", "allReplaced": "すべて置換しました", "editingOn": "編集中", "editingOff": "読み取り専用", "signInUnavailable": "ログインを利用できません: Googleのサービスを読み込めませんでした。接続やコンテンツブロッカーを確認して、もう一度お試しください。", "close": "閉じる", "clipboardBlocked": "ブラウザがクリップボードへのアクセスをブロックしました。代わりに Ctrl/Cmd+C、X、V を使ってください。", "exportFailed": "ファイルを作成できませんでした。もう一度お試しください。", "savedLocal": "このブラウザに保存済み", "savedCloud": "アカウントに保存済み", "cloudDirty": "変更はまだアカウントに保存されていません", "cloudHint": "ログインしました。ツールバーのクラウドボタンで、このドキュメントをアカウントに保存すると、どの端末からでも開けます。", "saveLocalFailed": "このブラウザに保存できませんでした。保存領域がいっぱいです。作業内容をエクスポートまたはコピーしてください。", "otherTabChanged": "このドキュメントは別のタブで変更されました。こちらの内容はバージョン履歴に残っています。", "loadOtherTab": "もう一方のバージョンを読み込む", "keepMine": "このバージョンを維持", "cloudTooLarge": "このドキュメントは大きすぎてアカウントに保存できません(上限は約1 MB)。大きな画像を削除または縮小してもう一度お試しください。", "consentText": "Google アナリティクスを使って、エディタの利用状況を把握しています。同意するとCookieが端末に保存される場合があります。同意しない場合は、Cookieを使わない匿名の信号のみが送信されます。ドキュメントの内容が送信されることはありません。", "consentAccept": "同意する", "consentDecline": "同意しない", "consentPolicy": "プライバシーポリシー", "exportAllDocs": "すべてのドキュメントをエクスポート", "deleteAccountItem": "アカウントとドキュメントを削除", "noDocsToExport": "エクスポートできる保存済みドキュメントがありません。", "exportDocsFailed": "ドキュメントをエクスポートできませんでした: {msg}", "accountDeleted": "アカウントと保存済みドキュメントを削除しました。", "deleteAccountFailed": "アカウントを削除できませんでした: {msg}", "deleteCancelled": "削除を中止しました。サインインの確認が完了しなかったため、何も削除されていません。", "deletePartial": "ドキュメントは削除されましたが、サインイン情報の削除に失敗しました: {msg}。support@richtext.online までご連絡ください。", "libLoadFailed": "この機能に必要なエディタの一部を読み込めませんでした。接続を確認して、もう一度お試しください。"};</script>
-	<script src="/editor.js?v=15"></script>
+	<script src="/editor.js?v=16"></script>
 </body>
 </html>

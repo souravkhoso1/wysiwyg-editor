@@ -2,7 +2,7 @@
  * Network-first, so a new deployment is always picked up when online; the cache is only a fallback.
  * Only static files are handled: analytics, sign-in and Firestore requests go straight to the network. */
 const CACHE = 'richtext-online-v1';
-const CDN_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com'];
+const CDN_HOSTS = ['cdn.jsdelivr.net'];
 const SLOW_NETWORK_MS = 4000;
 
 self.addEventListener('install', function () { self.skipWaiting(); });

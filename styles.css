@@ -115,6 +115,16 @@ mark.find-match-current {
 	box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
 }
 
+/* Inline SVG icons (sprite: /icons.svg, built by tools/build_icons.py) */
+.icon {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+	vertical-align: -0.125em;
+	flex: none;
+}
+.icon-fw { width: 1.25em; }
+
 /* Embed mode (?embed=1): editor only, no site chrome or account/local-storage features */
 .embed-mode body {
 	padding: 0 !important;

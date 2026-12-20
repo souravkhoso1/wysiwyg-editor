@@ -71,7 +71,14 @@ def static_checks():
                 fs = os.path.join(fs, 'index.html')
             if not os.path.exists(fs):
                 problems.append('%s: broken local reference %s' % (rel, ref))
-    print('static: %d pages scanned' % len(pages))
+    # every icon used by the pages and by editor.js must exist in the sprite
+    sprite = set(re.findall(r'<symbol id="(i-[^"]+)"', open(os.path.join(ROOT, 'icons.svg'), encoding='utf-8').read()))
+    used = set()
+    for path in pages + [os.path.join(ROOT, 'editor.js')]:
+        used |= set(re.findall(r'/icons\.svg#(i-[a-z0-9-]+)', open(path, encoding='utf-8').read()))
+    for missing in sorted(used - sprite):
+        problems.append('icons.svg has no symbol %s (run tools/build_icons.py after adding it to ICONS)' % missing)
+    print('static: %d pages scanned, %d icons used' % (len(pages), len(used)))
     return problems
 
 

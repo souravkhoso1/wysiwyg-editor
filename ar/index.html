@@ -152,10 +152,8 @@
 	</script>
 
 	<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous">
-	<link rel="stylesheet" href="/styles.css?v=11">
+	<link rel="stylesheet" href="/styles.css?v=12">
 </head>
 <!-- Google tag (gtag.js) -->
 <script>
@@ -228,7 +226,7 @@
 			</div>
 			<div class="d-flex align-items-center flex-wrap gap-2">
 				<div class="dropdown" id="lang-switcher">
-					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="اللغة" aria-label="اللغة"><i class="fas fa-globe me-1"></i><span data-lang-current translate="no">العربية</span></button>
+					<button class="btn btn-sm btn-outline-secondary dropdown-toggle text-nowrap" type="button" data-bs-toggle="dropdown" title="اللغة" aria-label="اللغة"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-globe"></use></svg><span data-lang-current translate="no">العربية</span></button>
 					<ul class="dropdown-menu dropdown-menu-end">
 						<li><a class="dropdown-item" href="/" hreflang="en" lang="en" translate="no">English</a></li>
 						<li><a class="dropdown-item" href="/ja/" hreflang="ja" lang="ja" translate="no">日本語</a></li>
@@ -245,60 +243,60 @@
 					</ul>
 				</div>
 				<button id="btn-signin" title="سجّل الدخول لحفظ المستندات في حسابك وفتحها على أي جهاز" class="btn btn-sm btn-primary fw-semibold text-nowrap" onmousedown="event.preventDefault()" onclick="signInWithGoogle();" aria-label="سجّل الدخول لحفظ المستندات في حسابك وفتحها على أي جهاز">
-					<i class="fa-brands fa-google me-1"></i>تسجيل الدخول عبر Google
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-google"></use></svg>تسجيل الدخول عبر Google
 				</button>
 				<div class="dropdown d-inline-block d-none" id="account-widget">
 					<button id="btn-account" title="الحساب" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="الحساب"></button>
 					<ul class="dropdown-menu dropdown-menu-end" id="account-menu"></ul>
 				</div>
 				<a href="https://buymeacoffee.com/souravkhoso1" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-warning fw-semibold text-nowrap">
-					<i class="fas fa-mug-hot me-1"></i>اشترِ لي قهوة
+					<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-mug-hot"></use></svg>اشترِ لي قهوة
 				</a>
 			</div>
 		</header>
 		<div class="alert alert-info small py-2 px-3 mb-3 lang-note" role="note">تمت ترجمة هذه الصفحة آليًا (ترجمة آلية) وقد تحتوي على أخطاء. إذا رأيت أن الترجمة ليست جيدة بما يكفي بلغتك الأم، فيرجى المساهمة في مستودع Git عبر الرابط التالي: <a href="https://github.com/souravkhoso1/wysiwyg-editor" target="_blank" rel="noopener noreferrer">github.com/souravkhoso1/wysiwyg-editor</a></div>
 		<div id="toolbar" role="toolbar" aria-labelledby="site-title" aria-controls="editor" class="d-flex flex-wrap align-items-center gap-1 p-2 bg-white border border-bottom-0 rounded-top">
 			<div class="dropdown d-inline-block">
-				<button id="btn-export-menu" title="تصدير هذا المستند أو نسخه" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="تصدير هذا المستند أو نسخه"><i class="fas fa-download me-1"></i>تصدير</button>
+				<button id="btn-export-menu" title="تصدير هذا المستند أو نسخه" class="btn btn-sm btn-outline-primary dropdown-toggle text-nowrap" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-expanded="false" disabled aria-label="تصدير هذا المستند أو نسخه"><svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-download"></use></svg>تصدير</button>
 				<ul class="dropdown-menu">
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><i class="fas fa-copy fa-fw me-2"></i>نسخ النص المنسّق</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><i class="fas fa-code fa-fw me-2"></i>نسخ بصيغة HTML</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyFormatted();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg>نسخ النص المنسّق</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="copyHtml();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg>نسخ بصيغة HTML</button></li>
 					<li><hr class="dropdown-divider"></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><i class="fa-brands fa-html5 fa-fw me-2"></i>ملف HTML (.html)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><i class="fa-brands fa-markdown fa-fw me-2"></i>Markdown (.md)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><i class="fas fa-file-word fa-fw me-2"></i>مستند Word (.docx)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><i class="fas fa-file-lines fa-fw me-2"></i>نص عادي (.txt)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><i class="fas fa-file-pdf fa-fw me-2"></i>PDF (يفتح مربع حوار الطباعة)</button></li>
-					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><i class="fas fa-print fa-fw me-2"></i>طباعة</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportHTML();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-html5"></use></svg>ملف HTML (.html)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportMarkdown();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-markdown"></use></svg>Markdown (.md)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportDocx();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-word"></use></svg>مستند Word (.docx)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportText();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-lines"></use></svg>نص عادي (.txt)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="exportPDF();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-file-pdf"></use></svg>PDF (يفتح مربع حوار الطباعة)</button></li>
+					<li><button class="dropdown-item" onmousedown="event.preventDefault()" onclick="printDocument();"><svg class="icon icon-fw me-2" aria-hidden="true"><use href="/icons.svg#i-print"></use></svg>طباعة</button></li>
 				</ul>
 			</div>
 			<div class="vr mx-1"></div>
-			<button id="btn-bold" title="عريض" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="عريض"><i class="fas fa-bold"></i></button>
-			<button id="btn-italic" title="مائل" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="مائل"><i class="fas fa-italic"></i></button>
-			<button id="btn-underline" title="تسطير" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="تسطير"><i class="fas fa-underline"></i></button>
-			<button id="btn-strikeThrough" title="يتوسطه خط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="يتوسطه خط"><i class="fas fa-strikethrough"></i></button>
+			<button id="btn-bold" title="عريض" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('bold');" aria-label="عريض"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-bold"></use></svg></button>
+			<button id="btn-italic" title="مائل" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('italic');" aria-label="مائل"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-italic"></use></svg></button>
+			<button id="btn-underline" title="تسطير" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('underline');" aria-label="تسطير"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-underline"></use></svg></button>
+			<button id="btn-strikeThrough" title="يتوسطه خط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('strikeThrough');" aria-label="يتوسطه خط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-strikethrough"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="محاذاة لليسار" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="محاذاة لليسار"><i class="fas fa-align-left"></i></button>
-			<button title="توسيط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="توسيط"><i class="fas fa-align-center"></i></button>
-			<button title="محاذاة لليمين" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="محاذاة لليمين"><i class="fas fa-align-right"></i></button>
-			<button title="ضبط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="ضبط"><i class="fas fa-align-justify"></i></button>
+			<button title="محاذاة لليسار" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyLeft');" aria-label="محاذاة لليسار"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-left"></use></svg></button>
+			<button title="توسيط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyCenter');" aria-label="توسيط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-center"></use></svg></button>
+			<button title="محاذاة لليمين" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyRight');" aria-label="محاذاة لليمين"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-right"></use></svg></button>
+			<button title="ضبط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('justifyFull');" aria-label="ضبط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-align-justify"></use></svg></button>
 			<button title="نص من اليسار إلى اليمين" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('ltr');" aria-label="نص من اليسار إلى اليمين"><span translate="no" class="fw-semibold small">LTR</span></button>
 			<button title="نص من اليمين إلى اليسار" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="setTextDirection('rtl');" aria-label="نص من اليمين إلى اليسار"><span translate="no" class="fw-semibold small">RTL</span></button>
 			<div class="vr mx-1"></div>
-			<button title="قص" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="قص"><i class="fas fa-scissors"></i></button>
-			<button title="نسخ" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="نسخ"><i class="fas fa-copy"></i></button>
-			<button title="لصق" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="لصق"><i class="fas fa-paste"></i></button>
+			<button title="قص" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="cutText();" aria-label="قص"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-scissors"></use></svg></button>
+			<button title="نسخ" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="copyText();" aria-label="نسخ"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
+			<button title="لصق" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="pasteText();" aria-label="لصق"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-paste"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="زيادة المسافة البادئة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="زيادة المسافة البادئة"><i class="fas fa-indent"></i></button>
-			<button title="تقليل المسافة البادئة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="تقليل المسافة البادئة"><i class="fas fa-outdent"></i></button>
-			<button title="نص سفلي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="نص سفلي"><i class="fas fa-subscript"></i></button>
-			<button title="نص علوي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="نص علوي"><i class="fas fa-superscript"></i></button>
+			<button title="زيادة المسافة البادئة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('indent');" aria-label="زيادة المسافة البادئة"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-indent"></use></svg></button>
+			<button title="تقليل المسافة البادئة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('outdent');" aria-label="تقليل المسافة البادئة"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-outdent"></use></svg></button>
+			<button title="نص سفلي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('subscript');" aria-label="نص سفلي"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-subscript"></use></svg></button>
+			<button title="نص علوي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('superscript');" aria-label="نص علوي"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-superscript"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="تراجع" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="تراجع"><i class="fas fa-rotate-left"></i></button>
-			<button title="إعادة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="إعادة"><i class="fas fa-rotate-right"></i></button>
+			<button title="تراجع" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('undo');" aria-label="تراجع"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-left"></use></svg></button>
+			<button title="إعادة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('redo');" aria-label="إعادة"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-rotate-right"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="قائمة نقطية" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="قائمة نقطية"><i class="fas fa-list-ul"></i></button>
-			<button title="قائمة مرقّمة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="قائمة مرقّمة"><i class="fas fa-list-ol"></i></button>
+			<button title="قائمة نقطية" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertUnorderedList');" aria-label="قائمة نقطية"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ul"></use></svg></button>
+			<button title="قائمة مرقّمة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertOrderedList');" aria-label="قائمة مرقّمة"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-list-ol"></use></svg></button>
 			<select title="عنوان" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('formatBlock', this.value); this.selectedIndex = 0;">
 				<option value="">عنوان</option>
 				<option value="H1">H1</option>
@@ -310,7 +308,7 @@
 			</select>
 			<button title="خط أفقي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('insertHorizontalRule');" aria-label="خط أفقي">HR</button>
 			<div class="dropdown d-inline-block">
-				<button title="إدراج جدول" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="إدراج جدول"><i class="fas fa-table"></i></button>
+				<button title="إدراج جدول" class="btn btn-sm btn-outline-secondary dropdown-toggle" onmousedown="event.preventDefault()" data-bs-toggle="dropdown" aria-label="إدراج جدول"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-table"></use></svg></button>
 				<ul class="dropdown-menu">
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,2);return false;">2 × 2</a></li>
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="insertTable(2,3);return false;">2 × 3</a></li>
@@ -324,17 +322,17 @@
 					<li><a class="dropdown-item" href="#" onmousedown="event.preventDefault()" onclick="tableDeleteCol();return false;">حذف العمود</a></li>
 				</ul>
 			</div>
-			<button title="اقتباس" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="اقتباس"><i class="fas fa-quote-right"></i></button>
-			<button title="كتلة برمجية" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="كتلة برمجية"><i class="fas fa-terminal"></i></button>
+			<button title="اقتباس" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'BLOCKQUOTE');" aria-label="اقتباس"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-quote-right"></use></svg></button>
+			<button title="كتلة برمجية" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCommandWithArg('formatBlock', 'PRE');" aria-label="كتلة برمجية"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-terminal"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="إدراج رابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="إدراج رابط"><i class="fas fa-link"></i></button>
-			<button title="إزالة الرابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="إزالة الرابط"><i class="fas fa-link-slash"></i></button>
-			<button title="إدراج صورة من رابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="إدراج صورة من رابط"><i class="fas fa-image"></i></button>
-			<label title="رفع صورة من ملف" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="رفع صورة من ملف"><i class="fas fa-file-image"></i><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
-			<button title="تضمين فيديو من YouTube / Vimeo" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="تضمين فيديو من YouTube / Vimeo"><i class="fas fa-video"></i></button>
+			<button title="إدراج رابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('link');" aria-label="إدراج رابط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link"></use></svg></button>
+			<button title="إزالة الرابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('unlink');" aria-label="إزالة الرابط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-link-slash"></use></svg></button>
+			<button title="إدراج صورة من رابط" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('image');" aria-label="إدراج صورة من رابط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-image"></use></svg></button>
+			<label title="رفع صورة من ملف" class="btn btn-sm btn-outline-secondary mb-0" onmousedown="event.preventDefault()" aria-label="رفع صورة من ملف"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-file-image"></use></svg><input type="file" accept="image/*" style="display:none" onchange="insertImageFromFile(this)"></label>
+			<button title="تضمين فيديو من YouTube / Vimeo" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openUrlBar('video');" aria-label="تضمين فيديو من YouTube / Vimeo"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-video"></use></svg></button>
 			<div class="vr mx-1"></div>
-			<button title="مسح التنسيق" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="مسح التنسيق"><i class="fas fa-eraser"></i></button>
-			<button id="btn-source" title="تبديل عرض شيفرة HTML" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="تبديل عرض شيفرة HTML"><i class="fas fa-code"></i></button>
+			<button title="مسح التنسيق" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="execCmd('removeFormat');" aria-label="مسح التنسيق"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-eraser"></use></svg></button>
+			<button id="btn-source" title="تبديل عرض شيفرة HTML" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleSource();" aria-label="تبديل عرض شيفرة HTML"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-code"></use></svg></button>
 			<button id="btn-markdown" title="وضع Markdown" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleMarkdown();" aria-label="وضع Markdown">MD</button>
 			<div class="w-100"></div>
 			<select title="نوع الخط" class="form-select form-select-sm w-auto" onchange="if(this.value) execCommandWithArg('fontName', this.value); this.selectedIndex = 0;">
@@ -371,14 +369,14 @@
 			<button title="مسح الكل" class="btn btn-sm btn-outline-danger" onmousedown="event.preventDefault()" onclick="clearAll();" aria-label="مسح الكل">مسح الكل</button>
 			<div class="vr mx-1"></div>
 			<button id="btn-toggle-edit" title="التبديل بين وضع التحرير ووضع القراءة فقط" class="btn btn-sm btn-success" onmousedown="event.preventDefault()" onclick="toggleEdit();" aria-label="التبديل بين وضع التحرير ووضع القراءة فقط">التحرير</button>
-			<button id="btn-share" title="مشاركة المستند" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="مشاركة المستند"><i class="fas fa-share-nodes"></i></button>
-			<button id="btn-history" title="سجل الإصدارات" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="سجل الإصدارات"><i class="fas fa-clock-rotate-left"></i></button>
-			<button id="btn-cloud-save" title="الحفظ في السحابة (يتطلب تسجيل الدخول)" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="الحفظ في السحابة (يتطلب تسجيل الدخول)"><i class="fas fa-cloud-arrow-up"></i></button>
-			<button id="btn-char-picker" title="الرموز الخاصة والإيموجي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="الرموز الخاصة والإيموجي"><i class="fas fa-smile"></i></button>
-			<button id="btn-find" title="بحث واستبدال (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="بحث واستبدال (Ctrl+H)"><i class="fas fa-search"></i></button>
-			<button title="اختصارات لوحة المفاتيح" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="اختصارات لوحة المفاتيح"><i class="fas fa-keyboard"></i></button>
-			<button id="btn-dark-mode" title="الوضع الداكن" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="الوضع الداكن"><i class="fas fa-moon"></i></button>
-			<button id="btn-fullscreen" title="ملء الشاشة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="ملء الشاشة"><i class="fas fa-expand"></i></button>
+			<button id="btn-share" title="مشاركة المستند" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openShareModal();" disabled aria-label="مشاركة المستند"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg></button>
+			<button id="btn-history" title="سجل الإصدارات" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openHistoryModal();" aria-label="سجل الإصدارات"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg></button>
+			<button id="btn-cloud-save" title="الحفظ في السحابة (يتطلب تسجيل الدخول)" class="btn btn-sm btn-outline-primary" onmousedown="event.preventDefault()" onclick="openCloudSaveModal();" disabled aria-label="الحفظ في السحابة (يتطلب تسجيل الدخول)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg></button>
+			<button id="btn-char-picker" title="الرموز الخاصة والإيموجي" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openCharPicker();" aria-label="الرموز الخاصة والإيموجي"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-face-smile"></use></svg></button>
+			<button id="btn-find" title="بحث واستبدال (Ctrl+H)" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="openFindReplace();" aria-label="بحث واستبدال (Ctrl+H)"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-magnifying-glass"></use></svg></button>
+			<button title="اختصارات لوحة المفاتيح" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault();" data-bs-toggle="modal" data-bs-target="#helpModal" aria-label="اختصارات لوحة المفاتيح"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-keyboard"></use></svg></button>
+			<button id="btn-dark-mode" title="الوضع الداكن" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleDarkMode();" aria-label="الوضع الداكن"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-moon"></use></svg></button>
+			<button id="btn-fullscreen" title="ملء الشاشة" class="btn btn-sm btn-outline-secondary" onmousedown="event.preventDefault()" onclick="toggleFullscreen();" aria-label="ملء الشاشة"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-expand"></use></svg></button>
 		</div>
 		<div id="url-bar" style="display:none;">
 			<div class="input-group input-group-sm p-2 bg-light border border-top-0 border-bottom-0">
@@ -449,7 +447,7 @@
 			</div>
 		</div>
 		<div id="shared-banner" class="alert alert-info alert-dismissible d-none d-flex align-items-center gap-2 py-2 px-3 border border-top-0 border-info rounded-0 mb-0" role="alert">
-			<i class="fas fa-circle-info flex-shrink-0"></i>
+			<svg class="icon flex-shrink-0" aria-hidden="true"><use href="/icons.svg#i-circle-info"></use></svg>
 			<span class="small">أنت تعرض مستندًا مشتركًا.</span>
 			<button class="btn btn-sm btn-outline-info ms-2" onmousedown="event.preventDefault()" onclick="newDocument();">مستند جديد</button>
 			<button type="button" class="btn-close ms-auto" onclick="dismissSharedBanner();"></button>
@@ -714,7 +712,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="shareModalLabel"><i class="fas fa-share-nodes me-2"></i>مشاركة المستند</h5>
+					<h5 class="modal-title" id="shareModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-share-nodes"></use></svg>مشاركة المستند</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
 				</div>
 				<div class="modal-body">
@@ -722,14 +720,14 @@
 					<label class="form-label fw-semibold small">رابط المشاركة</label>
 					<div class="input-group mb-1">
 						<input type="text" id="share-url-input" class="form-control form-control-sm font-monospace" readonly>
-						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="نسخ الرابط" aria-label="نسخ الرابط"><i class="fas fa-copy"></i></button>
+						<button class="btn btn-outline-secondary btn-sm" onclick="copyShareUrl();" title="نسخ الرابط" aria-label="نسخ الرابط"><svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg></button>
 					</div>
 					<div class="d-flex align-items-center justify-content-between mb-2">
 						<span id="share-copy-feedback" class="small text-success"></span>
 						<button class="btn btn-link btn-sm text-muted p-0 small" onclick="showGistSection();">استخدم GitHub Gist بدلًا من ذلك &rsaquo;</button>
 					</div>
 					<div id="share-url-warning" class="alert alert-warning small py-2 px-3 mb-2" style="display:none;">
-						<i class="fas fa-triangle-exclamation me-1"></i>
+						<svg class="icon me-1" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>
 						يتجاوز هذا الرابط 2&thinsp;000 حرف وقد تقتطعه بعض التطبيقات أو برامج البريد. استخدم GitHub Gist أدناه للحصول على رابط أقصر.
 					</div>
 					<div id="share-gist-section" style="display:none;">
@@ -751,7 +749,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="historyModalLabel"><i class="fas fa-clock-rotate-left me-2"></i>سجل الإصدارات</h5>
+					<h5 class="modal-title" id="historyModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-clock-rotate-left"></use></svg>سجل الإصدارات</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
 				</div>
 				<div class="modal-body">
@@ -766,7 +764,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="cloudSaveModalLabel"><i class="fas fa-cloud-arrow-up me-2"></i>الحفظ في السحابة</h5>
+					<h5 class="modal-title" id="cloudSaveModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-cloud-arrow-up"></use></svg>الحفظ في السحابة</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
 				</div>
 				<div class="modal-body">
@@ -786,7 +784,7 @@
 		<div class="modal-dialog modal-lg">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="documentsModalLabel"><i class="fas fa-folder-open me-2"></i>مستنداتي</h5>
+					<h5 class="modal-title" id="documentsModalLabel"><svg class="icon me-2" aria-hidden="true"><use href="/icons.svg#i-folder-open"></use></svg>مستنداتي</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
 				</div>
 				<div class="modal-body">
@@ -801,7 +799,7 @@
 		<div class="modal-dialog">
 			<div class="modal-content">
 				<div class="modal-header">
-					<h5 class="modal-title" id="deleteAccountModalLabel"><i class="fas fa-triangle-exclamation me-2 text-danger"></i>حذف حسابي ومستنداتي</h5>
+					<h5 class="modal-title" id="deleteAccountModalLabel"><svg class="icon me-2 text-danger" aria-hidden="true"><use href="/icons.svg#i-triangle-exclamation"></use></svg>حذف حسابي ومستنداتي</h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
 				</div>
 				<div class="modal-body">
@@ -819,6 +817,6 @@
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 	<script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js" integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx" crossorigin="anonymous"></script>
 	<script>window.RT_I18N = {"account": "الحساب", "myDocuments": "مستنداتي", "signOut": "تسجيل الخروج", "signInFailed": "فشل تسجيل الدخول: {msg}", "untitledDocument": "مستند بلا عنوان", "saveFailed": "تعذّر حفظ المستند.", "loadDocsFailed": "تعذّر تحميل المستندات: {msg}", "open": "فتح", "deleteConfirm": "هل تريد حذف هذا المستند؟ لا يمكن التراجع عن هذا الإجراء.", "loadingShared": "جارٍ تحميل المستند المشترك…", "sharedLoadFailed": "تعذّر تحميل المستند المشترك.", "justNow": "الآن", "emptyDocument": "(مستند فارغ)", "restore": "استعادة", "copied": "تم النسخ!", "gistTokenRequired": "الرجاء إدخال رمز وصول شخصي من GitHub.", "creating": "جارٍ الإنشاء…", "createGist": "إنشاء Gist", "gistCreated": "تم إنشاء Gist! تم تحديث الرابط أعلاه — انسخه وشاركه.", "gistApiError": "خطأ في واجهة GitHub البرمجية ({status})", "gistFailed": "تعذّر إنشاء Gist.", "unsupportedVideo": "رابط غير مدعوم — الصق رابط YouTube أو Vimeo.", "imageLoadFailed": "تعذّر تحميل الصورة — تحقق من الرابط.", "counter": "الكلمات: {words} | الأحرف: {chars}", "darkMode": "الوضع الداكن", "lightMode": "الوضع الفاتح", "fullscreen": "ملء الشاشة", "exitFullscreen": "الخروج من ملء الشاشة", "noMatches": "لا توجد نتائج", "matchOf": "{current} من {total}", "allReplaced": "تم استبدال الكل", "editingOn": "التحرير", "editingOff": "قراءة فقط", "signInUnavailable": "تسجيل الدخول غير متاح: تعذّر تحميل خدمات Google. تحقق من اتصالك أو من مانع المحتوى ثم أعد المحاولة.", "close": "إغلاق", "clipboardBlocked": "حظر متصفحك الوصول إلى الحافظة. استخدم Ctrl/Cmd+C أو X أو V بدلًا من ذلك.", "exportFailed": "تعذّر إنشاء الملف. حاول مرة أخرى.", "savedLocal": "تم الحفظ في هذا المتصفح", "savedCloud": "تم الحفظ في حسابك", "cloudDirty": "لم تُحفظ التغييرات في حسابك بعد", "cloudHint": "تم تسجيل دخولك. استخدم زر السحابة في شريط الأدوات لحفظ هذا المستند في حسابك وفتحه على أي جهاز.", "saveLocalFailed": "تعذّر الحفظ في هذا المتصفح: مساحة التخزين ممتلئة. صدّر عملك أو انسخه.", "otherTabChanged": "تم تغيير هذا المستند في علامة تبويب أخرى. تم الاحتفاظ بنسختك هنا في سجل الإصدارات.", "loadOtherTab": "تحميل النسخة الأخرى", "keepMine": "الاحتفاظ بهذه النسخة", "cloudTooLarge": "هذا المستند كبير جدًا بحيث لا يمكن حفظه في حسابك (الحد الأقصى نحو 1 ميغابايت). احذف الصور الكبيرة أو صغّرها وأعد المحاولة.", "consentText": "نستخدم Google Analytics لمعرفة كيفية استخدام المحرر. إذا وافقت فقد يخزّن ملفات تعريف الارتباط على جهازك. وإذا رفضت فلن تُرسل سوى إشارات مجهولة بدون ملفات تعريف الارتباط. لا تُرسل مستنداتك أبدًا.", "consentAccept": "قبول", "consentDecline": "رفض", "consentPolicy": "سياسة الخصوصية", "exportAllDocs": "تصدير كل مستنداتي", "deleteAccountItem": "حذف حسابي ومستنداتي", "noDocsToExport": "ليس لديك مستندات محفوظة للتصدير.", "exportDocsFailed": "تعذّر تصدير مستنداتك: {msg}", "accountDeleted": "تم حذف حسابك ومستنداتك المحفوظة.", "deleteAccountFailed": "تعذّر حذف حسابك: {msg}", "deleteCancelled": "أُلغي الحذف: لم يكتمل تأكيد تسجيل الدخول. لم يُحذف أي شيء.", "deletePartial": "تم حذف مستنداتك، لكن فشل حذف سجل تسجيل الدخول: {msg}. يرجى مراسلة support@richtext.online.", "libLoadFailed": "تعذّر تحميل جزء من المحرر مطلوب لهذه الميزة. تحقق من اتصالك وحاول مرة أخرى."};</script>
-	<script src="/editor.js?v=15"></script>
+	<script src="/editor.js?v=16"></script>
 </body>
 </html>

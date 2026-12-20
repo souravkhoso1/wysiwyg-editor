@@ -46,15 +46,16 @@ BOOTSTRAP_LTR_SRI = 'sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMh
 BOOTSTRAP_RTL_SRI = 'sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb'
 
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
-INLINE = {'a', 'abbr', 'b', 'br', 'code', 'em', 'i', 'img', 'input', 'kbd', 'mark', 's', 'small',
+INLINE = {'svg', 'use', 'a', 'abbr', 'b', 'br', 'code', 'em', 'i', 'img', 'input', 'kbd', 'mark', 's', 'small',
           'span', 'strong', 'sub', 'sup', 'u'}
 SKIP_TAGS = {'script', 'style', 'pre', 'textarea', 'noscript', 'svg', 'kbd'}
 ATTRS = ('title', 'placeholder', 'data-placeholder', 'aria-label', 'alt')
 META_KEYS = {'description', 'keywords', 'og:title', 'og:description', 'twitter:title', 'twitter:description'}
 NO_TRANSLATE = {'RichText.online', 'MD', 'HR', 'https://', 'ghp_…'}
 LETTERS = re.compile(r'[^\W\d_]{2,}')
-LEAD = re.compile(r'^(?:\s|<i\b[^>]*></i>|<input\b[^>]*>)+')
-TRAIL = re.compile(r'(?:\s|<i\b[^>]*></i>|<input\b[^>]*>)+$')
+ICON = r'<svg\b[^>]*>(?:(?!</svg>).)*</svg>'
+LEAD = re.compile(r'^(?:\s|<i\b[^>]*></i>|%s|<input\b[^>]*>)+' % ICON, re.S)
+TRAIL = re.compile(r'(?:\s|<i\b[^>]*></i>|%s|<input\b[^>]*>)+$' % ICON, re.S)
 LD_DESC = re.compile(r'(?<="description": ")[^"]*(?=",\n\t\t"applicationCategory")')
 DEFAULTS_RE = re.compile(r'/\* i18n:defaults:start \*/\s*var RT_DEFAULTS = (\{.*?\});\s*/\* i18n:defaults:end \*/', re.S)
 
