@@ -71,13 +71,22 @@ def static_checks():
                 fs = os.path.join(fs, 'index.html')
             if not os.path.exists(fs):
                 problems.append('%s: broken local reference %s' % (rel, ref))
-    # every icon used by the pages and by editor.js must exist in the sprite
-    sprite = set(re.findall(r'<symbol id="(i-[^"]+)"', open(os.path.join(ROOT, 'icons.svg'), encoding='utf-8').read()))
+    # every icon used by a page or by editor.js must exist in the sprite inlined in that page
     used = set()
-    for path in pages + [os.path.join(ROOT, 'editor.js')]:
-        used |= set(re.findall(r'/icons\.svg#(i-[a-z0-9-]+)', open(path, encoding='utf-8').read()))
-    for missing in sorted(used - sprite):
-        problems.append('icons.svg has no symbol %s (run tools/build_icons.py after adding it to ICONS)' % missing)
+    for path in pages:
+        text = open(path, encoding='utf-8').read()
+        if '<use href="#i-' not in text:
+            continue
+        sprite = set(re.findall(r'<symbol id="(i-[^"]+)"', text))
+        found = set(re.findall(r'<use href="#(i-[a-z0-9-]+)"', text))
+        used |= found
+        for missing in sorted(found - sprite):
+            problems.append('%s: no <symbol> for %s (run tools/build_icons.py, then tools/build_i18n.py build)' % (os.path.relpath(path, ROOT), missing))
+    js = set(re.findall(r'<use href="#(i-[a-z0-9-]+)"', open(os.path.join(ROOT, 'editor.js'), encoding='utf-8').read()))
+    index_sprite = set(re.findall(r'<symbol id="(i-[^"]+)"', open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()))
+    for missing in sorted(js - index_sprite):
+        problems.append('editor.js uses icon %s that is not in the sprite' % missing)
+    used |= js
     print('static: %d pages scanned, %d icons used' % (len(pages), len(used)))
     return problems
 

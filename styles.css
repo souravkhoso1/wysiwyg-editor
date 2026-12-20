@@ -338,3 +338,4 @@ footer .list-inline-item > a { display: inline-block; padding: 0.35rem 0.1rem; }
 html.rt-signed-in #btn-signin { display: none !important; }
 html.rt-signed-in #account-widget { display: inline-block !important; }
 html.rt-signed-in #btn-account:empty::before { content: ""; display: inline-block; width: 20px; height: 20px; vertical-align: middle; }
+html:not([data-bs-theme="dark"]) .btn-outline-secondary { --bs-btn-color: #5c636a; --bs-btn-border-color: #5c636a; }

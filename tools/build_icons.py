@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Build icons.svg, the inline-icon sprite that replaces the Font Awesome CSS and webfonts.
+"""Build the inline SVG icon sprite that replaces the Font Awesome CSS and webfonts, and write it into index.html.
 
     python3 tools/build_icons.py
 
 Reads the icon names listed in ICONS below (solid set unless prefixed "brands/"), fetches the pinned
 Font Awesome Free 6.5.2 SVGs from jsdelivr and writes one <symbol id="i-NAME"> each. Use them as
-    <svg class="icon" aria-hidden="true"><use href="/icons.svg#i-copy"></use></svg>
-Add a name here and re-run when you need another icon. Icons: CC BY 4.0, see the header in icons.svg.
+    <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+The sprite sits between the icons:start / icons:end markers at the top of <body> in index.html, so it is part of every
+page (an external sprite file made headless Chrome's load event stall); run tools/build_i18n.py afterwards to copy it
+into the language pages.
+Add a name here and re-run when you need another icon. Icons: CC BY 4.0, see the header comment in the sprite.
 """
 import re
 import sys
@@ -39,8 +42,13 @@ def main():
         d = re.search(r'<path d="([^"]+)"', svg).group(1)
         out.append('<symbol id="i-%s" viewBox="%s"><path d="%s"/></symbol>\n' % (name.split('/')[-1], vb, d))
     out.append('</svg>\n')
-    (Path(__file__).resolve().parent.parent / 'icons.svg').write_text(''.join(out), encoding='utf-8')
-    print('wrote icons.svg with %d icons' % len(ICONS))
+    sprite = ''.join(out).replace('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">', '<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">', 1)
+    page = Path(__file__).resolve().parent.parent / 'index.html'
+    src = page.read_text(encoding='utf-8')
+    block = '<!-- icons:start -->\n' + sprite + '<!-- icons:end -->'
+    a, z = src.index('<!-- icons:start -->'), src.index('<!-- icons:end -->') + len('<!-- icons:end -->')
+    page.write_text(src[:a] + block + src[z:], encoding='utf-8')
+    print('wrote %d icons into index.html' % len(ICONS))
 
 
 if __name__ == '__main__':

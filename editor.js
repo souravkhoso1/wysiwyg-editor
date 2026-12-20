@@ -401,7 +401,7 @@ function updateAccountUI(user) {
 			img.style.objectFit = 'cover';
 			btn.appendChild(img);
 		} else {
-			btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="/icons.svg#i-circle-user"></use></svg>';
+			btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-circle-user"></use></svg>';
 		}
 		btn.title = user.displayName || user.email || rtT('account');
 
@@ -572,7 +572,7 @@ function renderCloudDocRow(docId, data) {
 	openBtn.onclick = function() { loadCloudDocument(docId, data.title); };
 	var delBtn = document.createElement('button');
 	delBtn.className = 'btn btn-sm btn-outline-danger';
-	delBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="/icons.svg#i-trash"></use></svg>';
+	delBtn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>';
 	delBtn.onclick = function() { deleteCloudDocument(docId, item); };
 	actions.appendChild(openBtn);
 	actions.appendChild(delBtn);
@@ -1696,7 +1696,7 @@ function applyDarkMode(on) {
 	document.body.classList.toggle('dark-mode', on);
 	var btn = document.getElementById('btn-dark-mode');
 	if (btn) {
-		btn.innerHTML = on ? '<svg class="icon" aria-hidden="true"><use href="/icons.svg#i-sun"></use></svg>' : '<svg class="icon" aria-hidden="true"><use href="/icons.svg#i-moon"></use></svg>';
+		btn.innerHTML = on ? '<svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-moon"></use></svg>';
 		btn.title = on ? rtT('lightMode') : rtT('darkMode');
 	}
 }
@@ -1861,7 +1861,7 @@ function toggleFullscreen() {
 	trackEvent('toggle_fullscreen', { enabled: isFullscreen });
 	container.classList.toggle('editor-fullscreen', isFullscreen);
 	if (btn) {
-		btn.innerHTML = isFullscreen ? '<svg class="icon" aria-hidden="true"><use href="/icons.svg#i-compress"></use></svg>' : '<svg class="icon" aria-hidden="true"><use href="/icons.svg#i-expand"></use></svg>';
+		btn.innerHTML = isFullscreen ? '<svg class="icon" aria-hidden="true"><use href="#i-compress"></use></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-expand"></use></svg>';
 		btn.title = isFullscreen ? rtT('exitFullscreen') : rtT('fullscreen');
 	}
 }
