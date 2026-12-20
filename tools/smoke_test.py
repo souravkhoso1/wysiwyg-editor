@@ -100,7 +100,7 @@ def browser_checks():
     try:
         # the page loads real CDN scripts under headless Chrome's virtual clock, which occasionally
         # stalls before the harness finishes, so retry a stalled run a few times
-        for attempt in range(5):
+        for attempt in range(12):
             out = subprocess.run([chrome, '--headless=new', '--no-sandbox', '--disable-gpu', '--virtual-time-budget=120000',
                                   '--dump-dom', 'http://localhost:%d/tools/smoke.html' % port],
                                  capture_output=True, text=True, timeout=240).stdout
