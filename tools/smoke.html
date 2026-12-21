@@ -72,6 +72,22 @@ function open(path) {
 	pd.getElementById('rt-pop').querySelector('button[aria-label="Remove link"]').click();
 	check('link popover removes the link', !pe.querySelector('a') && /See site/.test(pe.textContent));
 	pf.remove();
+	// local documents and templates
+	var df = await open('/'); var dd = df.contentDocument, dw = df.contentWindow, de = dd.getElementById('editor');
+	de.innerHTML = '<p>First draft</p>'; de.dispatchEvent(new Event('input'));
+	dw.openDocsModal(); await wait(700);
+	var dm = dd.getElementById('docsModalLabel');
+	check('documents modal opens', !!dm && dm.textContent.length > 0);
+	dm.closest('.modal').querySelector('.modal-body .btn-primary').click(); await wait(100);
+	check('saving adds the document to the library', JSON.parse(dw.localStorage.getItem('richtext-online-docs') || '[]').length === 1);
+	var tplBtns = dm.closest('.modal').querySelectorAll('.modal-body .d-flex.flex-wrap button'); tplBtns[2].click(); await wait(300);
+	check('template fills the editor', /<h1>/.test(de.innerHTML) && de.innerHTML.indexOf('First draft') < 0);
+	dw.openDocsModal(); await wait(700);
+	var openBtn = dm.closest('.modal').querySelector('.list-group .btn-outline-primary'); openBtn.click(); await wait(300);
+	check('opening a saved document restores it', de.innerHTML.indexOf('First draft') > -1);
+	check('the replaced template was kept in the library', JSON.parse(dw.localStorage.getItem('richtext-online-docs') || '[]').length === 2);
+	dw.localStorage.removeItem('richtext-online-docs'); dw.localStorage.removeItem('richtext-online-content');
+	df.remove();
 	// shared-link restore
 	var h = '#v1:' + LZString.compressToEncodedURIComponent('<p>Shared <i>text</i></p>');
 	var g = await open('/' + h);

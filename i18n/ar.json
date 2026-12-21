@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: نص من اليسار إلى اليمين",
   "rtl-right-to-left-87ce": "RTL: نص من اليمين إلى اليسار",
   "hr-horizontal-rule-e9d9": "HR: خط أفقي",
-  "md-markdown-mode-0dc8": "MD: وضع Markdown"
+  "md-markdown-mode-0dc8": "MD: وضع Markdown",
+  "documents-on-this-device-4cef": "المستندات على هذا الجهاز والقوالب"
  },
  "js": {
   "account": "الحساب",
@@ -308,7 +309,22 @@
   "shortCopy": "نسخ الرابط",
   "popFloatLeft": "الصورة على اليسار والنص يلتف حولها",
   "popFloatRight": "الصورة على اليمين والنص يلتف حولها",
-  "popResize": "اسحب لتغيير الحجم"
+  "popResize": "اسحب لتغيير الحجم",
+  "docsTitle": "المستندات على هذا الجهاز",
+  "docsSaveCurrent": "حفظ المستند الحالي",
+  "docsNote": "تُخزَّن النسخ في هذا المتصفح فقط، ومسح بيانات الموقع يحذفها. سجّل الدخول لحفظ مستنداتك في حسابك.",
+  "docsNone": "لا توجد مستندات محفوظة بعد.",
+  "docsOpen": "فتح",
+  "docsDelete": "حذف",
+  "docsTemplates": "ابدأ من قالب",
+  "docsFull": "تعذّر الحفظ: مساحة التخزين في هذا المتصفح ممتلئة.",
+  "tplBlank": "فارغ",
+  "tplBlog": "مقالة مدونة",
+  "tplMeeting": "محضر اجتماع",
+  "tplReport": "تقرير",
+  "tplBlogBody": "<h1>عنوان المقالة</h1><p><em>الكاتب · التاريخ</em></p><h2>مقدمة</h2><p>اذكر في جملة أو جملتين موضوع هذه المقالة.</p><h2>النقاط الرئيسية</h2><p>اشرح نقطتك الأولى هنا.</p><h2>الخاتمة</h2><p>لخّص وبيّن الخطوة التالية.</p>",
+  "tplMeetingBody": "<h1>محضر اجتماع</h1><p><strong>التاريخ:</strong> <br><strong>الحضور:</strong> </p><h2>جدول الأعمال</h2><ul><li>الموضوع</li></ul><h2>ملاحظات</h2><p></p><h2>المهام</h2><ul><li>من: ماذا، وبحلول متى</li></ul>",
+  "tplReportBody": "<h1>عنوان التقرير</h1><p><em>إعداد · التاريخ</em></p><h2>الملخص</h2><p>أهم النتائج في بضع جمل.</p><h2>الخلفية</h2><p></p><h2>النتائج</h2><p></p><h2>التوصيات</h2><ul><li>التوصية الأولى</li></ul>"
  },
  "note": "تمت ترجمة هذه الصفحة آليًا (ترجمة آلية) وقد تحتوي على أخطاء. إذا رأيت أن الترجمة ليست جيدة بما يكفي بلغتك الأم، فيرجى المساهمة في مستودع Git عبر الرابط التالي: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

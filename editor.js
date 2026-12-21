@@ -96,7 +96,22 @@ var RT_DEFAULTS = {
 	"shortCopy": "Copy link",
 	"popFloatLeft": "Image on the left, text wraps around it",
 	"popFloatRight": "Image on the right, text wraps around it",
-	"popResize": "Drag to resize"
+	"popResize": "Drag to resize",
+	"docsTitle": "Documents on this device",
+	"docsSaveCurrent": "Save the current document",
+	"docsNote": "Copies are stored in this browser only. Clearing site data removes them. Sign in to keep documents in your account.",
+	"docsNone": "No saved documents yet.",
+	"docsOpen": "Open",
+	"docsDelete": "Delete",
+	"docsTemplates": "Start from a template",
+	"docsFull": "Could not save: this browser's storage is full.",
+	"tplBlank": "Blank",
+	"tplBlog": "Blog post",
+	"tplMeeting": "Meeting notes",
+	"tplReport": "Report",
+	"tplBlogBody": "<h1>Post title</h1><p><em>Author · Date</em></p><h2>Introduction</h2><p>Say what this post is about in one or two sentences.</p><h2>Main points</h2><p>Explain your first point here.</p><h2>Conclusion</h2><p>Sum up and say what to do next.</p>",
+	"tplMeetingBody": "<h1>Meeting notes</h1><p><strong>Date:</strong> <br><strong>Attendees:</strong> </p><h2>Agenda</h2><ul><li>Topic</li></ul><h2>Notes</h2><p></p><h2>Action items</h2><ul><li>Who: what, by when</li></ul>",
+	"tplReportBody": "<h1>Report title</h1><p><em>Prepared by · Date</em></p><h2>Summary</h2><p>The key findings in a few sentences.</p><h2>Background</h2><p></p><h2>Findings</h2><p></p><h2>Recommendations</h2><ul><li>First recommendation</li></ul>"
 };
 /* i18n:defaults:end */
 
@@ -805,6 +820,131 @@ function newDocument() {
 	clearHistory();
 	updateCounter();
 	updateEditorActions();
+}
+
+
+// ── Documents on this device and templates ───────────────────────────────────
+// A small library of saved copies in localStorage (separate from the single autosaved draft).
+// Opening one first saves the current document into the library, so nothing is lost.
+var DOCS_KEY = 'richtext-online-docs';
+var DOCS_MAX = 30;
+
+function getDocs() {
+	try { var l = JSON.parse(localStorage.getItem(DOCS_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+}
+
+function putDocs(list) {
+	try { localStorage.setItem(DOCS_KEY, JSON.stringify(list.slice(0, DOCS_MAX))); return true; } catch (e) { return false; }
+}
+
+function docTitle(html) {
+	var d = document.createElement('div');
+	d.innerHTML = sanitizeHtml(html);
+	var t = (d.textContent || '').trim().split(/\n/)[0].replace(/\s+/g, ' ').slice(0, 60);
+	return t || rtT('untitledDocument');
+}
+
+// Adds the current editor content to the library (newest first); returns false if storage is full.
+function saveCurrentToLibrary() {
+	var html = editor.innerHTML;
+	if (!editor.textContent.trim() && !editor.querySelector('img, table, iframe, hr')) return true;
+	var list = getDocs();
+	if (list.some(function(d) { return d.content === html; })) return true;
+	list.unshift({ id: Date.now().toString(36), title: docTitle(html), content: html, updated: Date.now() });
+	return putDocs(list);
+}
+
+function loadDocument(html) {
+	editor.innerHTML = sanitizeHtml(html);
+	currentCloudDocId = null;
+	currentCloudTitle = null;
+	history.replaceState(null, '', location.pathname);
+	dismissSharedBanner();
+	saveLocal();
+	setSaveStatus(editor.textContent.trim() ? 'local' : '');
+	updateCounter();
+	updateEditorActions();
+	editor.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+var docsModal = null;
+
+function renderDocsModal() {
+	var body = docsModal.querySelector('.modal-body');
+	body.textContent = '';
+	function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+	var note = el('p', 'small text-muted', rtT('docsNote'));
+	body.appendChild(note);
+	var save = el('button', 'btn btn-primary btn-sm mb-3', rtT('docsSaveCurrent'));
+	save.type = 'button';
+	save.disabled = !editor.textContent.trim();
+	save.onclick = function() {
+		if (!saveCurrentToLibrary()) { showToast(rtT('docsFull')); return; }
+		trackEvent('local_doc_save');
+		renderDocsModal();
+	};
+	body.appendChild(save);
+	var list = getDocs();
+	var group = el('div', 'list-group mb-3');
+	if (!list.length) group.appendChild(el('div', 'list-group-item small text-muted', rtT('docsNone')));
+	list.forEach(function(d) {
+		var row = el('div', 'list-group-item d-flex align-items-center gap-2');
+		var info = el('div', 'flex-grow-1 text-truncate');
+		info.appendChild(el('div', 'fw-semibold text-truncate', d.title));
+		info.appendChild(el('div', 'small text-muted', new Date(d.updated).toLocaleString(document.documentElement.lang || undefined)));
+		var open = el('button', 'btn btn-outline-primary btn-sm', rtT('docsOpen'));
+		open.type = 'button';
+		open.onclick = function() {
+			saveCurrentToLibrary();
+			loadDocument(d.content);
+			trackEvent('local_doc_open');
+			bootstrap.Modal.getInstance(docsModal).hide();
+		};
+		var del = el('button', 'btn btn-outline-danger btn-sm');
+		del.type = 'button';
+		del.title = del.ariaLabel = rtT('docsDelete');
+		del.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>';
+		del.onclick = function() {
+			putDocs(getDocs().filter(function(x) { return x.id !== d.id; }));
+			renderDocsModal();
+		};
+		row.appendChild(info); row.appendChild(open); row.appendChild(del);
+		group.appendChild(row);
+	});
+	body.appendChild(group);
+	body.appendChild(el('div', 'fw-semibold small mb-2', rtT('docsTemplates')));
+	var tpls = el('div', 'd-flex flex-wrap gap-2');
+	[['tplBlank', ''], ['tplBlog', 'tplBlogBody'], ['tplMeeting', 'tplMeetingBody'], ['tplReport', 'tplReportBody']].forEach(function(t) {
+		var b = el('button', 'btn btn-outline-secondary btn-sm', rtT(t[0]));
+		b.type = 'button';
+		b.onclick = function() {
+			saveCurrentToLibrary();
+			loadDocument(t[1] ? rtT(t[1]) : '');
+			trackEvent('template_use', { template: t[0] });
+			bootstrap.Modal.getInstance(docsModal).hide();
+			editor.focus();
+		};
+		tpls.appendChild(b);
+	});
+	body.appendChild(tpls);
+}
+
+function openDocsModal() {
+	if (EMBED.embedded) return;
+	if (!docsModal) {
+		docsModal = document.createElement('div');
+		docsModal.className = 'modal fade';
+		docsModal.tabIndex = -1;
+		docsModal.setAttribute('aria-labelledby', 'docsModalLabel');
+		docsModal.setAttribute('aria-hidden', 'true');
+		docsModal.innerHTML = '<div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="docsModalLabel"></h5>' +
+			'<button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"></div></div></div>';
+		docsModal.querySelector('.btn-close').setAttribute('aria-label', rtT('close'));
+		docsModal.querySelector('.modal-title').textContent = rtT('docsTitle');
+		document.body.appendChild(docsModal);
+	}
+	renderDocsModal();
+	bootstrap.Modal.getOrCreateInstance(docsModal).show();
 }
 
 // ── Version history ──────────────────────────────────────────────────────────

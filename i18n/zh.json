@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: 从左到右的文本",
   "rtl-right-to-left-87ce": "RTL: 从右到左的文本",
   "hr-horizontal-rule-e9d9": "HR: 水平线",
-  "md-markdown-mode-0dc8": "MD: Markdown 模式"
+  "md-markdown-mode-0dc8": "MD: Markdown 模式",
+  "documents-on-this-device-4cef": "此设备上的文档和模板"
  },
  "js": {
   "account": "账号",
@@ -308,7 +309,22 @@
   "shortCopy": "复制链接",
   "popFloatLeft": "图片靠左,文字环绕",
   "popFloatRight": "图片靠右,文字环绕",
-  "popResize": "拖动以调整大小"
+  "popResize": "拖动以调整大小",
+  "docsTitle": "此设备上的文档",
+  "docsSaveCurrent": "保存当前文档",
+  "docsNote": "副本仅保存在此浏览器中,清除网站数据会将其删除。登录后可将文档保存到你的账户。",
+  "docsNone": "还没有已保存的文档。",
+  "docsOpen": "打开",
+  "docsDelete": "删除",
+  "docsTemplates": "从模板开始",
+  "docsFull": "无法保存:此浏览器的存储空间已满。",
+  "tplBlank": "空白",
+  "tplBlog": "博客文章",
+  "tplMeeting": "会议记录",
+  "tplReport": "报告",
+  "tplBlogBody": "<h1>文章标题</h1><p><em>作者 · 日期</em></p><h2>引言</h2><p>用一两句话说明这篇文章的主题。</p><h2>要点</h2><p>在这里阐述你的第一个要点。</p><h2>结论</h2><p>总结并说明下一步该做什么。</p>",
+  "tplMeetingBody": "<h1>会议记录</h1><p><strong>日期:</strong> <br><strong>参会人员:</strong> </p><h2>议程</h2><ul><li>议题</li></ul><h2>记录</h2><p></p><h2>待办事项</h2><ul><li>负责人:事项,截止时间</li></ul>",
+  "tplReportBody": "<h1>报告标题</h1><p><em>编制人 · 日期</em></p><h2>摘要</h2><p>用几句话概括主要发现。</p><h2>背景</h2><p></p><h2>发现</h2><p></p><h2>建议</h2><ul><li>第一条建议</li></ul>"
  },
  "note": "本页面为机器翻译（自动翻译），可能存在错误。如果您觉得母语翻译质量不够好，欢迎为 Git 仓库做出贡献：<a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: 左から右のテキスト",
   "rtl-right-to-left-87ce": "RTL: 右から左のテキスト",
   "hr-horizontal-rule-e9d9": "HR: 水平線",
-  "md-markdown-mode-0dc8": "MD: Markdownモード"
+  "md-markdown-mode-0dc8": "MD: Markdownモード",
+  "documents-on-this-device-4cef": "この端末のドキュメントとテンプレート"
  },
  "js": {
   "account": "アカウント",
@@ -308,7 +309,22 @@
   "shortCopy": "リンクをコピー",
   "popFloatLeft": "画像を左に配置(文字が回り込む)",
   "popFloatRight": "画像を右に配置(文字が回り込む)",
-  "popResize": "ドラッグしてサイズ変更"
+  "popResize": "ドラッグしてサイズ変更",
+  "docsTitle": "この端末のドキュメント",
+  "docsSaveCurrent": "現在のドキュメントを保存",
+  "docsNote": "コピーはこのブラウザ内にのみ保存されます。サイトデータを消去すると削除されます。アカウントにサインインすると、ドキュメントをアカウントに保存できます。",
+  "docsNone": "保存済みのドキュメントはまだありません。",
+  "docsOpen": "開く",
+  "docsDelete": "削除",
+  "docsTemplates": "テンプレートから始める",
+  "docsFull": "保存できませんでした: このブラウザの保存領域がいっぱいです。",
+  "tplBlank": "空白",
+  "tplBlog": "ブログ記事",
+  "tplMeeting": "議事録",
+  "tplReport": "レポート",
+  "tplBlogBody": "<h1>記事のタイトル</h1><p><em>著者 · 日付</em></p><h2>はじめに</h2><p>この記事の内容を1〜2文で説明します。</p><h2>要点</h2><p>最初のポイントをここに書きます。</p><h2>まとめ</h2><p>内容をまとめ、次のアクションを示します。</p>",
+  "tplMeetingBody": "<h1>議事録</h1><p><strong>日付:</strong> <br><strong>出席者:</strong> </p><h2>議題</h2><ul><li>トピック</li></ul><h2>メモ</h2><p></p><h2>アクション項目</h2><ul><li>担当者: 内容、期限</li></ul>",
+  "tplReportBody": "<h1>レポートのタイトル</h1><p><em>作成者 · 日付</em></p><h2>概要</h2><p>主な調査結果を数文でまとめます。</p><h2>背景</h2><p></p><h2>調査結果</h2><p></p><h2>提言</h2><ul><li>最初の提言</li></ul>"
  },
  "note": "このページは機械翻訳によって翻訳されており、誤りを含む場合があります。お使いの言語で翻訳の品質が十分でないと感じた場合は、Gitリポジトリへのご協力をお願いします: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

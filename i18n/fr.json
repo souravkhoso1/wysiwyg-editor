@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: Texte de gauche à droite",
   "rtl-right-to-left-87ce": "RTL: Texte de droite à gauche",
   "hr-horizontal-rule-e9d9": "HR: Ligne horizontale",
-  "md-markdown-mode-0dc8": "MD: Mode Markdown"
+  "md-markdown-mode-0dc8": "MD: Mode Markdown",
+  "documents-on-this-device-4cef": "Documents sur cet appareil et modèles"
  },
  "js": {
   "account": "Compte",
@@ -308,7 +309,22 @@
   "shortCopy": "Copier le lien",
   "popFloatLeft": "Image à gauche, le texte l'entoure",
   "popFloatRight": "Image à droite, le texte l'entoure",
-  "popResize": "Faire glisser pour redimensionner"
+  "popResize": "Faire glisser pour redimensionner",
+  "docsTitle": "Documents sur cet appareil",
+  "docsSaveCurrent": "Enregistrer le document actuel",
+  "docsNote": "Les copies sont stockées uniquement dans ce navigateur. Effacer les données du site les supprime. Connectez-vous pour conserver vos documents dans votre compte.",
+  "docsNone": "Aucun document enregistré pour l'instant.",
+  "docsOpen": "Ouvrir",
+  "docsDelete": "Supprimer",
+  "docsTemplates": "Partir d'un modèle",
+  "docsFull": "Enregistrement impossible : l'espace de stockage de ce navigateur est plein.",
+  "tplBlank": "Vide",
+  "tplBlog": "Article de blog",
+  "tplMeeting": "Compte rendu de réunion",
+  "tplReport": "Rapport",
+  "tplBlogBody": "<h1>Titre de l'article</h1><p><em>Auteur · Date</em></p><h2>Introduction</h2><p>Dites en une ou deux phrases de quoi parle cet article.</p><h2>Points principaux</h2><p>Expliquez ici votre premier point.</p><h2>Conclusion</h2><p>Résumez et indiquez la suite à donner.</p>",
+  "tplMeetingBody": "<h1>Compte rendu de réunion</h1><p><strong>Date :</strong> <br><strong>Participants :</strong> </p><h2>Ordre du jour</h2><ul><li>Sujet</li></ul><h2>Notes</h2><p></p><h2>Actions à mener</h2><ul><li>Qui : quoi, pour quand</li></ul>",
+  "tplReportBody": "<h1>Titre du rapport</h1><p><em>Préparé par · Date</em></p><h2>Résumé</h2><p>Les principales conclusions en quelques phrases.</p><h2>Contexte</h2><p></p><h2>Constats</h2><p></p><h2>Recommandations</h2><ul><li>Première recommandation</li></ul>"
  },
  "note": "Cette page a été traduite automatiquement (traduction automatique) et peut contenir des erreurs. Si la traduction ne vous semble pas assez bonne dans votre langue maternelle, merci de contribuer au dépôt Git : <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

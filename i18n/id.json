@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: Teks kiri ke kanan",
   "rtl-right-to-left-87ce": "RTL: Teks kanan ke kiri",
   "hr-horizontal-rule-e9d9": "HR: Garis horizontal",
-  "md-markdown-mode-0dc8": "MD: Mode Markdown"
+  "md-markdown-mode-0dc8": "MD: Mode Markdown",
+  "documents-on-this-device-4cef": "Dokumen di perangkat ini dan templat"
  },
  "js": {
   "account": "Akun",
@@ -308,7 +309,22 @@
   "shortCopy": "Salin tautan",
   "popFloatLeft": "Gambar di kiri, teks membungkusnya",
   "popFloatRight": "Gambar di kanan, teks membungkusnya",
-  "popResize": "Seret untuk mengubah ukuran"
+  "popResize": "Seret untuk mengubah ukuran",
+  "docsTitle": "Dokumen di perangkat ini",
+  "docsSaveCurrent": "Simpan dokumen saat ini",
+  "docsNote": "Salinan hanya disimpan di browser ini. Menghapus data situs akan menghapusnya. Masuk untuk menyimpan dokumen di akun Anda.",
+  "docsNone": "Belum ada dokumen tersimpan.",
+  "docsOpen": "Buka",
+  "docsDelete": "Hapus",
+  "docsTemplates": "Mulai dari templat",
+  "docsFull": "Tidak dapat menyimpan: penyimpanan browser ini penuh.",
+  "tplBlank": "Kosong",
+  "tplBlog": "Postingan blog",
+  "tplMeeting": "Catatan rapat",
+  "tplReport": "Laporan",
+  "tplBlogBody": "<h1>Judul postingan</h1><p><em>Penulis · Tanggal</em></p><h2>Pendahuluan</h2><p>Jelaskan dalam satu atau dua kalimat tentang apa postingan ini.</p><h2>Poin utama</h2><p>Jelaskan poin pertama Anda di sini.</p><h2>Kesimpulan</h2><p>Rangkum dan sebutkan langkah selanjutnya.</p>",
+  "tplMeetingBody": "<h1>Catatan rapat</h1><p><strong>Tanggal:</strong> <br><strong>Peserta:</strong> </p><h2>Agenda</h2><ul><li>Topik</li></ul><h2>Catatan</h2><p></p><h2>Tindak lanjut</h2><ul><li>Siapa: apa, kapan</li></ul>",
+  "tplReportBody": "<h1>Judul laporan</h1><p><em>Disusun oleh · Tanggal</em></p><h2>Ringkasan</h2><p>Temuan utama dalam beberapa kalimat.</p><h2>Latar belakang</h2><p></p><h2>Temuan</h2><p></p><h2>Rekomendasi</h2><ul><li>Rekomendasi pertama</li></ul>"
  },
  "note": "Halaman ini diterjemahkan secara otomatis (terjemahan mesin) dan mungkin mengandung kesalahan. Jika menurut Anda terjemahan dalam bahasa ibu Anda kurang baik, silakan berkontribusi pada repositori Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

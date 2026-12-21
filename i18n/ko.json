@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: 왼쪽에서 오른쪽 텍스트",
   "rtl-right-to-left-87ce": "RTL: 오른쪽에서 왼쪽 텍스트",
   "hr-horizontal-rule-e9d9": "HR: 가로줄",
-  "md-markdown-mode-0dc8": "MD: Markdown 모드"
+  "md-markdown-mode-0dc8": "MD: Markdown 모드",
+  "documents-on-this-device-4cef": "이 기기의 문서 및 템플릿"
  },
  "js": {
   "account": "계정",
@@ -308,7 +309,22 @@
   "shortCopy": "링크 복사",
   "popFloatLeft": "이미지를 왼쪽에 두고 텍스트가 감싸기",
   "popFloatRight": "이미지를 오른쪽에 두고 텍스트가 감싸기",
-  "popResize": "드래그하여 크기 조절"
+  "popResize": "드래그하여 크기 조절",
+  "docsTitle": "이 기기의 문서",
+  "docsSaveCurrent": "현재 문서 저장",
+  "docsNote": "사본은 이 브라우저에만 저장되며, 사이트 데이터를 지우면 삭제됩니다. 로그인하면 문서를 계정에 보관할 수 있습니다.",
+  "docsNone": "저장된 문서가 아직 없습니다.",
+  "docsOpen": "열기",
+  "docsDelete": "삭제",
+  "docsTemplates": "템플릿으로 시작",
+  "docsFull": "저장할 수 없습니다: 이 브라우저의 저장 공간이 가득 찼습니다.",
+  "tplBlank": "빈 문서",
+  "tplBlog": "블로그 글",
+  "tplMeeting": "회의록",
+  "tplReport": "보고서",
+  "tplBlogBody": "<h1>글 제목</h1><p><em>작성자 · 날짜</em></p><h2>소개</h2><p>이 글이 무엇에 관한 것인지 한두 문장으로 설명하세요.</p><h2>핵심 내용</h2><p>여기에 첫 번째 요점을 설명하세요.</p><h2>결론</h2><p>내용을 요약하고 다음 할 일을 알려 주세요.</p>",
+  "tplMeetingBody": "<h1>회의록</h1><p><strong>날짜:</strong> <br><strong>참석자:</strong> </p><h2>안건</h2><ul><li>주제</li></ul><h2>메모</h2><p></p><h2>실행 항목</h2><ul><li>담당자: 할 일, 기한</li></ul>",
+  "tplReportBody": "<h1>보고서 제목</h1><p><em>작성자 · 날짜</em></p><h2>요약</h2><p>주요 결과를 몇 문장으로 정리하세요.</p><h2>배경</h2><p></p><h2>결과</h2><p></p><h2>권고 사항</h2><ul><li>첫 번째 권고</li></ul>"
  },
  "note": "이 페이지는 기계 번역(자동 번역)되었으며 오류가 있을 수 있습니다. 모국어 번역 품질이 충분하지 않다고 느끼시면 Git 저장소에 기여해 주세요: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

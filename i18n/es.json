@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: Texto de izquierda a derecha",
   "rtl-right-to-left-87ce": "RTL: Texto de derecha a izquierda",
   "hr-horizontal-rule-e9d9": "HR: Línea horizontal",
-  "md-markdown-mode-0dc8": "MD: Modo Markdown"
+  "md-markdown-mode-0dc8": "MD: Modo Markdown",
+  "documents-on-this-device-4cef": "Documentos en este dispositivo y plantillas"
  },
  "js": {
   "account": "Cuenta",
@@ -308,7 +309,22 @@
   "shortCopy": "Copiar enlace",
   "popFloatLeft": "Imagen a la izquierda, el texto la rodea",
   "popFloatRight": "Imagen a la derecha, el texto la rodea",
-  "popResize": "Arrastra para cambiar el tamaño"
+  "popResize": "Arrastra para cambiar el tamaño",
+  "docsTitle": "Documentos en este dispositivo",
+  "docsSaveCurrent": "Guardar el documento actual",
+  "docsNote": "Las copias se guardan solo en este navegador. Borrar los datos del sitio las elimina. Inicia sesión para conservar tus documentos en tu cuenta.",
+  "docsNone": "Aún no hay documentos guardados.",
+  "docsOpen": "Abrir",
+  "docsDelete": "Eliminar",
+  "docsTemplates": "Empezar desde una plantilla",
+  "docsFull": "No se pudo guardar: el almacenamiento de este navegador está lleno.",
+  "tplBlank": "En blanco",
+  "tplBlog": "Entrada de blog",
+  "tplMeeting": "Notas de reunión",
+  "tplReport": "Informe",
+  "tplBlogBody": "<h1>Título de la entrada</h1><p><em>Autor · Fecha</em></p><h2>Introducción</h2><p>Explica en una o dos frases de qué trata esta entrada.</p><h2>Puntos principales</h2><p>Explica aquí tu primer punto.</p><h2>Conclusión</h2><p>Resume y indica qué hacer a continuación.</p>",
+  "tplMeetingBody": "<h1>Notas de reunión</h1><p><strong>Fecha:</strong> <br><strong>Asistentes:</strong> </p><h2>Orden del día</h2><ul><li>Tema</li></ul><h2>Notas</h2><p></p><h2>Tareas pendientes</h2><ul><li>Quién: qué, para cuándo</li></ul>",
+  "tplReportBody": "<h1>Título del informe</h1><p><em>Preparado por · Fecha</em></p><h2>Resumen</h2><p>Los hallazgos clave en pocas frases.</p><h2>Contexto</h2><p></p><h2>Hallazgos</h2><p></p><h2>Recomendaciones</h2><ul><li>Primera recomendación</li></ul>"
  },
  "note": "Esta página se ha traducido automáticamente (traducción automática) y puede contener errores. Si consideras que la traducción no es lo bastante buena en tu lengua materna, contribuye al repositorio de Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

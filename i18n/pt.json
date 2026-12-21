@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: Texto da esquerda para a direita",
   "rtl-right-to-left-87ce": "RTL: Texto da direita para a esquerda",
   "hr-horizontal-rule-e9d9": "HR: Linha horizontal",
-  "md-markdown-mode-0dc8": "MD: Modo Markdown"
+  "md-markdown-mode-0dc8": "MD: Modo Markdown",
+  "documents-on-this-device-4cef": "Documentos neste dispositivo e modelos"
  },
  "js": {
   "account": "Conta",
@@ -308,7 +309,22 @@
   "shortCopy": "Copiar link",
   "popFloatLeft": "Imagem à esquerda, com o texto ao redor",
   "popFloatRight": "Imagem à direita, com o texto ao redor",
-  "popResize": "Arraste para redimensionar"
+  "popResize": "Arraste para redimensionar",
+  "docsTitle": "Documentos neste dispositivo",
+  "docsSaveCurrent": "Salvar o documento atual",
+  "docsNote": "As cópias ficam armazenadas somente neste navegador. Limpar os dados do site as remove. Entre para manter seus documentos na sua conta.",
+  "docsNone": "Ainda não há documentos salvos.",
+  "docsOpen": "Abrir",
+  "docsDelete": "Excluir",
+  "docsTemplates": "Começar com um modelo",
+  "docsFull": "Não foi possível salvar: o armazenamento deste navegador está cheio.",
+  "tplBlank": "Em branco",
+  "tplBlog": "Post de blog",
+  "tplMeeting": "Ata de reunião",
+  "tplReport": "Relatório",
+  "tplBlogBody": "<h1>Título do post</h1><p><em>Autor · Data</em></p><h2>Introdução</h2><p>Diga em uma ou duas frases do que trata este post.</p><h2>Pontos principais</h2><p>Explique aqui o seu primeiro ponto.</p><h2>Conclusão</h2><p>Resuma e diga o que fazer em seguida.</p>",
+  "tplMeetingBody": "<h1>Ata de reunião</h1><p><strong>Data:</strong> <br><strong>Participantes:</strong> </p><h2>Pauta</h2><ul><li>Assunto</li></ul><h2>Anotações</h2><p></p><h2>Ações</h2><ul><li>Quem: o quê, até quando</li></ul>",
+  "tplReportBody": "<h1>Título do relatório</h1><p><em>Preparado por · Data</em></p><h2>Resumo</h2><p>As principais conclusões em poucas frases.</p><h2>Contexto</h2><p></p><h2>Resultados</h2><p></p><h2>Recomendações</h2><ul><li>Primeira recomendação</li></ul>"
  },
  "note": "Esta página foi traduzida automaticamente (tradução automática) e pode conter erros. Se você achar que a tradução não está boa o bastante no seu idioma nativo, contribua com o repositório Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

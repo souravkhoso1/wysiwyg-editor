@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: Văn bản từ trái sang phải",
   "rtl-right-to-left-87ce": "RTL: Văn bản từ phải sang trái",
   "hr-horizontal-rule-e9d9": "HR: Đường kẻ ngang",
-  "md-markdown-mode-0dc8": "MD: Chế độ Markdown"
+  "md-markdown-mode-0dc8": "MD: Chế độ Markdown",
+  "documents-on-this-device-4cef": "Tài liệu trên thiết bị này và mẫu"
  },
  "js": {
   "account": "Tài khoản",
@@ -308,7 +309,22 @@
   "shortCopy": "Sao chép liên kết",
   "popFloatLeft": "Ảnh bên trái, chữ bao quanh",
   "popFloatRight": "Ảnh bên phải, chữ bao quanh",
-  "popResize": "Kéo để đổi kích thước"
+  "popResize": "Kéo để đổi kích thước",
+  "docsTitle": "Tài liệu trên thiết bị này",
+  "docsSaveCurrent": "Lưu tài liệu hiện tại",
+  "docsNote": "Các bản sao chỉ được lưu trong trình duyệt này. Xóa dữ liệu trang web sẽ xóa chúng. Hãy đăng nhập để giữ tài liệu trong tài khoản của bạn.",
+  "docsNone": "Chưa có tài liệu nào được lưu.",
+  "docsOpen": "Mở",
+  "docsDelete": "Xóa",
+  "docsTemplates": "Bắt đầu từ mẫu",
+  "docsFull": "Không thể lưu: bộ nhớ của trình duyệt này đã đầy.",
+  "tplBlank": "Trống",
+  "tplBlog": "Bài viết blog",
+  "tplMeeting": "Biên bản cuộc họp",
+  "tplReport": "Báo cáo",
+  "tplBlogBody": "<h1>Tiêu đề bài viết</h1><p><em>Tác giả · Ngày</em></p><h2>Mở đầu</h2><p>Nêu trong một hai câu bài viết này nói về điều gì.</p><h2>Ý chính</h2><p>Giải thích ý đầu tiên của bạn ở đây.</p><h2>Kết luận</h2><p>Tóm tắt và nêu việc cần làm tiếp theo.</p>",
+  "tplMeetingBody": "<h1>Biên bản cuộc họp</h1><p><strong>Ngày:</strong> <br><strong>Người tham dự:</strong> </p><h2>Chương trình</h2><ul><li>Chủ đề</li></ul><h2>Ghi chú</h2><p></p><h2>Việc cần làm</h2><ul><li>Ai: làm gì, trước khi nào</li></ul>",
+  "tplReportBody": "<h1>Tiêu đề báo cáo</h1><p><em>Người lập · Ngày</em></p><h2>Tóm tắt</h2><p>Các phát hiện chính trong vài câu.</p><h2>Bối cảnh</h2><p></p><h2>Phát hiện</h2><p></p><h2>Khuyến nghị</h2><ul><li>Khuyến nghị đầu tiên</li></ul>"
  },
  "note": "Trang này được dịch tự động (dịch máy) và có thể có lỗi. Nếu bạn thấy bản dịch tiếng mẹ đẻ của mình chưa đủ tốt, vui lòng đóng góp cho kho Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

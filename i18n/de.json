@@ -226,7 +226,8 @@
   "ltr-left-to-right-5ac8": "LTR: Text von links nach rechts",
   "rtl-right-to-left-87ce": "RTL: Text von rechts nach links",
   "hr-horizontal-rule-e9d9": "HR: Horizontale Linie",
-  "md-markdown-mode-0dc8": "MD: Markdown-Modus"
+  "md-markdown-mode-0dc8": "MD: Markdown-Modus",
+  "documents-on-this-device-4cef": "Dokumente auf diesem Gerät und Vorlagen"
  },
  "js": {
   "account": "Konto",
@@ -308,7 +309,22 @@
   "shortCopy": "Link kopieren",
   "popFloatLeft": "Bild links, Text umfließt es",
   "popFloatRight": "Bild rechts, Text umfließt es",
-  "popResize": "Zum Ändern der Größe ziehen"
+  "popResize": "Zum Ändern der Größe ziehen",
+  "docsTitle": "Dokumente auf diesem Gerät",
+  "docsSaveCurrent": "Aktuelles Dokument speichern",
+  "docsNote": "Kopien werden nur in diesem Browser gespeichert. Das Löschen der Websitedaten entfernt sie. Melden Sie sich an, um Dokumente in Ihrem Konto zu behalten.",
+  "docsNone": "Noch keine gespeicherten Dokumente.",
+  "docsOpen": "Öffnen",
+  "docsDelete": "Löschen",
+  "docsTemplates": "Mit einer Vorlage beginnen",
+  "docsFull": "Speichern nicht möglich: Der Speicher dieses Browsers ist voll.",
+  "tplBlank": "Leer",
+  "tplBlog": "Blogbeitrag",
+  "tplMeeting": "Besprechungsnotizen",
+  "tplReport": "Bericht",
+  "tplBlogBody": "<h1>Titel des Beitrags</h1><p><em>Autor · Datum</em></p><h2>Einleitung</h2><p>Sagen Sie in ein bis zwei Sätzen, worum es in diesem Beitrag geht.</p><h2>Hauptpunkte</h2><p>Erklären Sie hier Ihren ersten Punkt.</p><h2>Fazit</h2><p>Fassen Sie zusammen und nennen Sie die nächsten Schritte.</p>",
+  "tplMeetingBody": "<h1>Besprechungsnotizen</h1><p><strong>Datum:</strong> <br><strong>Teilnehmer:</strong> </p><h2>Tagesordnung</h2><ul><li>Thema</li></ul><h2>Notizen</h2><p></p><h2>Aufgaben</h2><ul><li>Wer: was, bis wann</li></ul>",
+  "tplReportBody": "<h1>Titel des Berichts</h1><p><em>Erstellt von · Datum</em></p><h2>Zusammenfassung</h2><p>Die wichtigsten Ergebnisse in wenigen Sätzen.</p><h2>Hintergrund</h2><p></p><h2>Ergebnisse</h2><p></p><h2>Empfehlungen</h2><ul><li>Erste Empfehlung</li></ul>"
  },
  "note": "Diese Seite wurde maschinell übersetzt (automatische Übersetzung) und kann Fehler enthalten. Wenn die Übersetzung in Ihrer Muttersprache nicht gut genug ist, tragen Sie bitte zum Git-Repository bei: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }
