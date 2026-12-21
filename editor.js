@@ -75,7 +75,17 @@ var RT_DEFAULTS = {
 	"accountDeleted": "Your account and saved documents were deleted.",
 	"deleteAccountFailed": "Could not delete your account: {msg}",
 	"deleteCancelled": "Deletion cancelled: sign-in confirmation was not completed. Nothing was deleted.",
-	"deletePartial": "Your documents were deleted, but removing your sign-in record failed: {msg}. Please email support@richtext.online."
+	"deletePartial": "Your documents were deleted, but removing your sign-in record failed: {msg}. Please email support@richtext.online.",
+	"popImageWidth": "Image width",
+	"popAlignLeft": "Align left",
+	"popAlignCenter": "Center",
+	"popAlignRight": "Align right",
+	"popAltText": "Alt text: describe the image",
+	"popRemoveImage": "Remove image",
+	"popOpenLink": "Open link",
+	"popLinkUrl": "Link address",
+	"popRemoveLink": "Remove link",
+	"popApply": "Apply"
 };
 /* i18n:defaults:end */
 
@@ -1287,10 +1297,161 @@ function cleanPastedHtml(html) {
 
 editor.addEventListener('paste', function(e) {
 	var html = e.clipboardData && e.clipboardData.getData('text/html');
-	if (!html) return;
+	if (!html) {
+		if (e.clipboardData && e.clipboardData.files && e.clipboardData.files.length && insertImageFiles(e.clipboardData.files)) e.preventDefault();
+		return;
+	}
 	e.preventDefault();
 	var cleaned = cleanPastedHtml(html);
 	document.execCommand('insertHTML', false, cleaned);
+});
+
+
+// ── Image and link popover ───────────────────────────────────────────────────
+// Click an image or link in the editor to adjust it. Built in JS so it adds no page markup.
+var pop = null;
+var popTarget = null;
+
+function popBtn(icon, label, fn) {
+	var b = document.createElement('button');
+	b.type = 'button';
+	b.className = 'btn btn-sm btn-outline-secondary';
+	b.title = label;
+	b.setAttribute('aria-label', label);
+	b.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-' + icon + '"></use></svg>';
+	b.onmousedown = function(e) { e.preventDefault(); };
+	b.onclick = fn;
+	return b;
+}
+
+function popChanged() {
+	editor.dispatchEvent(new Event('input', { bubbles: true }));
+	positionPop();
+}
+
+function closePop() {
+	if (pop) pop.style.display = 'none';
+	if (popTarget && popTarget.classList) popTarget.classList.remove('rt-selected');
+	popTarget = null;
+}
+
+function positionPop() {
+	if (!pop || !popTarget || !popTarget.isConnected) { closePop(); return; }
+	var r = popTarget.getBoundingClientRect();
+	pop.style.display = 'flex';
+	var top = r.bottom + 6;
+	if (top + pop.offsetHeight > window.innerHeight) top = Math.max(6, r.top - pop.offsetHeight - 6);
+	var left = Math.min(Math.max(6, r.left), Math.max(6, window.innerWidth - pop.offsetWidth - 6));
+	pop.style.top = top + 'px';
+	pop.style.left = left + 'px';
+}
+
+function showPop(el) {
+	if (!isInEditMode || showingSourceCode) return;
+	if (!pop) {
+		pop = document.createElement('div');
+		pop.id = 'rt-pop';
+		pop.className = 'bg-body border rounded shadow-sm p-1 gap-1 align-items-center flex-wrap';
+		pop.style.display = 'none';
+		document.body.appendChild(pop);
+	}
+	closePop();
+	popTarget = el;
+	pop.textContent = '';
+	if (el.tagName === 'IMG') {
+		el.classList.add('rt-selected');
+		var range = document.createElement('input');
+		range.type = 'range';
+		range.min = 10; range.max = 100; range.step = 5;
+		range.className = 'form-range';
+		range.style.width = '110px';
+		range.title = range.ariaLabel = rtT('popImageWidth');
+		var cur = parseInt(el.style.width, 10);
+		range.value = cur || Math.min(100, Math.round(el.getBoundingClientRect().width / editor.clientWidth * 100));
+		range.oninput = function() { el.style.width = range.value + '%'; el.style.height = 'auto'; el.removeAttribute('width'); el.removeAttribute('height'); popChanged(); };
+		pop.appendChild(range);
+		[['align-left', 'popAlignLeft', '0', 'auto'], ['align-center', 'popAlignCenter', 'auto', 'auto'], ['align-right', 'popAlignRight', 'auto', '0']].forEach(function(a) {
+			pop.appendChild(popBtn(a[0], rtT(a[1]), function() {
+				el.style.display = 'block';
+				el.style.marginLeft = a[2];
+				el.style.marginRight = a[3];
+				popChanged();
+			}));
+		});
+		var alt = document.createElement('input');
+		alt.type = 'text';
+		alt.className = 'form-control form-control-sm';
+		alt.style.width = '180px';
+		alt.placeholder = rtT('popAltText');
+		alt.setAttribute('aria-label', rtT('popAltText'));
+		alt.value = el.getAttribute('alt') || '';
+		alt.oninput = function() { el.setAttribute('alt', alt.value); popChanged(); };
+		alt.onkeydown = function(e) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); closePop(); } };
+		pop.appendChild(alt);
+		pop.appendChild(popBtn('trash', rtT('popRemoveImage'), function() { var t = el; closePop(); t.remove(); popChanged(); }));
+	} else {
+		var url = document.createElement('input');
+		url.type = 'text';
+		url.className = 'form-control form-control-sm';
+		url.style.width = '220px';
+		url.dir = 'ltr';
+		url.setAttribute('aria-label', rtT('popLinkUrl'));
+		url.value = el.getAttribute('href') || '';
+		function apply() {
+			var v = url.value.trim();
+			if (v && !/^\s*(javascript|data|vbscript):/i.test(v)) { el.setAttribute('href', v); popChanged(); }
+		}
+		url.onkeydown = function(e) { if (e.key === 'Enter') { e.preventDefault(); apply(); closePop(); } if (e.key === 'Escape') closePop(); };
+		pop.appendChild(url);
+		pop.appendChild(popBtn('check', rtT('popApply'), function() { apply(); closePop(); }));
+		pop.appendChild(popBtn('arrow-up-right-from-square', rtT('popOpenLink'), function() {
+			var h = el.getAttribute('href') || '';
+			if (/^(https?:|mailto:)/i.test(h)) window.open(h, '_blank', 'noopener');
+		}));
+		pop.appendChild(popBtn('link-slash', rtT('popRemoveLink'), function() {
+			var t = el, p = t.parentNode;
+			closePop();
+			while (t.firstChild) p.insertBefore(t.firstChild, t);
+			t.remove();
+			p.normalize();
+			popChanged();
+		}));
+	}
+	positionPop();
+}
+
+editor.addEventListener('click', function(e) {
+	var el = e.target.closest && e.target.closest('img, a[href]');
+	if (el && editor.contains(el)) showPop(el); else closePop();
+});
+document.addEventListener('mousedown', function(e) {
+	if (pop && popTarget && !pop.contains(e.target) && !editor.contains(e.target)) closePop();
+});
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && popTarget && !pop.contains(e.target)) closePop(); });
+window.addEventListener('scroll', positionPop, true);
+window.addEventListener('resize', positionPop);
+
+// Pasted or dropped image files are scaled like uploaded ones and inserted at the cursor.
+function insertImageFiles(files) {
+	var imgs = Array.prototype.filter.call(files || [], function(f) { return /^image\//.test(f.type); });
+	imgs.forEach(function(file) {
+		shrinkImage(file, function(dataUrl) {
+			trackEvent('insert_image', { source: 'paste_or_drop' });
+			editor.focus();
+			document.execCommand('insertImage', false, dataUrl);
+		});
+	});
+	return imgs.length > 0;
+}
+
+editor.addEventListener('drop', function(e) {
+	if (!isInEditMode || !e.dataTransfer || !e.dataTransfer.files.length) return;
+	var has = Array.prototype.some.call(e.dataTransfer.files, function(f) { return /^image\//.test(f.type); });
+	if (!has) return;
+	e.preventDefault();
+	var pt = document.caretRangeFromPoint ? document.caretRangeFromPoint(e.clientX, e.clientY) : null;
+	if (pt) { var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(pt); }
+	insertImageFiles(e.dataTransfer.files);
 });
 
 editor.addEventListener('input', function() {

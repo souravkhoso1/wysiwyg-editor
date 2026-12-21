@@ -18,7 +18,7 @@ from pathlib import Path
 
 VERSION = '6.5.2'
 BASE = 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@%s/svgs/' % VERSION
-ICONS = """align-center align-justify align-left align-right bold brands/google brands/html5 brands/markdown
+ICONS = """arrow-up-right-from-square check align-center align-justify align-left align-right bold brands/google brands/html5 brands/markdown
 circle-info circle-user clock-rotate-left cloud-arrow-up code compress copy download eraser expand file-image
 file-lines file-pdf file-word folder-open globe image indent italic keyboard link link-slash list-ol list-ul
 magnifying-glass moon mug-hot outdent paste print quote-right rotate-left rotate-right scissors share-nodes

@@ -287,7 +287,17 @@
   "deleteAccountFailed": "Không thể xóa tài khoản của bạn: {msg}",
   "deleteCancelled": "Đã hủy xóa: chưa hoàn tất xác nhận đăng nhập. Không có gì bị xóa.",
   "deletePartial": "Tài liệu của bạn đã bị xóa, nhưng việc xóa hồ sơ đăng nhập thất bại: {msg}. Vui lòng gửi email tới support@richtext.online.",
-  "libLoadFailed": "Không thể tải một phần của trình soạn thảo cần cho tính năng này. Hãy kiểm tra kết nối và thử lại."
+  "libLoadFailed": "Không thể tải một phần của trình soạn thảo cần cho tính năng này. Hãy kiểm tra kết nối và thử lại.",
+  "popImageWidth": "Chiều rộng ảnh",
+  "popAlignLeft": "Căn trái",
+  "popAlignCenter": "Căn giữa",
+  "popAlignRight": "Căn phải",
+  "popAltText": "Văn bản thay thế: mô tả hình ảnh",
+  "popRemoveImage": "Xóa ảnh",
+  "popOpenLink": "Mở liên kết",
+  "popLinkUrl": "Địa chỉ liên kết",
+  "popRemoveLink": "Gỡ liên kết",
+  "popApply": "Áp dụng"
  },
  "note": "Trang này được dịch tự động (dịch máy) và có thể có lỗi. Nếu bạn thấy bản dịch tiếng mẹ đẻ của mình chưa đủ tốt, vui lòng đóng góp cho kho Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

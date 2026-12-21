@@ -287,7 +287,17 @@
   "deleteAccountFailed": "アカウントを削除できませんでした: {msg}",
   "deleteCancelled": "削除を中止しました。サインインの確認が完了しなかったため、何も削除されていません。",
   "deletePartial": "ドキュメントは削除されましたが、サインイン情報の削除に失敗しました: {msg}。support@richtext.online までご連絡ください。",
-  "libLoadFailed": "この機能に必要なエディタの一部を読み込めませんでした。接続を確認して、もう一度お試しください。"
+  "libLoadFailed": "この機能に必要なエディタの一部を読み込めませんでした。接続を確認して、もう一度お試しください。",
+  "popImageWidth": "画像の幅",
+  "popAlignLeft": "左揃え",
+  "popAlignCenter": "中央揃え",
+  "popAlignRight": "右揃え",
+  "popAltText": "代替テキスト(画像の説明)",
+  "popRemoveImage": "画像を削除",
+  "popOpenLink": "リンクを開く",
+  "popLinkUrl": "リンク先のアドレス",
+  "popRemoveLink": "リンクを解除",
+  "popApply": "適用"
  },
  "note": "このページは機械翻訳によって翻訳されており、誤りを含む場合があります。お使いの言語で翻訳の品質が十分でないと感じた場合は、Gitリポジトリへのご協力をお願いします: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

@@ -339,3 +339,8 @@ html.rt-signed-in #btn-signin { display: none !important; }
 html.rt-signed-in #account-widget { display: inline-block !important; }
 html.rt-signed-in #btn-account:empty::before { content: ""; display: inline-block; width: 20px; height: 20px; vertical-align: middle; }
 html:not([data-bs-theme="dark"]) .btn-outline-secondary { --bs-btn-color: #5c636a; --bs-btn-border-color: #5c636a; }
+
+/* Image and link popover */
+#rt-pop{position:fixed;z-index:1055;max-width:calc(100vw - 12px);box-shadow:0 .25rem .75rem rgba(0,0,0,.15)}
+#editor img{max-width:100%;height:auto}
+#editor img.rt-selected{outline:2px solid #0d6efd;outline-offset:2px}

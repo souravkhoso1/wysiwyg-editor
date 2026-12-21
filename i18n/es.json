@@ -287,7 +287,17 @@
   "deleteAccountFailed": "No se pudo eliminar tu cuenta: {msg}",
   "deleteCancelled": "Eliminación cancelada: no se completó la confirmación de inicio de sesión. No se eliminó nada.",
   "deletePartial": "Tus documentos se eliminaron, pero falló la eliminación de tu registro de inicio de sesión: {msg}. Escribe a support@richtext.online.",
-  "libLoadFailed": "No se pudo cargar una parte del editor necesaria para esto. Comprueba tu conexión e inténtalo de nuevo."
+  "libLoadFailed": "No se pudo cargar una parte del editor necesaria para esto. Comprueba tu conexión e inténtalo de nuevo.",
+  "popImageWidth": "Ancho de la imagen",
+  "popAlignLeft": "Alinear a la izquierda",
+  "popAlignCenter": "Centrar",
+  "popAlignRight": "Alinear a la derecha",
+  "popAltText": "Texto alternativo: describe la imagen",
+  "popRemoveImage": "Eliminar imagen",
+  "popOpenLink": "Abrir enlace",
+  "popLinkUrl": "Dirección del enlace",
+  "popRemoveLink": "Quitar enlace",
+  "popApply": "Aplicar"
  },
  "note": "Esta página se ha traducido automáticamente (traducción automática) y puede contener errores. Si consideras que la traducción no es lo bastante buena en tu lengua materna, contribuye al repositorio de Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

@@ -287,7 +287,17 @@
   "deleteAccountFailed": "계정을 삭제하지 못했습니다: {msg}",
   "deleteCancelled": "삭제가 취소되었습니다. 로그인 확인이 완료되지 않았습니다. 아무것도 삭제되지 않았습니다.",
   "deletePartial": "문서는 삭제되었지만 로그인 기록 삭제에 실패했습니다: {msg}. support@richtext.online 로 문의해 주세요.",
-  "libLoadFailed": "이 기능에 필요한 편집기 구성 요소를 불러오지 못했습니다. 연결을 확인한 후 다시 시도하세요."
+  "libLoadFailed": "이 기능에 필요한 편집기 구성 요소를 불러오지 못했습니다. 연결을 확인한 후 다시 시도하세요.",
+  "popImageWidth": "이미지 너비",
+  "popAlignLeft": "왼쪽 정렬",
+  "popAlignCenter": "가운데 정렬",
+  "popAlignRight": "오른쪽 정렬",
+  "popAltText": "대체 텍스트: 이미지를 설명하세요",
+  "popRemoveImage": "이미지 삭제",
+  "popOpenLink": "링크 열기",
+  "popLinkUrl": "링크 주소",
+  "popRemoveLink": "링크 제거",
+  "popApply": "적용"
  },
  "note": "이 페이지는 기계 번역(자동 번역)되었으며 오류가 있을 수 있습니다. 모국어 번역 품질이 충분하지 않다고 느끼시면 Git 저장소에 기여해 주세요: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

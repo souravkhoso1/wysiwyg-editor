@@ -43,6 +43,25 @@ function open(path) {
 		}
 		f.remove();
 	}
+	// image and link popover
+	var pf = await open('/'); var pd = pf.contentDocument, pw = pf.contentWindow, pe = pd.getElementById('editor');
+	pe.innerHTML = '<p>See <a href="https://example.com/">site</a></p><p><img id="t" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></p>';
+	pe.querySelector('img').click(); await wait(100);
+	var pp = pd.getElementById('rt-pop');
+	check('clicking an image opens the popover', pp && getComputedStyle(pp).display !== 'none');
+	var altIn = pp.querySelector('input[type=text]'); altIn.value = 'A dot'; altIn.dispatchEvent(new Event('input'));
+	check('alt text is written to the image', pe.querySelector('img').getAttribute('alt') === 'A dot');
+	var rg = pp.querySelector('input[type=range]'); rg.value = 40; rg.dispatchEvent(new Event('input'));
+	check('width slider sets a percentage', pe.querySelector('img').style.width === '40%');
+	pp.querySelectorAll('button')[1].click();
+	check('centre button centres the image', pe.querySelector('img').style.marginLeft === 'auto' && pe.querySelector('img').style.marginRight === 'auto');
+	pe.querySelector('a').click(); await wait(100);
+	var li = pd.getElementById('rt-pop').querySelector('input[type=text]'); li.value = 'https://example.org/'; li.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+	check('link popover edits the address', pe.querySelector('a').getAttribute('href') === 'https://example.org/');
+	pe.querySelector('a').click(); await wait(100);
+	pd.getElementById('rt-pop').querySelector('button[aria-label="Remove link"]').click();
+	check('link popover removes the link', !pe.querySelector('a') && /See site/.test(pe.textContent));
+	pf.remove();
 	// shared-link restore
 	var h = '#v1:' + LZString.compressToEncodedURIComponent('<p>Shared <i>text</i></p>');
 	var g = await open('/' + h);
