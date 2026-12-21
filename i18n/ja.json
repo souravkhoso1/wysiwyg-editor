@@ -305,7 +305,10 @@
   "shortFailed": "短縮リンクを作成できませんでした: {msg}",
   "shortStop": "共有を停止",
   "shortYours": "作成した短縮リンク",
-  "shortCopy": "リンクをコピー"
+  "shortCopy": "リンクをコピー",
+  "popFloatLeft": "画像を左に配置(文字が回り込む)",
+  "popFloatRight": "画像を右に配置(文字が回り込む)",
+  "popResize": "ドラッグしてサイズ変更"
  },
  "note": "このページは機械翻訳によって翻訳されており、誤りを含む場合があります。お使いの言語で翻訳の品質が十分でないと感じた場合は、Gitリポジトリへのご協力をお願いします: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

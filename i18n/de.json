@@ -305,7 +305,10 @@
   "shortFailed": "Der Kurzlink konnte nicht erstellt werden: {msg}",
   "shortStop": "Teilen beenden",
   "shortYours": "Ihre Kurzlinks",
-  "shortCopy": "Link kopieren"
+  "shortCopy": "Link kopieren",
+  "popFloatLeft": "Bild links, Text umfließt es",
+  "popFloatRight": "Bild rechts, Text umfließt es",
+  "popResize": "Zum Ändern der Größe ziehen"
  },
  "note": "Diese Seite wurde maschinell übersetzt (automatische Übersetzung) und kann Fehler enthalten. Wenn die Übersetzung in Ihrer Muttersprache nicht gut genug ist, tragen Sie bitte zum Git-Repository bei: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

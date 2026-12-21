@@ -305,7 +305,10 @@
   "shortFailed": "Tidak dapat membuat tautan pendek: {msg}",
   "shortStop": "Berhenti berbagi",
   "shortYours": "Tautan pendek Anda",
-  "shortCopy": "Salin tautan"
+  "shortCopy": "Salin tautan",
+  "popFloatLeft": "Gambar di kiri, teks membungkusnya",
+  "popFloatRight": "Gambar di kanan, teks membungkusnya",
+  "popResize": "Seret untuk mengubah ukuran"
  },
  "note": "Halaman ini diterjemahkan secara otomatis (terjemahan mesin) dan mungkin mengandung kesalahan. Jika menurut Anda terjemahan dalam bahasa ibu Anda kurang baik, silakan berkontribusi pada repositori Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

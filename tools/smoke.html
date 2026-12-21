@@ -55,6 +55,16 @@ function open(path) {
 	check('width slider sets a percentage', pe.querySelector('img').style.width === '40%');
 	pp.querySelectorAll('button')[1].click();
 	check('centre button centres the image', pe.querySelector('img').style.marginLeft === 'auto' && pe.querySelector('img').style.marginRight === 'auto');
+	pp.querySelectorAll('button')[3].click();
+	check('float button wraps text around the image', pe.querySelector('img').style.cssFloat === 'left' && pe.querySelector('img').style.display === '');
+	var hd = pd.getElementById('rt-handle');
+	check('resize handle is shown on the image', hd && getComputedStyle(hd).display !== 'none');
+	pe.querySelector('img').style.width = '40%'; pe.querySelector('img').click(); await wait(100);
+	var r0 = pe.querySelector('img').getBoundingClientRect().width;
+	hd.dispatchEvent(new pw.PointerEvent('pointerdown', { clientX: 0, pointerId: 1, bubbles: true }));
+	hd.dispatchEvent(new pw.PointerEvent('pointermove', { clientX: 60, pointerId: 1, bubbles: true }));
+	hd.dispatchEvent(new pw.PointerEvent('pointerup', { clientX: 60, pointerId: 1, bubbles: true }));
+	check('dragging the handle widens the image', parseInt(pe.querySelector('img').style.width, 10) > 40, pe.querySelector('img').style.width);
 	pe.querySelector('a').click(); await wait(100);
 	var li = pd.getElementById('rt-pop').querySelector('input[type=text]'); li.value = 'https://example.org/'; li.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
 	check('link popover edits the address', pe.querySelector('a').getAttribute('href') === 'https://example.org/');

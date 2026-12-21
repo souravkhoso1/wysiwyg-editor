@@ -305,7 +305,10 @@
   "shortFailed": "짧은 링크를 만들 수 없습니다: {msg}",
   "shortStop": "공유 중지",
   "shortYours": "내 짧은 링크",
-  "shortCopy": "링크 복사"
+  "shortCopy": "링크 복사",
+  "popFloatLeft": "이미지를 왼쪽에 두고 텍스트가 감싸기",
+  "popFloatRight": "이미지를 오른쪽에 두고 텍스트가 감싸기",
+  "popResize": "드래그하여 크기 조절"
  },
  "note": "이 페이지는 기계 번역(자동 번역)되었으며 오류가 있을 수 있습니다. 모국어 번역 품질이 충분하지 않다고 느끼시면 Git 저장소에 기여해 주세요: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

@@ -344,3 +344,5 @@ html:not([data-bs-theme="dark"]) .btn-outline-secondary { --bs-btn-color: #5c636
 #rt-pop{position:fixed;z-index:1055;max-width:calc(100vw - 12px);box-shadow:0 .25rem .75rem rgba(0,0,0,.15)}
 #editor img{max-width:100%;height:auto}
 #editor img.rt-selected{outline:2px solid #0d6efd;outline-offset:2px}
+#rt-handle{position:fixed;z-index:1056;width:14px;height:14px;background:#0d6efd;border:2px solid #fff;border-radius:3px;touch-action:none}
+#editor img[style*="float"]{max-width:60%}

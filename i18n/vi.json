@@ -305,7 +305,10 @@
   "shortFailed": "Không thể tạo liên kết ngắn: {msg}",
   "shortStop": "Dừng chia sẻ",
   "shortYours": "Các liên kết ngắn của bạn",
-  "shortCopy": "Sao chép liên kết"
+  "shortCopy": "Sao chép liên kết",
+  "popFloatLeft": "Ảnh bên trái, chữ bao quanh",
+  "popFloatRight": "Ảnh bên phải, chữ bao quanh",
+  "popResize": "Kéo để đổi kích thước"
  },
  "note": "Trang này được dịch tự động (dịch máy) và có thể có lỗi. Nếu bạn thấy bản dịch tiếng mẹ đẻ của mình chưa đủ tốt, vui lòng đóng góp cho kho Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

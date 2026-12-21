@@ -305,7 +305,10 @@
   "shortFailed": "无法创建短链接:{msg}",
   "shortStop": "停止分享",
   "shortYours": "你的短链接",
-  "shortCopy": "复制链接"
+  "shortCopy": "复制链接",
+  "popFloatLeft": "图片靠左,文字环绕",
+  "popFloatRight": "图片靠右,文字环绕",
+  "popResize": "拖动以调整大小"
  },
  "note": "本页面为机器翻译（自动翻译），可能存在错误。如果您觉得母语翻译质量不够好，欢迎为 Git 仓库做出贡献：<a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

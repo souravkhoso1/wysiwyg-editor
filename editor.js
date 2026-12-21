@@ -93,7 +93,10 @@ var RT_DEFAULTS = {
 	"shortFailed": "Could not create the short link: {msg}",
 	"shortStop": "Stop sharing",
 	"shortYours": "Your short links",
-	"shortCopy": "Copy link"
+	"shortCopy": "Copy link",
+	"popFloatLeft": "Image on the left, text wraps around it",
+	"popFloatRight": "Image on the right, text wraps around it",
+	"popResize": "Drag to resize"
 };
 /* i18n:defaults:end */
 
@@ -1467,7 +1470,45 @@ function popChanged() {
 	positionPop();
 }
 
+var handle = null;
+
+// A square at the image's bottom-right corner: drag it to resize (width in %, height follows).
+function setHandle() {
+	if (!popTarget || popTarget.tagName !== 'IMG' || !popTarget.isConnected) { if (handle) handle.style.display = 'none'; return; }
+	if (!handle) {
+		handle = document.createElement('div');
+		handle.id = 'rt-handle';
+		handle.style.display = 'none';
+		handle.addEventListener('pointerdown', function(e) {
+			if (!popTarget) return;
+			e.preventDefault();
+			handle.setPointerCapture(e.pointerId);
+			var img = popTarget, startX = e.clientX, startW = img.getBoundingClientRect().width, full = editor.clientWidth;
+			function move(ev) {
+				var w = Math.max(full * 0.1, Math.min(full, startW + (ev.clientX - startX) * (document.dir === 'rtl' || getComputedStyle(editor).direction === 'rtl' ? -1 : 1)));
+				img.style.width = Math.round(w / full * 100) + '%';
+				img.style.height = 'auto';
+				img.removeAttribute('width'); img.removeAttribute('height');
+				var rg = pop && pop.querySelector('input[type=range]'); if (rg) rg.value = Math.round(w / full * 100);
+				positionPop();
+			}
+			function up() { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); editor.dispatchEvent(new Event('input', { bubbles: true })); }
+			handle.addEventListener('pointermove', move);
+			handle.addEventListener('pointerup', up);
+		});
+		document.body.appendChild(handle);
+	}
+	handle.title = rtT('popResize');
+	var r = popTarget.getBoundingClientRect();
+	var rtl = getComputedStyle(editor).direction === 'rtl';
+	handle.style.left = ((rtl ? r.left : r.right) - 7) + 'px';
+	handle.style.top = (r.bottom - 7) + 'px';
+	handle.style.cursor = rtl ? 'nesw-resize' : 'nwse-resize';
+	handle.style.display = 'block';
+}
+
 function closePop() {
+	if (handle) handle.style.display = 'none';
 	if (pop) pop.style.display = 'none';
 	if (popTarget && popTarget.classList) popTarget.classList.remove('rt-selected');
 	popTarget = null;
@@ -1482,6 +1523,7 @@ function positionPop() {
 	var left = Math.min(Math.max(6, r.left), Math.max(6, window.innerWidth - pop.offsetWidth - 6));
 	pop.style.top = top + 'px';
 	pop.style.left = left + 'px';
+	setHandle();
 }
 
 function showPop(el) {
@@ -1510,9 +1552,19 @@ function showPop(el) {
 		pop.appendChild(range);
 		[['align-left', 'popAlignLeft', '0', 'auto'], ['align-center', 'popAlignCenter', 'auto', 'auto'], ['align-right', 'popAlignRight', 'auto', '0']].forEach(function(a) {
 			pop.appendChild(popBtn(a[0], rtT(a[1]), function() {
+				el.style.cssFloat = '';
 				el.style.display = 'block';
 				el.style.marginLeft = a[2];
 				el.style.marginRight = a[3];
+				el.style.marginBottom = '';
+				popChanged();
+			}));
+		});
+		[['outdent', 'popFloatLeft', 'left', '0 1rem .5rem 0'], ['indent', 'popFloatRight', 'right', '0 0 .5rem 1rem']].forEach(function(f) {
+			pop.appendChild(popBtn(f[0], rtT(f[1]), function() {
+				el.style.display = '';
+				el.style.cssFloat = f[2];
+				el.style.margin = f[3];
 				popChanged();
 			}));
 		});
