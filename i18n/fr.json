@@ -297,7 +297,15 @@
   "popOpenLink": "Ouvrir le lien",
   "popLinkUrl": "Adresse du lien",
   "popRemoveLink": "Supprimer le lien",
-  "popApply": "Appliquer"
+  "popApply": "Appliquer",
+  "shortHeading": "Lien court (copie en lecture seule)",
+  "shortSignIn": "Connectez-vous pour créer un lien court",
+  "shortCreate": "Créer un lien court",
+  "shortTooBig": "Ce document est trop volumineux pour un lien court (limite d'environ 200 Ko). Utilisez le lien long ou un Gist.",
+  "shortFailed": "Impossible de créer le lien court : {msg}",
+  "shortStop": "Arrêter le partage",
+  "shortYours": "Vos liens courts",
+  "shortCopy": "Copier le lien"
  },
  "note": "Cette page a été traduite automatiquement (traduction automatique) et peut contenir des erreurs. Si la traduction ne vous semble pas assez bonne dans votre langue maternelle, merci de contribuer au dépôt Git : <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

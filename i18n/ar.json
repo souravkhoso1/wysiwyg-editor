@@ -297,7 +297,15 @@
   "popOpenLink": "فتح الرابط",
   "popLinkUrl": "عنوان الرابط",
   "popRemoveLink": "إزالة الرابط",
-  "popApply": "تطبيق"
+  "popApply": "تطبيق",
+  "shortHeading": "رابط قصير (نسخة للقراءة فقط)",
+  "shortSignIn": "سجّل الدخول لإنشاء رابط قصير",
+  "shortCreate": "إنشاء رابط قصير",
+  "shortTooBig": "هذا المستند كبير جدًا للرابط القصير (الحد نحو 200 كيلوبايت). استخدم الرابط الطويل أو Gist.",
+  "shortFailed": "تعذّر إنشاء الرابط القصير: {msg}",
+  "shortStop": "إيقاف المشاركة",
+  "shortYours": "روابطك القصيرة",
+  "shortCopy": "نسخ الرابط"
  },
  "note": "تمت ترجمة هذه الصفحة آليًا (ترجمة آلية) وقد تحتوي على أخطاء. إذا رأيت أن الترجمة ليست جيدة بما يكفي بلغتك الأم، فيرجى المساهمة في مستودع Git عبر الرابط التالي: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

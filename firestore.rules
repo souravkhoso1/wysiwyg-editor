@@ -33,5 +33,22 @@ service cloud.firestore {
         && request.resource.data.ownerId == resource.data.ownerId
         && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null);
     }
+
+    // Short share links: a read-only copy of a document. Anyone with the (random, unguessable) id can
+    // read it, but nobody can list the collection; only the owner can list or delete their own copies.
+    // Creating needs a Google sign-in. Copies are never edited in place.
+    match /shares/{shareId} {
+      allow get: if true;
+      allow list, delete: if request.auth != null && resource.data.ownerId == request.auth.uid;
+      allow create: if request.auth != null
+        && shareId.size() >= 10 && shareId.size() <= 32
+        && request.resource.data.keys().hasOnly(['ownerId', 'content', 'createdAt'])
+        && request.resource.data.keys().hasAll(['ownerId', 'content', 'createdAt'])
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.content is string
+        && request.resource.data.content.size() <= 200000
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+    }
   }
 }

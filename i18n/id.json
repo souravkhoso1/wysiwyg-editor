@@ -297,7 +297,15 @@
   "popOpenLink": "Buka tautan",
   "popLinkUrl": "Alamat tautan",
   "popRemoveLink": "Hapus tautan",
-  "popApply": "Terapkan"
+  "popApply": "Terapkan",
+  "shortHeading": "Tautan pendek (salinan hanya-baca)",
+  "shortSignIn": "Masuk untuk membuat tautan pendek",
+  "shortCreate": "Buat tautan pendek",
+  "shortTooBig": "Dokumen ini terlalu besar untuk tautan pendek (batas sekitar 200 KB). Gunakan tautan panjang atau Gist.",
+  "shortFailed": "Tidak dapat membuat tautan pendek: {msg}",
+  "shortStop": "Berhenti berbagi",
+  "shortYours": "Tautan pendek Anda",
+  "shortCopy": "Salin tautan"
  },
  "note": "Halaman ini diterjemahkan secara otomatis (terjemahan mesin) dan mungkin mengandung kesalahan. Jika menurut Anda terjemahan dalam bahasa ibu Anda kurang baik, silakan berkontribusi pada repositori Git: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

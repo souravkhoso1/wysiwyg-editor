@@ -297,7 +297,15 @@
   "popOpenLink": "링크 열기",
   "popLinkUrl": "링크 주소",
   "popRemoveLink": "링크 제거",
-  "popApply": "적용"
+  "popApply": "적용",
+  "shortHeading": "짧은 링크(읽기 전용 사본)",
+  "shortSignIn": "로그인하여 짧은 링크 만들기",
+  "shortCreate": "짧은 링크 만들기",
+  "shortTooBig": "이 문서는 짧은 링크로 만들기에는 너무 큽니다(한도 약 200KB). 긴 링크나 Gist를 사용하세요.",
+  "shortFailed": "짧은 링크를 만들 수 없습니다: {msg}",
+  "shortStop": "공유 중지",
+  "shortYours": "내 짧은 링크",
+  "shortCopy": "링크 복사"
  },
  "note": "이 페이지는 기계 번역(자동 번역)되었으며 오류가 있을 수 있습니다. 모국어 번역 품질이 충분하지 않다고 느끼시면 Git 저장소에 기여해 주세요: <a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

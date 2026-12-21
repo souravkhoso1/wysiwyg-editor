@@ -297,7 +297,15 @@
   "popOpenLink": "打开链接",
   "popLinkUrl": "链接地址",
   "popRemoveLink": "移除链接",
-  "popApply": "应用"
+  "popApply": "应用",
+  "shortHeading": "短链接(只读副本)",
+  "shortSignIn": "登录后创建短链接",
+  "shortCreate": "创建短链接",
+  "shortTooBig": "此文档太大,无法生成短链接(上限约 200 KB)。请使用长链接或 Gist。",
+  "shortFailed": "无法创建短链接:{msg}",
+  "shortStop": "停止分享",
+  "shortYours": "你的短链接",
+  "shortCopy": "复制链接"
  },
  "note": "本页面为机器翻译（自动翻译），可能存在错误。如果您觉得母语翻译质量不够好，欢迎为 Git 仓库做出贡献：<a href=\"https://github.com/souravkhoso1/wysiwyg-editor\" target=\"_blank\" rel=\"noopener noreferrer\">github.com/souravkhoso1/wysiwyg-editor</a>"
 }

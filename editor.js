@@ -85,7 +85,15 @@ var RT_DEFAULTS = {
 	"popOpenLink": "Open link",
 	"popLinkUrl": "Link address",
 	"popRemoveLink": "Remove link",
-	"popApply": "Apply"
+	"popApply": "Apply",
+	"shortHeading": "Short link (read-only copy)",
+	"shortSignIn": "Sign in to create a short link",
+	"shortCreate": "Create short link",
+	"shortTooBig": "This document is too large for a short link (limit about 200 KB). Use the long link or a Gist.",
+	"shortFailed": "Could not create the short link: {msg}",
+	"shortStop": "Stop sharing",
+	"shortYours": "Your short links",
+	"shortCopy": "Copy link"
 };
 /* i18n:defaults:end */
 
@@ -357,6 +365,12 @@ async function deleteAccountAndDocuments() {
 			var batch = db.batch();
 			snap.docs.slice(i, i + 400).forEach(function(d) { batch.delete(d.ref); });
 			await batch.commit();
+		}
+		var shares = await db.collection('shares').where('ownerId', '==', user.uid).get();
+		for (var q = 0; q < shares.docs.length; q += 400) {
+			var sb = db.batch();
+			shares.docs.slice(q, q + 400).forEach(function(d) { sb.delete(d.ref); });
+			await sb.commit();
 		}
 		docsGone = true;
 		await user.delete();
@@ -694,8 +708,11 @@ function loadLib(name) {
 	}
 	var params = new URLSearchParams(window.location.search);
 	var gistId = params.get('gist');
+	var shortId = params.get('s');
 	var hash = window.location.hash;
-	if (gistId) {
+	if (shortId && /^[A-Za-z0-9]{10,32}$/.test(shortId)) {
+		restoreFromShortLink(shortId);
+	} else if (gistId) {
 		restoreFromGist(gistId);
 	} else if (hash && hash.startsWith('#v1:')) {
 		restoreFromHash(hash.slice(4)).then(function() {
@@ -926,7 +943,128 @@ function showShareModal() {
 	document.getElementById('gist-error').style.display = 'none';
 	document.getElementById('gist-success').style.display = 'none';
 	document.getElementById('gist-token-input').value = '';
+	renderShortSection();
 	new bootstrap.Modal(document.getElementById('shareModal')).show();
+}
+
+
+// ── Short share links (Firestore `shares`, read-only copies) ─────────────────
+// Creating needs a Google sign-in (limits abuse); opening needs nothing. The id is random and
+// unguessable; the owner can list and delete their copies. See firestore.rules.
+var SHARE_MAX_BYTES = 200000;
+
+function newShareId() {
+	var chars = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = '';
+	var r = crypto.getRandomValues(new Uint8Array(16));
+	for (var i = 0; i < r.length; i++) out += chars[r[i] % chars.length];
+	return out;
+}
+
+function shortUrl(id) { return location.origin + '/?s=' + id; }
+
+function renderShortSection() {
+	var box = document.getElementById('share-short');
+	if (!box) {
+		box = document.createElement('div');
+		box.id = 'share-short';
+		box.className = 'mt-3';
+		var anchor = document.getElementById('share-url-warning');
+		anchor.parentNode.insertBefore(box, anchor);
+	}
+	box.textContent = '';
+	var h = document.createElement('label');
+	h.className = 'form-label fw-semibold small';
+	h.textContent = rtT('shortHeading');
+	box.appendChild(h);
+	var err = document.createElement('div');
+	err.className = 'text-danger small mb-1';
+	err.style.display = 'none';
+	function fail(msg) { err.textContent = msg; err.style.display = ''; }
+	if (!currentUser) {
+		var si = document.createElement('button');
+		si.type = 'button';
+		si.className = 'btn btn-outline-primary btn-sm d-block';
+		si.textContent = rtT('shortSignIn');
+		si.onclick = function() { signInWithGoogle(); };
+		box.appendChild(si);
+		loadFirebase().then(function() { return null; }).catch(function() {});
+		return;
+	}
+	var create = document.createElement('button');
+	create.type = 'button';
+	create.className = 'btn btn-primary btn-sm mb-2';
+	create.textContent = rtT('shortCreate');
+	var list = document.createElement('div');
+	function addRow(id) {
+		var row = document.createElement('div');
+		row.className = 'input-group input-group-sm mb-1';
+		var inp = document.createElement('input');
+		inp.type = 'text'; inp.readOnly = true; inp.dir = 'ltr';
+		inp.className = 'form-control font-monospace';
+		inp.value = shortUrl(id);
+		var cp = document.createElement('button');
+		cp.type = 'button'; cp.className = 'btn btn-outline-secondary';
+		cp.title = cp.ariaLabel = rtT('shortCopy');
+		cp.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>';
+		cp.onclick = function() {
+			navigator.clipboard.writeText(inp.value).then(function() { showToast(rtT('copied')); trackEvent('copy_share_url'); });
+		};
+		var del = document.createElement('button');
+		del.type = 'button'; del.className = 'btn btn-outline-danger';
+		del.title = del.ariaLabel = rtT('shortStop');
+		del.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>';
+		del.onclick = function() {
+			del.disabled = true;
+			getDb().collection('shares').doc(id).delete().then(function() { row.remove(); trackEvent('short_link_delete'); })
+				.catch(function(e) { del.disabled = false; fail(rtT('shortFailed', { msg: (e && e.message) || '' })); });
+		};
+		row.appendChild(inp); row.appendChild(cp); row.appendChild(del);
+		list.insertBefore(row, list.firstChild);
+	}
+	create.onclick = function() {
+		var html = sanitizeHtml(editor.innerHTML);
+		if (html.length > SHARE_MAX_BYTES) { fail(rtT('shortTooBig')); return; }
+		err.style.display = 'none';
+		create.disabled = true;
+		var id = newShareId();
+		getDb().collection('shares').doc(id).set({
+			ownerId: currentUser.uid,
+			content: html,
+			createdAt: firebase.firestore.FieldValue.serverTimestamp()
+		}).then(function() {
+			addRow(id);
+			trackEvent('short_link_create');
+		}).catch(function(e) { fail(rtT('shortFailed', { msg: (e && e.message) || '' })); })
+		.then(function() { create.disabled = false; });
+	};
+	box.appendChild(create);
+	box.appendChild(err);
+	var yours = document.createElement('div');
+	yours.className = 'small text-muted mb-1';
+	yours.textContent = rtT('shortYours');
+	yours.style.display = 'none';
+	box.appendChild(yours);
+	box.appendChild(list);
+	getDb().collection('shares').where('ownerId', '==', currentUser.uid).get().then(function(snap) {
+		snap.docs.map(function(d) { return { id: d.id, t: d.get('createdAt') ? d.get('createdAt').toMillis() : 0 }; })
+			.sort(function(a, b) { return a.t - b.t; })
+			.forEach(function(x) { addRow(x.id); });
+		if (list.children.length) yours.style.display = '';
+	}).catch(function() {});
+}
+
+function restoreFromShortLink(id) {
+	editor.innerHTML = '<p class="text-muted"><em></em></p>';
+	editor.querySelector('em').textContent = rtT('loadingShared');
+	loadFirebase().then(function() { return getDb().collection('shares').doc(id).get(); }).then(function(snap) {
+		var c = snap.exists && snap.get('content');
+		if (typeof c !== 'string') { showSharedLoadError(); return; }
+		editor.innerHTML = sanitizeHtml(c);
+		updateCounter();
+		updateEditorActions();
+		showSharedBanner();
+		trackEvent('share_link_opened', { method: 'short' });
+	}).catch(showSharedLoadError);
 }
 
 function copyShareUrl() {
